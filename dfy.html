@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request DFY Assistance — EduVerify Pakistan</title>
+  <script src="assets/js/tailwind-setup.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <script>
+    (function() {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+
+  <div id="ev-header"></div>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <div class="mb-8">
+      <a href="dashboard.html" class="text-sm text-slate-500 dark:text-slate-400 hover:text-blue-700">← Dashboard</a>
+      <h1 class="mt-3 text-3xl font-bold tracking-tight">Request DFY Assistance</h1>
+      <p class="mt-2 text-slate-600 dark:text-slate-400">
+        Optional paid help with your attestation/verification process. Our team guides and coordinates — final authority rests with the official institution.
+      </p>
+    </div>
+
+    <!-- Fee separation notice -->
+    <div class="mb-6 p-4 rounded-lg border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/40 text-sm">
+      <p class="font-semibold text-amber-800 dark:text-amber-300">Fee Structure (Strict Separation)</p>
+      <ul class="mt-2 space-y-1 text-amber-900 dark:text-amber-200/80 list-disc list-inside">
+        <li><strong>Private Assistance Fee:</strong> Paid to EduVerify for guidance/coordination only.</li>
+        <li><strong>Official Government/Board Fee:</strong> Paid directly via official challan — never through us.</li>
+        <li>We never guarantee official approval.</li>
+      </ul>
+    </div>
+
+    <form id="dfy-form" class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-5" novalidate>
+
+      <!-- Service -->
+      <div class="ev-field">
+        <label class="ev-label" for="service-select">Which service do you need help with?</label>
+        <select id="service-select" class="ev-input" required>
+          <option value="">Loading services…</option>
+        </select>
+        <span class="ev-error-text" data-error-for="service-select"></span>
+      </div>
+
+      <!-- Complexity -->
+      <div class="ev-field">
+        <label class="ev-label">Complexity Level</label>
+        <div class="grid sm:grid-cols-3 gap-2">
+          <label class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 cursor-pointer hover:border-blue-500">
+            <input type="radio" name="complexity" value="standard" class="mr-2" checked />
+            <span class="text-sm font-medium">Standard</span>
+          </label>
+          <label class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 cursor-pointer hover:border-blue-500">
+            <input type="radio" name="complexity" value="complex" class="mr-2" />
+            <span class="text-sm font-medium">Complex Bundle</span>
+          </label>
+          <label class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 cursor-pointer hover:border-blue-500">
+            <input type="radio" name="complexity" value="custom" class="mr-2" />
+            <span class="text-sm font-medium">Custom Quote</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Message -->
+      <div class="ev-field">
+        <label class="ev-label" for="user-message">Describe your situation</label>
+        <textarea id="user-message" class="ev-input" rows="4" placeholder="e.g. I need IBCC attestation for my HSSC certificate. My board is BISE Mirpur AJK."></textarea>
+      </div>
+
+      <!-- Anti-credential warning -->
+      <div class="p-4 rounded-lg border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 text-sm">
+        <p class="font-semibold text-red-800 dark:text-red-300">⚠️ Never Share Credentials</p>
+        <p class="mt-1 text-red-900 dark:text-red-200/80">
+          Do NOT write portal passwords, OTPs, bank PINs, or upload CNIC/document scans here. All official submissions are applicant-authorized.
+        </p>
+      </div>
+
+      <!-- Consent -->
+      <div class="ev-field">
+        <label class="flex items-start gap-3 cursor-pointer">
+          <input type="checkbox" id="consent" class="mt-1" required />
+          <span class="text-sm">
+            I understand that EduVerify Pakistan is an <strong>independent private platform</strong>, not a government body. I consent to share the above information for the purpose of assistance. I understand that private service fees cover guidance/coordination only and never guarantee official approval.
+          </span>
+        </label>
+        <span class="ev-error-text" data-error-for="consent"></span>
+      </div>
+
+      <button type="submit" id="btn-submit" class="ev-btn ev-btn-primary w-full">
+        Submit Request
+      </button>
+
+    </form>
+
+    <!-- My requests -->
+    <section class="mt-10">
+      <h2 class="text-lg font-semibold mb-4">My Requests</h2>
+      <div id="my-requests">
+        <div class="ev-skeleton" style="height:4rem;"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="assets/js/pages/dfy.js"></script>
+</body>
+</html>
