@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find My Process — EduVerify Pakistan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <script>
+    (function() {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+
+  <div id="ev-header"></div>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <div class="text-center mb-10">
+      <span class="inline-block text-xs font-medium px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-400 border border-blue-200 dark:border-blue-900">Smart Process Finder</span>
+      <h1 class="mt-4 text-3xl font-bold tracking-tight">Find your exact process</h1>
+      <p class="mt-2 text-slate-600 dark:text-slate-400">Answer 4 quick questions. Get the right authority sequence and steps.</p>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="mb-6">
+      <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-2">
+        <span>Step <span id="current-step">1</span> of 4</span>
+        <span id="progress-percent">25%</span>
+      </div>
+      <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+        <div id="progress-bar" class="h-full bg-blue-700 transition-all" style="width:25%"></div>
+      </div>
+    </div>
+
+    <!-- Card -->
+    <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8">
+
+      <!-- Step 1: Education level -->
+      <div id="step-1" class="wizard-step">
+        <h2 class="text-lg font-semibold mb-4">What is your current education level?</h2>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <button class="wizard-option" data-key="education_level" data-value="matric">Matric / SSC</button>
+          <button class="wizard-option" data-key="education_level" data-value="inter">Intermediate / HSSC</button>
+          <button class="wizard-option" data-key="education_level" data-value="bachelors">Bachelor's Degree</button>
+          <button class="wizard-option" data-key="education_level" data-value="masters">Master's Degree</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Issuing board -->
+      <div id="step-2" class="wizard-step hidden">
+        <h2 class="text-lg font-semibold mb-4">Who issued your certificate/degree?</h2>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <button class="wizard-option" data-key="issuing_board" data-value="fbise">FBISE</button>
+          <button class="wizard-option" data-key="issuing_board" data-value="bise-mirpur-ajk">BISE Mirpur AJK</button>
+          <button class="wizard-option" data-key="issuing_board" data-value="provincial">Provincial Board (BISE Lahore, Karachi, Peshawar, etc.)</button>
+          <button class="wizard-option" data-key="issuing_board" data-value="hec">University / HEC</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Document type -->
+      <div id="step-3" class="wizard-step hidden">
+        <h2 class="text-lg font-semibold mb-4">What do you need?</h2>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <button class="wizard-option" data-key="document_type" data-value="certificate">Certificate</button>
+          <button class="wizard-option" data-key="document_type" data-value="transcript">Transcript / DMC</button>
+          <button class="wizard-option" data-key="document_type" data-value="degree">Degree</button>
+          <button class="wizard-option" data-key="document_type" data-value="both">Both Certificate & Degree</button>
+        </div>
+      </div>
+
+      <!-- Step 4: Purpose -->
+      <div id="step-4" class="wizard-step hidden">
+        <h2 class="text-lg font-semibold mb-4">What is the purpose?</h2>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <button class="wizard-option" data-key="purpose" data-value="local_job">Local Job</button>
+          <button class="wizard-option" data-key="purpose" data-value="foreign_study">Foreign Study / Work</button>
+          <button class="wizard-option" data-key="purpose" data-value="immigration">Immigration</button>
+          <button class="wizard-option" data-key="purpose" data-value="equivalence">Equivalence</button>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div id="wizard-result" class="hidden">
+        <h2 class="text-lg font-semibold mb-2">Your Recommended Roadmap</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">Follow these authorities in order for a smooth process.</p>
+        <div id="result-list"></div>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button id="btn-restart" class="ev-btn ev-btn-secondary">Start Over</button>
+          <a href="index.html#authorities" class="ev-btn ev-btn-primary">Browse Authorities</a>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div id="wizard-nav" class="mt-8 flex items-center justify-between">
+        <button id="btn-prev" class="ev-btn ev-btn-secondary" disabled>← Back</button>
+        <button id="btn-next" class="ev-btn ev-btn-primary" disabled>Next →</button>
+      </div>
+
+    </div>
+
+    <!-- Ad slot -->
+    <div data-ad-slot="in-content" class="mt-8 h-[120px] rounded-lg border border-dashed border-slate-300 dark:border-slate-700 grid place-items-center text-xs text-slate-400">
+      Advertisement Slot — In-Content
+    </div>
+
+  </main>
+
+  <style>
+    .wizard-option {
+      padding: 1rem;
+      border-radius: 0.625rem;
+      border: 1px solid var(--ev-border-strong);
+      background: var(--ev-surface);
+      text-align: left;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 180ms;
+    }
+    .wizard-option:hover {
+      border-color: var(--ev-blue-600);
+      background: var(--ev-blue-50);
+    }
+    .dark .wizard-option:hover { background: #1E293B; }
+    .wizard-option.selected {
+      border-color: var(--ev-blue-700);
+      background: var(--ev-blue-50);
+      box-shadow: 0 0 0 3px rgb(37 99 235 / 0.2);
+    }
+    .dark .wizard-option.selected { background: #1E3A8A; }
+  </style>
+
+  <script type="module" src="assets/js/pages/wizard.js"></script>
+</body>
+</html>
