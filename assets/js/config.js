@@ -9,7 +9,7 @@ export const CONFIG = {
   SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd5aXFya3loYWFtaWNnaW5qZG9xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyOTc0MzYsImV4cCI6MjExMTg3MzQzNn0.lt9DdyjEt_4bCcslWJXQ3QC45D8kZ4X0gLoqeHbQMR0',
 
   // Cloudflare Worker (AI assistant)
-  AI_WORKER_URL: 'https://eduverify-pakistan.clickntrend4.workers.dev',
+  AI_WORKER_URL: 'https://eduverify-ai.clickntrend4.workers.dev',
 
   // App info
   APP_NAME: 'EduVerify Pakistan',
