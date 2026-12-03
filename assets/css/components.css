@@ -1,0 +1,216 @@
+/* ============================================================
+   EduVerify Pakistan — Component Styles
+   Reusable UI pieces: toasts, modals, forms, empty states, tables.
+   ============================================================ */
+
+/* ---------- TOASTS ---------- */
+.ev-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  min-width: 280px;
+  max-width: 380px;
+  padding: 0.875rem 1rem;
+  border-radius: var(--ev-radius);
+  background-color: var(--ev-surface);
+  border: 1px solid var(--ev-border);
+  box-shadow: var(--ev-shadow-lg);
+  font-size: var(--ev-text-sm);
+  color: var(--ev-text);
+  animation: ev-toast-in 220ms var(--ev-ease);
+}
+
+@keyframes ev-toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.ev-toast-icon {
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+}
+.ev-toast-success .ev-toast-icon { background-color: var(--ev-emerald-600); }
+.ev-toast-error   .ev-toast-icon { background-color: var(--ev-crimson-600); }
+.ev-toast-info    .ev-toast-icon { background-color: var(--ev-blue-600); }
+.ev-toast-warn    .ev-toast-icon { background-color: var(--ev-amber-600); }
+
+.ev-toast-body { flex: 1; }
+.ev-toast-title { font-weight: 600; margin-bottom: 0.125rem; }
+.ev-toast-msg { color: var(--ev-text-muted); font-size: var(--ev-text-xs); }
+
+/* ---------- MODAL ---------- */
+.ev-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgb(15 23 42 / 0.5);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  animation: ev-fade-in 160ms var(--ev-ease);
+}
+
+@keyframes ev-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.ev-modal {
+  width: 100%;
+  max-width: 480px;
+  background-color: var(--ev-surface);
+  border: 1px solid var(--ev-border);
+  border-radius: var(--ev-radius-lg);
+  box-shadow: var(--ev-shadow-lg);
+  padding: 1.5rem;
+  animation: ev-modal-in 220ms var(--ev-ease);
+}
+
+@keyframes ev-modal-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.ev-modal-title {
+  font-size: var(--ev-text-lg);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.ev-modal-body {
+  color: var(--ev-text-muted);
+  font-size: var(--ev-text-sm);
+  margin-bottom: 1.25rem;
+}
+
+.ev-modal-actions {
+  display: flex;
+  gap: 0.625rem;
+  justify-content: flex-end;
+}
+
+/* ---------- FORM VALIDATION ---------- */
+.ev-field { margin-bottom: 1rem; }
+
+.ev-field-error .ev-input {
+  border-color: var(--ev-crimson-600);
+  box-shadow: 0 0 0 3px rgb(220 38 38 / 0.18);
+}
+
+.ev-error-text {
+  display: block;
+  margin-top: 0.375rem;
+  font-size: var(--ev-text-xs);
+  color: var(--ev-crimson-600);
+}
+
+.ev-hint-text {
+  display: block;
+  margin-top: 0.375rem;
+  font-size: var(--ev-text-xs);
+  color: var(--ev-text-subtle);
+}
+
+/* ---------- EMPTY STATE ---------- */
+.ev-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: var(--ev-text-muted);
+  border: 1px dashed var(--ev-border-strong);
+  border-radius: var(--ev-radius);
+}
+
+.ev-empty-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  background-color: var(--ev-surface-2);
+  display: grid;
+  place-items: center;
+  margin-bottom: 1rem;
+  color: var(--ev-text-subtle);
+}
+
+.ev-empty-title {
+  font-weight: 600;
+  color: var(--ev-text);
+  margin-bottom: 0.25rem;
+}
+
+.ev-empty-desc {
+  font-size: var(--ev-text-sm);
+  max-width: 28rem;
+}
+
+/* ---------- TABLE ---------- */
+.ev-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--ev-text-sm);
+}
+
+.ev-table th,
+.ev-table td {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--ev-border);
+}
+
+.ev-table th {
+  font-weight: 600;
+  color: var(--ev-text-muted);
+  background-color: var(--ev-surface-2);
+  font-size: var(--ev-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ev-table tbody tr:hover {
+  background-color: var(--ev-surface-2);
+}
+
+/* ---------- STEP PROGRESS ---------- */
+.ev-step {
+  display: flex;
+  gap: 0.875rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--ev-border);
+}
+
+.ev-step:last-child { border-bottom: none; }
+
+.ev-step-num {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background-color: var(--ev-surface-2);
+  border: 1px solid var(--ev-border-strong);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: var(--ev-text-sm);
+  color: var(--ev-text-muted);
+}
+
+.ev-step-done .ev-step-num {
+  background-color: var(--ev-emerald-600);
+  border-color: var(--ev-emerald-600);
+  color: #fff;
+}
+
+.ev-step-body { flex: 1; }
+.ev-step-title { font-weight: 600; margin-bottom: 0.25rem; }
+.ev-step-desc  { font-size: var(--ev-text-sm); color: var(--ev-text-muted); }
