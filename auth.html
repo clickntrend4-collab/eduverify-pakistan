@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In / Sign Up — EduVerify Pakistan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <script>
+    (function() {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+
+  <div class="min-h-screen flex items-center justify-center px-4 py-10">
+    <div class="w-full max-w-md">
+
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center justify-center gap-2 font-bold text-lg mb-8">
+        <span class="w-9 h-9 rounded-lg bg-blue-700 text-white grid place-items-center text-sm font-black">EV</span>
+        <span>EduVerify <span class="text-blue-700 dark:text-blue-400">Pakistan</span></span>
+      </a>
+
+      <!-- Card -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm p-6 sm:p-8">
+
+        <h1 id="auth-heading" class="text-2xl font-bold tracking-tight">Welcome back</h1>
+        <p id="auth-subheading" class="mt-1 text-sm text-slate-500 dark:text-slate-400">Sign in to continue.</p>
+
+        <!-- Tabs -->
+        <div class="mt-6 grid grid-cols-2 gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm font-medium" role="tablist">
+          <button id="tab-password" role="tab" aria-selected="true"
+                  class="py-2 rounded-md bg-white dark:bg-slate-700 shadow-sm transition">
+            Email &amp; Password
+          </button>
+          <button id="tab-otp" role="tab" aria-selected="false"
+                  class="py-2 rounded-md text-slate-600 dark:text-slate-300 transition">
+            Magic Link / OTP
+          </button>
+        </div>
+
+        <!-- ============ PASSWORD PANEL ============ -->
+        <form id="panel-password" class="mt-6 space-y-4" novalidate>
+          <div class="ev-field" id="field-name" style="display:none;">
+            <label class="ev-label" for="full-name">Full Name</label>
+            <input class="ev-input" id="full-name" type="text" autocomplete="name" placeholder="e.g. Ali Khan" />
+          </div>
+
+          <div class="ev-field" id="field-email-pw">
+            <label class="ev-label" for="email-pw">Email</label>
+            <input class="ev-input" id="email-pw" type="email" autocomplete="email" placeholder="you@example.com" required />
+            <span class="ev-error-text" data-error-for="email-pw"></span>
+          </div>
+
+          <div class="ev-field" id="field-password">
+            <label class="ev-label" for="password">Password</label>
+            <input class="ev-input" id="password" type="password" autocomplete="current-password" placeholder="••••••••" required />
+            <span class="ev-error-text" data-error-for="password"></span>
+          </div>
+
+          <button type="submit" id="btn-submit-pw" class="ev-btn ev-btn-primary w-full">
+            Sign In
+          </button>
+
+          <p class="text-center text-sm text-slate-500 dark:text-slate-400">
+            <button type="button" id="btn-forgot" class="font-medium text-blue-700 dark:text-blue-400 hover:underline">Forgot password?</button>
+          </p>
+        </form>
+
+        <!-- ============ OTP PANEL ============ -->
+        <form id="panel-otp" class="mt-6 space-y-4 hidden" novalidate>
+          <div class="ev-field" id="field-email-otp">
+            <label class="ev-label" for="email-otp">Email</label>
+            <input class="ev-input" id="email-otp" type="email" autocomplete="email" placeholder="you@example.com" required />
+            <span class="ev-error-text" data-error-for="email-otp"></span>
+          </div>
+
+          <button type="button" id="btn-send-otp" class="ev-btn ev-btn-secondary w-full">
+            Send Magic Link / OTP
+          </button>
+
+          <div class="ev-field" id="field-otp-code" style="display:none;">
+            <label class="ev-label" for="otp-code">Enter 6-digit code</label>
+            <input class="ev-input" id="otp-code" type="text" inputmode="numeric" maxlength="6" placeholder="123456" />
+            <span class="ev-hint-text">Check your email for the code.</span>
+            <span class="ev-error-text" data-error-for="otp-code"></span>
+          </div>
+
+          <button type="submit" id="btn-verify-otp" class="ev-btn ev-btn-primary w-full" style="display:none;">
+            Verify &amp; Sign In
+          </button>
+        </form>
+
+        <!-- Toggle sign in / sign up -->
+        <p class="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
+          <span id="toggle-text">Don't have an account?</span>
+          <button type="button" id="btn-toggle-mode" class="font-semibold text-blue-700 dark:text-blue-400 hover:underline">Sign Up</button>
+        </p>
+      </div>
+
+      <!-- Legal note -->
+      <p class="mt-6 text-center text-xs text-slate-400 dark:text-slate-500 max-w-sm mx-auto">
+        EduVerify Pakistan is an independent private platform. We never ask for portal passwords, OTPs, or bank PINs.
+      </p>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/pages/authPage.js"></script>
+</body>
+</html>
