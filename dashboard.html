@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — EduVerify Pakistan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <script>
+    (function() {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+
+  <div id="ev-header"></div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+    <!-- Welcome -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold tracking-tight">
+        Welcome<span id="welcome-name"></span> 👋
+      </h1>
+      <p class="mt-1 text-slate-600 dark:text-slate-400">
+        Your saved checklists, progress, and assistance requests — all in one place.
+      </p>
+    </div>
+
+    <!-- Quick actions -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+      <a href="wizard.html" class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 transition">
+        <div class="text-sm font-semibold text-blue-700 dark:text-blue-400">Find My Process</div>
+        <div class="mt-1 text-sm text-slate-600 dark:text-slate-400">Answer 4 questions → get your roadmap.</div>
+      </a>
+      <a href="index.html#authorities" class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 transition">
+        <div class="text-sm font-semibold text-blue-700 dark:text-blue-400">Browse Authorities</div>
+        <div class="mt-1 text-sm text-slate-600 dark:text-slate-400">HEC, IBCC, FBISE, BISE Mirpur AJK.</div>
+      </a>
+      <a href="#" id="link-ai" class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 transition">
+        <div class="text-sm font-semibold text-blue-700 dark:text-blue-400">Ask AI Assistant</div>
+        <div class="mt-1 text-sm text-slate-600 dark:text-slate-400">Coming soon — bilingual support.</div>
+      </a>
+      <a href="#" id="link-dfy" class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 transition">
+        <div class="text-sm font-semibold text-blue-700 dark:text-blue-400">Request DFY Help</div>
+        <div class="mt-1 text-sm text-slate-600 dark:text-slate-400">Optional paid assistance.</div>
+      </a>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-6">
+
+      <!-- Saved services -->
+      <section class="lg:col-span-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-semibold">Saved Services</h2>
+          <a href="index.html#authorities" class="text-sm font-medium text-blue-700 dark:text-blue-400 hover:underline">Browse all</a>
+        </div>
+        <div id="saved-services-list">
+          <div class="ev-skeleton" style="height:4rem;margin-bottom:0.5rem;"></div>
+          <div class="ev-skeleton" style="height:4rem;"></div>
+        </div>
+      </section>
+
+      <!-- Account -->
+      <aside class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+        <h2 class="text-lg font-semibold mb-4">Your Account</h2>
+        <dl class="space-y-3 text-sm">
+          <div>
+            <dt class="text-slate-500 dark:text-slate-400">Name</dt>
+            <dd id="account-name" class="font-medium">—</dd>
+          </div>
+          <div>
+            <dt class="text-slate-500 dark:text-slate-400">Email</dt>
+            <dd id="account-email" class="font-medium break-all">—</dd>
+          </div>
+          <div>
+            <dt class="text-slate-500 dark:text-slate-400">Member since</dt>
+            <dd id="account-since" class="font-medium">—</dd>
+          </div>
+        </dl>
+        <div class="mt-6 space-y-2">
+          <button id="btn-export" class="ev-btn ev-btn-secondary w-full">Export My Data</button>
+          <button id="btn-delete" class="ev-btn w-full text-red-600 border border-red-200 dark:border-red-900 hover:bg-red-50 dark:hover:bg-red-950/40">Request Account Deletion</button>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- Ad slot -->
+    <div class="mt-10">
+      <div data-ad-slot="dashboard-bottom" class="h-[90px] rounded-lg border border-dashed border-slate-300 dark:border-slate-700 grid place-items-center text-xs text-slate-400">
+        Advertisement Slot — Dashboard Bottom
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-sm text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between gap-2">
+      <p>© <span id="year"></span> EduVerify Pakistan. Independent platform.</p>
+      <p>We never ask for passwords, OTPs, or bank PINs.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/pages/dashboard.js"></script>
+</body>
+</html>
