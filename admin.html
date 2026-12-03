@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — EduVerify Pakistan</title>
+  <script src="assets/js/tailwind-setup.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <script>
+    (function() {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+
+  <div id="ev-header"></div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold tracking-tight">Admin Panel</h1>
+      <p class="mt-1 text-slate-600 dark:text-slate-400">Manage requests, payments, users, and content.</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <button class="admin-tab active" data-tab="requests">DFY Requests</button>
+      <button class="admin-tab" data-tab="payments">Payments</button>
+      <button class="admin-tab" data-tab="users">Users</button>
+      <button class="admin-tab" data-tab="content">Content</button>
+    </div>
+
+    <!-- Tab: Requests -->
+    <section id="tab-requests" class="admin-tab-panel">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-semibold">All Service Requests</h2>
+        <button id="refresh-requests" class="ev-btn ev-btn-secondary text-sm">Refresh</button>
+      </div>
+      <div id="requests-list" class="space-y-3">
+        <div class="ev-skeleton" style="height:5rem;"></div>
+      </div>
+    </section>
+
+    <!-- Tab: Payments -->
+    <section id="tab-payments" class="admin-tab-panel hidden">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-semibold">Pending Payment Proofs</h2>
+        <button id="refresh-payments" class="ev-btn ev-btn-secondary text-sm">Refresh</button>
+      </div>
+      <div id="payments-list" class="space-y-3">
+        <div class="ev-skeleton" style="height:5rem;"></div>
+      </div>
+    </section>
+
+    <!-- Tab: Users -->
+    <section id="tab-users" class="admin-tab-panel hidden">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-semibold">Registered Users</h2>
+        <button id="refresh-users" class="ev-btn ev-btn-secondary text-sm">Refresh</button>
+      </div>
+      <div id="users-list" class="space-y-2">
+        <div class="ev-skeleton" style="height:3rem;"></div>
+      </div>
+    </section>
+
+    <!-- Tab: Content -->
+    <section id="tab-content" class="admin-tab-panel hidden">
+      <h2 class="text-lg font-semibold mb-4">Content Management</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+          <div class="font-semibold">Authorities</div>
+          <div id="count-authorities" class="text-2xl font-bold mt-2">—</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Active authorities</div>
+        </div>
+        <div class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+          <div class="font-semibold">Services</div>
+          <div id="count-services" class="text-2xl font-bold mt-2">—</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Active services</div>
+        </div>
+        <div class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+          <div class="font-semibold">Official Links</div>
+          <div id="count-links" class="text-2xl font-bold mt-2">—</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Active links</div>
+        </div>
+      </div>
+      <div class="mt-6 p-4 rounded-lg border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/40 text-sm text-amber-800 dark:text-amber-300">
+        Full CRUD (add/edit/delete authorities, services, links, videos, FAQs) Phase 3C mein aayega. Abhi counts dekh sakte hain.
+      </div>
+    </section>
+
+  </main>
+
+  <style>
+    .admin-tab {
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #64748b;
+      transition: all 180ms;
+    }
+    .admin-tab:hover { background: #f1f5f9; }
+    .admin-tab.active {
+      background: #1D4ED8;
+      color: white;
+    }
+    .dark .admin-tab:hover { background: #1e293b; }
+  </style>
+
+  <script type="module" src="assets/js/pages/admin.js"></script>
+</body>
+</html>
