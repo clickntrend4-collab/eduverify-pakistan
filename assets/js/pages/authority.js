@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Authority Detail Page (Guided UI)
+// EduVerify Pakistan — Authority Detail Page (Interactive Guide)
 // ============================================================
 
 import { mountHeader } from '../components/header.js';
@@ -65,10 +65,8 @@ async function loadLinks() {
       <div class="flex items-start justify-between gap-3">
         <div class="min-w-0">
           <div class="font-bold text-base text-slate-900 dark:text-white">${escapeHtml(l.label)}</div>
-          ${l.purpose ? `<div class="text-sm text-slate-600 dark:text-slate-400 mt-1">${escapeHtml(l.purpose)}</div>` : ''}
           <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1 text-sm font-medium text-blue-700 dark:text-blue-400 hover:underline">
-            Open Official Website 
-            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            Open Official Website <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
           </a>
         </div>
       </div>
@@ -94,7 +92,7 @@ async function loadServices() {
           ${s.description ? `<div class="mt-1 text-base text-slate-600 dark:text-slate-400">${escapeHtml(s.description)}</div>` : ''}
         </div>
         <div class="flex-shrink-0 flex gap-2 w-full sm:w-auto">
-          <button class="ev-btn ev-btn-primary flex-1 sm:flex-none text-sm" data-service-id="${s.id}" data-action="view">View Guide</button>
+          <button class="ev-btn ev-btn-primary flex-1 sm:flex-none text-sm" data-service-id="${s.id}" data-action="view">Start Guide</button>
           <button class="ev-btn ev-btn-secondary flex-1 sm:flex-none text-sm" data-service-id="${s.id}" data-action="save">Save</button>
         </div>
       </div>
@@ -136,17 +134,45 @@ function renderSteps(steps) {
     container.innerHTML = `<p class="text-slate-500">Guide steps are being updated.</p>`;
     return;
   }
-  container.innerHTML = steps.map((s) => `
-    <div class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/30">
-      <div class="flex items-start gap-4">
-        <div class="w-8 h-8 rounded-full bg-blue-700 text-white font-bold flex items-center justify-center flex-shrink-0 mt-0.5">${s.step_number}</div>
-        <div>
-          <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">${escapeHtml(s.title)}</h4>
-          <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(s.instructions).replace(/\n/g, '<br>')}</p>
-        </div>
+  
+  // Interactive Checklist (Dashboard jaisa look)
+  container.innerHTML = `
+    <div class="bg-blue-50 dark:bg-blue-950/30 p-4 rounded-xl border border-blue-100 dark:border-blue-900 mb-6">
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-bold text-blue-800 dark:text-blue-300">Aap ki Progress</span>
+        <span id="progress-text" class="text-xs font-semibold text-blue-600 dark:text-blue-400">0%</span>
+      </div>
+      <div class="w-full bg-blue-200 dark:bg-blue-900 rounded-full h-2.5 mt-2">
+        <div id="progress-bar" class="bg-blue-600 h-2.5 rounded-full" style="width: 0%"></div>
       </div>
     </div>
-  `).join('');
+    <div class="space-y-4">
+      ${steps.map((s, idx) => `
+        <label class="flex items-start gap-4 p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 cursor-pointer hover:border-blue-400 transition step-item">
+          <input type="checkbox" class="mt-1 w-5 h-5 text-blue-600 rounded step-checkbox" data-idx="${idx}">
+          <div>
+            <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Step ${s.step_number}: ${escapeHtml(s.title)}</h4>
+            <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(s.instructions)}</p>
+          </div>
+        </label>
+      `).join('')}
+    </div>
+  `;
+
+  // Add progress tracking logic
+  const checkboxes = container.querySelectorAll('.step-checkbox');
+  const progressBar = container.querySelector('#progress-bar');
+  const progressText = container.querySelector('#progress-text');
+
+  checkboxes.forEach(cb => {
+    cb.addEventListener('change', () => {
+      const checked = Array.from(checkboxes).filter(c => c.checked).length;
+      const total = checkboxes.length;
+      const pct = Math.round((checked / total) * 100);
+      progressBar.style.width = `${pct}%`;
+      progressText.textContent = `${pct}%`;
+    });
+  });
 }
 
 function renderDocs(docs) {
