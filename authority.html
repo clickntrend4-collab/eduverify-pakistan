@@ -16,96 +16,76 @@
       }
     })();
   </script>
+  <style>
+    .animate-fade-in { animation: fadeIn 0.3s ease-out forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
 
   <div id="ev-header"></div>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
     <div class="mb-8">
       <a href="index.html#authorities" class="text-sm font-medium text-blue-700 dark:text-blue-400 hover:underline">← All Authorities</a>
       <div id="authority-header" class="mt-4">
         <div class="ev-skeleton" style="height:2rem;width:60%;margin-bottom:0.75rem;"></div>
-        <div class="ev-skeleton" style="height:1rem;width:40%;"></div>
       </div>
     </div>
 
-    <div class="grid lg:grid-cols-3 gap-8">
-
-      <div class="lg:col-span-2 space-y-8">
-        <!-- Official Links Section -->
-        <section id="section-links" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
-          <h2 class="text-xl font-bold mb-4">Official Portals</h2>
-          <div id="links-list" class="space-y-3"></div>
-        </section>
-
-        <!-- Services List -->
-        <section id="section-services" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
-          <h2 class="text-xl font-bold mb-4">Services</h2>
-          <div id="services-list" class="space-y-4"></div>
-        </section>
-
-        <!-- Floating Guide Container -->
-        <section id="section-detail" class="hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
-          <!-- Guide content will be injected here by JS -->
-        </section>
-
+    <!-- Services List -->
+    <div class="space-y-6">
+      <div id="services-list" class="grid gap-6 sm:grid-cols-2">
+        <div class="ev-skeleton" style="height:8rem;"></div>
+        <div class="ev-skeleton" style="height:8rem;"></div>
       </div>
-
-      <!-- Sidebar -->
-      <aside class="space-y-6">
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
-          <h3 class="text-lg font-bold mb-3">Verified Status</h3>
-          <div id="sidebar-status">—</div>
-          <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            We verify official links regularly. Always confirm on the official portal before paying any fee.
-          </p>
-        </div>
-      </aside>
-
     </div>
+
   </main>
 
-  <!-- FLOATING GUIDE OVERLAY -->
-  <div id="guide-overlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col border border-slate-200 dark:border-slate-700">
+  <!-- GUIDED PROCESS MODAL (Floating Assistant) -->
+  <div id="guide-overlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 sm:p-6">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col border border-slate-200 dark:border-slate-700 animate-fade-in" style="max-height: 90vh;">
       
-      <!-- Guide Header -->
-      <div class="flex items-center justify-between p-6 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 rounded-t-2xl">
+      <!-- Header -->
+      <div class="bg-slate-50 dark:bg-slate-800/80 px-6 py-4 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-400 flex items-center justify-center font-bold">AI</div>
+          <div class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center text-blue-600 dark:text-blue-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          </div>
           <div>
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white" id="guide-title">Guided Process</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Follow these steps on the official website</p>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white" id="guide-title">Interactive Guide</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Powered by EduVerify Assistant</p>
           </div>
         </div>
-        <button id="close-guide" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 transition">
-          ✕
+        <button id="close-guide" class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 flex items-center justify-center transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <!-- Progress Bar -->
-      <div class="px-6 pt-4">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-bold text-blue-700 dark:text-blue-400">STEP <span id="guide-step-current">1</span> OF <span id="guide-step-total">5</span></span>
-          <span id="guide-percent" class="text-xs font-bold text-slate-500">0% Complete</span>
+      <!-- Progress -->
+      <div class="px-6 pt-5">
+        <div class="flex items-center justify-between text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
+          <span>Step <span id="guide-step-current">1</span> of <span id="guide-step-total">5</span></span>
+          <span id="guide-percent">0%</span>
         </div>
-        <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2">
-          <div id="guide-progress-bar" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+        <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2.5">
+          <div id="guide-progress-bar" class="bg-blue-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
         </div>
       </div>
 
-      <!-- Guide Content (Scrollable) -->
-      <div class="p-6 overflow-y-auto flex-1" id="guide-content">
-        <!-- Steps go here -->
+      <!-- Content -->
+      <div class="p-6 overflow-y-auto flex-1 custom-scrollbar" id="guide-content">
+        <!-- JS injects here -->
       </div>
 
-      <!-- Guide Footer -->
-      <div class="p-6 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 rounded-b-2xl flex justify-between items-center">
-        <p class="text-xs text-slate-500 dark:text-slate-400 max-w-xs">Keep this window open while you work on the official portal.</p>
+      <!-- Footer (Portal Link) -->
+      <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-200 dark:border-slate-700 flex justify-between items-center">
+        <span class="text-xs text-slate-500 dark:text-slate-400">Keep this window open.</span>
         <button id="btn-open-portal" class="ev-btn ev-btn-primary">
-          Open Official Portal <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          Open Official Site
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
         </button>
       </div>
 
