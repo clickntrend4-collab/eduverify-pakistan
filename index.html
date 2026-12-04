@@ -23,7 +23,7 @@
   <!-- Design tokens -->
   <link rel="stylesheet" href="assets/css/tokens.css" />
 
-  <!-- FOUC prevention: apply theme before paint -->
+  <!-- FOUC prevention -->
   <script>
     (function() {
       const saved = localStorage.getItem('theme');
@@ -35,33 +35,8 @@
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-200">
 
-  <!-- ================= HEADER ================= -->
-  <header class="sticky top-0 z-40 backdrop-blur bg-white/80 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      
-      <a href="index.html" class="flex items-center gap-2 font-bold text-lg text-slate-900 dark:text-white">
-        <span class="w-8 h-8 rounded-lg bg-blue-700 text-white grid place-items-center text-sm font-black">EV</span>
-        <span>EduVerify <span class="text-blue-700 dark:text-blue-400">Pakistan</span></span>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
-        <a href="#authorities" class="hover:text-blue-700 dark:hover:text-blue-400">Authorities</a>
-        <a href="#how-it-works" class="hover:text-blue-700 dark:hover:text-blue-400">How It Works</a>
-        <a href="#ai-assistant" class="hover:text-blue-700 dark:hover:text-blue-400">AI Assistant</a>
-        <a href="#legal" class="hover:text-blue-700 dark:hover:text-blue-400">Legal</a>
-      </nav>
-
-      <div class="flex items-center gap-3">
-        <button id="theme-toggle" aria-label="Toggle dark mode" class="w-9 h-9 rounded-lg border border-slate-300 dark:border-slate-700 grid place-items-center hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-          <svg class="w-4 h-4 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-        </button>
-
-        <a href="auth.html" class="hidden sm:inline-block text-sm font-medium px-4 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">Sign In</a>
-        <a href="auth.html?mode=signup" class="inline-block text-sm font-semibold px-4 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white transition">Sign Up</a>
-      </div>
-    </div>
-  </header>
+  <!-- ================= HEADER (AUTO-LOADS AUTH STATUS) ================= -->
+  <div id="ev-header"></div>
 
   <!-- ================= AD SLOT: TOP LEADERBOARD ================= -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-3">
@@ -216,22 +191,22 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
       <p>© <span id="year"></span> EduVerify Pakistan. Independent platform.</p>
       <div class="flex gap-5">
+        <a href="privacy.html" class="hover:text-blue-700 dark:hover:text-blue-400">Privacy Policy</a>
         <a href="#legal" class="hover:text-blue-700 dark:hover:text-blue-400">Legal</a>
-        <a href="auth.html" class="hover:text-blue-700 dark:hover:text-blue-400">Sign In</a>
       </div>
     </div>
   </footer>
 
-  <!-- Theme toggle logic -->
-  <script type="module">
+  <!-- Year and Chat Loader -->
+  <script>
     document.getElementById('year').textContent = new Date().getFullYear();
-    document.getElementById('theme-toggle').addEventListener('click', () => {
-      const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
-    });
   </script>
-  
-  <!-- Chat Loader (Only Once) -->
   <script type="module" src="assets/js/chatLoader.js"></script>
+
+  <!-- Load Dynamic Header -->
+  <script type="module">
+    import { mountHeader } from './assets/js/components/header.js';
+    mountHeader();
+  </script>
 </body>
 </html>
