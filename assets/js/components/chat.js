@@ -1,6 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — AI Chat Widget
-// Floating widget, connects to Cloudflare Worker.
+// EduVerify Pakistan — AI Chat Widget (Updated for Phase 5)
 // ============================================================
 
 import { CONFIG } from '../config.js';
@@ -12,21 +11,16 @@ let messages = [];
 let isOpen = false;
 let isSending = false;
 
-/**
- * Mount the chat widget into <div id="ev-chat"></div>
- */
 export function mountChat() {
   const mount = document.getElementById('ev-chat');
   if (!mount) return;
 
-  // Load saved history
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) messages = JSON.parse(saved);
   } catch { messages = []; }
 
   mount.innerHTML = `
-    <!-- Floating button -->
     <button id="ev-chat-fab" aria-label="Open AI assistant"
       class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-blue-700 hover:bg-blue-800 text-white shadow-lg grid place-items-center transition">
       <svg id="ev-chat-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -37,12 +31,8 @@ export function mountChat() {
       </svg>
     </button>
 
-    <!-- Chat panel -->
-    <div id="ev-chat-panel"
-      class="fixed bottom-24 right-5 z-50 w-[340px] sm:w-[380px] h-[500px] max-h-[80vh] rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden hidden">
-
-      <!-- Header -->
-      <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+    <div id="ev-chat-panel" class="fixed bottom-24 right-5 z-50 w-[340px] sm:w-[380px] h-[500px] max-h-[80vh] rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden hidden">
+      <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-900/50">
         <div class="flex items-center gap-2">
           <div class="w-8 h-8 rounded-lg bg-blue-700 text-white grid place-items-center text-xs font-bold">AI</div>
           <div>
@@ -50,32 +40,23 @@ export function mountChat() {
             <div class="text-xs text-emerald-600 dark:text-emerald-400">● Online · EN / Roman Urdu / اردو</div>
           </div>
         </div>
-        <button id="ev-chat-clear" class="text-xs text-slate-500 dark:text-slate-400 hover:text-red-600" title="Clear chat">Clear</button>
+        <button id="ev-chat-clear" class="text-xs text-slate-500 hover:text-red-600 transition">Clear</button>
       </div>
-
-      <!-- Messages -->
       <div id="ev-chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
-
-      <!-- Input -->
-      <form id="ev-chat-form" class="p-3 border-t border-slate-200 dark:border-slate-800">
+      <form id="ev-chat-form" class="p-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50">
         <div class="flex items-end gap-2">
-          <textarea id="ev-chat-input" rows="1" placeholder="Ask anything…"
-            class="ev-input flex-1 resize-none text-sm" style="min-height:40px;max-height:120px;"></textarea>
-          <button type="submit" id="ev-chat-send"
-            class="w-10 h-10 rounded-lg bg-blue-700 hover:bg-blue-800 text-white grid place-items-center disabled:opacity-50">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
-            </svg>
+          <textarea id="ev-chat-input" rows="1" placeholder="Ask anything…" class="ev-input flex-1 resize-none text-sm" style="min-height:40px;max-height:120px;"></textarea>
+          <button type="submit" id="ev-chat-send" class="w-10 h-10 rounded-lg bg-blue-700 hover:bg-blue-800 text-white grid place-items-center disabled:opacity-50 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
           </button>
         </div>
         <p class="mt-2 text-[10px] text-slate-400 dark:text-slate-500 leading-tight">
-          AI can make mistakes. Never share passwords, OTPs, or CNICs. Final authority rests with official institutions.
+          AI can make mistakes. Never share passwords, OTPs, or CNICs.
         </p>
       </form>
     </div>
   `;
 
-  // Wire events
   document.getElementById('ev-chat-fab').addEventListener('click', toggleOpen);
   document.getElementById('ev-chat-form').addEventListener('submit', handleSend);
   document.getElementById('ev-chat-clear').addEventListener('click', clearChat);
@@ -86,10 +67,7 @@ export function mountChat() {
     input.style.height = Math.min(input.scrollHeight, 120) + 'px';
   });
   input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      handleSend(e);
-    }
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(e); }
   });
 
   renderMessages();
@@ -111,9 +89,7 @@ function toggleOpen() {
 
 function addMessage(role, content) {
   messages.push({ role, content, ts: Date.now() });
-  saveHistory();
-  renderMessages();
-  scrollToBottom();
+  saveHistory(); renderMessages(); scrollToBottom();
 }
 
 function renderMessages() {
@@ -124,9 +100,7 @@ function renderMessages() {
     return `
       <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
         <div class="max-w-[85%] px-3 py-2 rounded-2xl text-sm ${
-          isUser
-            ? 'bg-blue-700 text-white rounded-br-sm'
-            : 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-bl-sm'
+          isUser ? 'bg-blue-700 text-white rounded-br-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-bl-sm'
         }">
           ${escapeHtml(m.content).replace(/\n/g, '<br>')}
         </div>
@@ -142,15 +116,12 @@ function scrollToBottom() {
 }
 
 function saveHistory() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(messages.slice(-50)));
-  } catch {}
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(messages.slice(-50))); } catch {}
 }
 
 function clearChat() {
   messages = [];
-  saveHistory();
-  renderMessages();
+  saveHistory(); renderMessages();
   addMessage('assistant', 'Chat cleared. Kaise madad kar sakta hoon?');
 }
 
@@ -162,15 +133,13 @@ async function handleSend(e) {
   const content = input.value.trim();
   if (!content) return;
 
-  input.value = '';
-  input.style.height = 'auto';
+  input.value = ''; input.style.height = 'auto';
   addMessage('user', content);
 
   isSending = true;
   const sendBtn = document.getElementById('ev-chat-send');
   sendBtn.disabled = true;
 
-  // Add typing indicator
   const typingEl = document.createElement('div');
   typingEl.id = 'ev-chat-typing';
   typingEl.className = 'flex justify-start';
@@ -187,35 +156,21 @@ async function handleSend(e) {
   scrollToBottom();
 
   try {
-    const { user } = getState();
-    const headers = { 'Content-Type': 'application/json' };
-    if (user) {
-      // Note: we do not send the raw token to the worker by default.
-      // If your worker expects auth, attach a short-lived JWT here later.
-    }
-
     const res = await fetch(CONFIG.AI_WORKER_URL, {
       method: 'POST',
-      headers,
-      body: JSON.stringify({
-        messages: messages.slice(-10).map((m) => ({ role: m.role, content: m.content })),
-      }),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: messages.slice(-10).map((m) => ({ role: m.role, content: m.content })) }),
     });
 
     typingEl.remove();
 
-    if (!res.ok) {
-      const errText = await res.text().catch(() => '');
-      throw new Error(`Worker ${res.status}: ${errText.slice(0, 120)}`);
-    }
-
+    if (!res.ok) throw new Error(`Worker error: ${res.status}`);
+    
     const data = await res.json();
-    const reply = data.reply || data.content || data.message || 'No response.';
-    addMessage('assistant', reply);
+    addMessage('assistant', data.reply || 'No response.');
   } catch (err) {
     typingEl.remove();
-    addMessage('assistant', 'Sorry, AI assistant is unavailable right now. ' + (err.message || ''));
-    showToast('error', 'AI error', err.message || 'Try again later.');
+    addMessage('assistant', 'Sorry, AI assistant is currently offline. Please try again later or contact support.');
   } finally {
     isSending = false;
     sendBtn.disabled = false;
