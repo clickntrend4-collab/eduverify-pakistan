@@ -1,12 +1,12 @@
 // ============================================================
-// EduVerify Pakistan — VIP Header Component
+// EduVerify Pakistan — Premium Header Component
 // ============================================================
 
 import { getState, subscribe, setTheme, setState } from '../state.js';
 import { logout, initAuth } from '../auth.js';
 
 const HTML = `
-<header class="sticky top-0 z-50 backdrop-blur-lg bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800 transition-colors">
+<header class="sticky top-0 z-50 backdrop-blur-lg bg-white/90 dark:bg-slate-950/90 border-b border-slate-200 dark:border-slate-800 transition-colors">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
     
     <!-- Logo -->
