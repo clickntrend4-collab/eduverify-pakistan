@@ -1,9 +1,9 @@
 // ============================================================
-// EduVerify Pakistan — Header Component (with Theme & Dashboard)
+// EduVerify Pakistan — Header Component (Final Fix)
 // ============================================================
 
 import { getState, subscribe, setTheme } from '../state.js';
-import { logout } from '../auth.js';
+import { logout, initAuth } from '../auth.js';
 
 const HTML = `
 <header class="sticky top-0 z-40 backdrop-blur bg-white/80 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800">
@@ -82,7 +82,7 @@ export function mountHeader() {
   if (!mount) return;
   mount.innerHTML = HTML;
 
-  // Theme Dropdown Logic
+  // 1. Theme Dropdown Logic
   const themeBtn = document.getElementById('ev-theme-btn');
   const themeMenu = document.getElementById('ev-theme-menu');
 
@@ -104,8 +104,15 @@ export function mountHeader() {
     });
   });
 
-  // Auth area
+  // 2. Auth Area Logic
   const s = getState();
   renderAuthArea(s.user, s.profile);
   subscribe((next) => renderAuthArea(next.user, next.profile));
+
+  // 3. IMPORTANT FIX: Session check karein (taake home page par logout na ho)
+  initAuth((user) => {
+    if (user) {
+      console.log("Session active on this page:", user.email);
+    }
+  });
 }
