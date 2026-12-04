@@ -1,9 +1,10 @@
 // ============================================================
-// EduVerify Pakistan — Smart Process Finder Wizard
+// EduVerify Pakistan — Smart Process Finder Wizard (Upgraded)
 // ============================================================
 
 import { mountHeader } from '../components/header.js';
-import { escapeHtml } from '../ui.js';
+import { supabase } from '../supabaseClient.js';
+import { escapeHtml, showToast } from '../ui.js';
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -16,8 +17,14 @@ const answers = {
   purpose: null,
 };
 
-function boot() {
+let dbAuthorities = [];
+
+async function boot() {
   mountHeader();
+
+  // Load authorities from database to show real names
+  const { data } = await supabase.from('authorities').select('id, slug, name, short_name').eq('is_active', true);
+  if (data) dbAuthorities = data;
 
   document.querySelectorAll('.wizard-option').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -25,7 +32,7 @@ function boot() {
       const value = btn.dataset.value;
       answers[key] = value;
 
-      // Visual selection within same step
+      // Visual selection
       btn.parentElement.querySelectorAll('.wizard-option').forEach((b) => b.classList.remove('selected'));
       btn.classList.add('selected');
 
@@ -124,23 +131,29 @@ function buildRoadmap(a) {
   // 1. Board verification (if matric/inter from a board)
   const isBoardLevel = a.education_level === 'matric' || a.education_level === 'inter';
   if (isBoardLevel && a.issuing_board) {
-    const boardLabels = {
-      'fbise': 'FBISE',
-      'bise-mirpur-ajk': 'BISE Mirpur AJK',
-      'provincial': 'Your Provincial BISE Board',
-      'hec': 'Not applicable (HEC)',
-    };
-    if (a.issuing_board !== 'hec') {
+    if (a.issuing_board === 'fbise') {
       steps.push({
-        title: `${boardLabels[a.issuing_board] || 'Board'} — Board Verification`,
-        desc: 'Get your certificate/DMC verified at your issuing board first. This is a prerequisite for IBCC attestation.',
-        slug: a.issuing_board === 'fbise' ? 'fbise' : a.issuing_board === 'bise-mirpur-ajk' ? 'bise-mirpur-ajk' : null,
+        title: 'FBISE — Board Verification',
+        desc: 'Get your certificate/DMC verified at FBISE first. This is a prerequisite for IBCC attestation.',
+        slug: 'fbise',
+      });
+    } else if (a.issuing_board === 'bise-mirpur-ajk') {
+      steps.push({
+        title: 'BISE Mirpur AJK — Board Verification',
+        desc: 'Get your certificate/DMC verified at BISE Mirpur AJK first. This is a prerequisite for IBCC attestation.',
+        slug: 'bise-mirpur-ajk',
+      });
+    } else {
+      steps.push({
+        title: 'Your Provincial Board — Board Verification',
+        desc: 'Get your certificate/DMC verified at your issuing board first (e.g. BISE Lahore, Karachi, etc). This is a prerequisite for IBCC attestation.',
+        slug: null,
       });
     }
   }
 
   // 2. IBCC attestation (if certificate / both)
-  if ((isBoardLevel || a.document_type === 'certificate' || a.document_type === 'both') && a.issuing_board !== 'hec') {
+  if (isBoardLevel && a.issuing_board !== 'hec') {
     steps.push({
       title: 'IBCC — Certificate Attestation',
       desc: 'After board verification, IBCC attests your SSC/HSSC certificate. This is required for foreign study/work.',
@@ -169,4 +182,12 @@ function buildRoadmap(a) {
   if (steps.length === 0) {
     steps.push({
       title: 'Browse Authorities',
-      desc: 'We could not determine a precise roadmap from your answers. Please explore the authorities to
+      desc: 'We could not determine a precise roadmap from your answers. Please explore the authorities to find your exact process.',
+      slug: null,
+    });
+  }
+
+  return steps;
+}
+
+boot();
