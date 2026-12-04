@@ -35,10 +35,10 @@
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-200">
 
-  <!-- ================= HEADER (Dynamic with Theme & Auth) ================= -->
+  <!-- ================= HEADER ================= -->
   <div id="ev-header"></div>
 
-  <!-- ================= AD SLOT: TOP LEADERBOARD ================= -->
+  <!-- ================= AD SLOT ================= -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-3">
     <div data-ad-slot="top-leaderboard" class="h-[90px] rounded-lg border border-dashed border-slate-300 dark:border-slate-700 grid place-items-center text-xs text-slate-400">
       Advertisement Slot — Top Leaderboard
@@ -63,7 +63,8 @@
       </p>
 
       <div class="mt-8 flex flex-wrap gap-3">
-        <a href="auth.html?mode=signup" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold transition">
+        <!-- FIX: Get Started button goes to dashboard, not signup -->
+        <a href="dashboard.html" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold transition">
           Get Started Free
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
         </a>
@@ -114,7 +115,7 @@
     </div>
   </section>
 
-  <!-- ================= AD SLOT: IN-CONTENT ================= -->
+  <!-- ================= AD SLOT ================= -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div data-ad-slot="in-content" class="h-[120px] rounded-lg border border-dashed border-slate-300 dark:border-slate-700 grid place-items-center text-xs text-slate-400">
       Advertisement Slot — In-Content
@@ -161,7 +162,8 @@
         <p class="mt-3 text-slate-600 dark:text-slate-400">
           English, Roman Urdu, or Urdu — our AI assistant answers questions about HEC, IBCC, FBISE, and BISE Mirpur AJK processes, grounded in verified records.
         </p>
-        <a href="auth.html?mode=signup" class="mt-6 inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold transition">
+        <!-- FIX: Button now takes you to dashboard -->
+        <a href="dashboard.html" class="mt-6 inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold transition">
           Try the Assistant
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
         </a>
@@ -179,7 +181,7 @@
     </div>
   </section>
 
-  <!-- ================= AD SLOT: FOOTER ================= -->
+  <!-- ================= AD SLOT ================= -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
     <div data-ad-slot="footer" class="h-[90px] rounded-lg border border-dashed border-slate-300 dark:border-slate-700 grid place-items-center text-xs text-slate-400">
       Advertisement Slot — Footer
@@ -202,10 +204,8 @@
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
   
-  <!-- Chat Widget Loader -->
   <script type="module" src="assets/js/chatLoader.js"></script>
 
-  <!-- Dynamic Header Loader (Handles Theme & Auth) -->
   <script type="module">
     import { mountHeader } from './assets/js/components/header.js';
     mountHeader();
