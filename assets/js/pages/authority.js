@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Authority Page (Fixed Search)
+// EduVerify Pakistan — Practical Split-Screen Guide
 // ============================================================
 
 import { mountHeader } from '../components/header.js';
@@ -25,11 +25,11 @@ async function boot() {
 }
 
 async function loadAuthority() {
-  // FIX: .ilike use kiya hai taake Capital/Small letters ka masla na ho
+  // FIX: .ilike use kiya hai taake capital/small letters ka masla na ho
   const { data, error } = await supabase
     .from('authorities')
     .select('*')
-    .ilike('slug', slug) // <--- Ye line masla fix karti hai
+    .ilike('slug', slug)
     .maybeSingle();
 
   if (error || !data) {
@@ -37,7 +37,7 @@ async function loadAuthority() {
       <div class="p-6 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-900 rounded-xl">
         <h2 class="text-xl font-bold text-red-600 dark:text-red-400 mb-2">Authority not found</h2>
         <p class="text-red-800 dark:text-red-300">"${escapeHtml(slug)}" database mein mojood nahi hai. Please go back.</p>
-        <a href="index.html#authorities" class="mt-4 inline-block text-sm font-semibold text-blue-700 hover:underline">← Go Back to Authorities</a>
+        <a href="index.html#authorities" class="mt-4 inline-block text-sm font-semibold text-blue-700 hover:underline">← Go Back</a>
       </div>
     `;
     return;
@@ -80,6 +80,7 @@ async function loadServices() {
     btn.addEventListener('click', () => initGuidedProcess(btn.dataset.serviceId));
   });
 
+  // Official Links
   const { data: links } = await supabase.from('official_links').select('*').eq('authority_id', currentAuthority.id).limit(1);
   if (links && links.length > 0) currentPortalUrl = links[0].url;
 }
@@ -105,9 +106,7 @@ async function initGuidedProcess(serviceId) {
         <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
       </div>
       <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-3">Official Portal</h2>
-      <p class="text-slate-600 dark:text-slate-400 mb-8">
-        Click below to open the official portal. Keep this guide open to follow steps.
-      </p>
+      <p class="text-slate-600 dark:text-slate-400 mb-8">Click below to open the portal. Keep this guide open.</p>
       <a href="${currentPortalUrl}" target="_blank" class="ev-btn ev-btn-primary w-full py-4 text-lg shadow-xl shadow-blue-500/20">
         Open Official Portal
       </a>
@@ -137,7 +136,7 @@ function renderGuideStep() {
       <div class="mt-8 p-4 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 rounded-xl">
         <h4 class="text-sm font-bold text-amber-800 dark:text-amber-300 mb-2">Practical Action Required</h4>
         <p class="text-sm text-amber-900 dark:text-amber-200 mb-3">
-          Open the official portal on the right, do this step, then come back and click 'Next'.
+          Open the portal on the right, do this step, then come back and click 'Next'.
         </p>
       </div>
       
