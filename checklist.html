@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document Checklist — EduVerify Pakistan</title>
+  <script src="assets/js/tailwind-setup.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <script>
+    (function() {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+
+  <div id="ev-header"></div>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    
+    <div class="mb-8">
+      <a href="index.html" class="text-sm font-medium text-blue-700 dark:text-blue-400 hover:underline">← Back to Home</a>
+      <h1 class="mt-4 text-3xl font-bold tracking-tight">Document Readiness Checker</h1>
+      <p class="mt-2 text-slate-600 dark:text-slate-400">Select the documents you have already prepared. Your progress will be saved automatically.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-8">
+
+      <!-- Checklist -->
+      <div class="lg:col-span-2 space-y-4">
+        <!-- Service Selector -->
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm mb-6">
+          <label class="block text-sm font-semibold mb-2">Select your process:</label>
+          <select id="service-select" class="ev-input w-full">
+            <option value="ibcc">IBCC Certificate Attestation</option>
+            <option value="hec">HEC Degree Attestation</option>
+            <option value="fbise">FBISE Certificate Verification</option>
+            <option value="bise-mirpur-ajk">BISE Mirpur AJK Verification</option>
+          </select>
+        </div>
+
+        <div id="checklist-container" class="space-y-3">
+          <!-- JS will inject checkboxes here -->
+          <div class="animate-pulse h-16 bg-slate-200 dark:bg-slate-800 rounded-xl"></div>
+          <div class="animate-pulse h-16 bg-slate-200 dark:bg-slate-800 rounded-xl"></div>
+        </div>
+      </div>
+
+      <!-- Progress Sidebar -->
+      <aside class="space-y-6">
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm sticky top-24">
+          <h3 class="text-lg font-bold mb-2">Your Progress</h3>
+          <div class="flex items-end gap-2 mb-4">
+            <span id="progress-text" class="text-4xl font-black text-blue-700 dark:text-blue-400">0%</span>
+            <span class="text-sm text-slate-500 mb-1">Complete</span>
+          </div>
+          <div class="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-3 mb-6">
+            <div id="progress-bar" class="bg-blue-600 h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <p id="progress-message" class="text-sm text-slate-600 dark:text-slate-400 mb-4">Start checking off your documents.</p>
+          
+          <button id="reset-btn" class="w-full text-sm font-medium text-red-600 hover:text-red-700 mt-4 py-2">Reset Checklist</button>
+        </div>
+      </aside>
+
+    </div>
+
+  </main>
+
+  <script type="module" src="assets/js/pages/checklist.js"></script>
+</body>
+</html>
