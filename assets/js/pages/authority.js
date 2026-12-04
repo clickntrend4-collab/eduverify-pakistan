@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Authority Page (Fixed)
+// EduVerify Pakistan — Authority Page (Fixed Search)
 // ============================================================
 
 import { mountHeader } from '../components/header.js';
@@ -25,11 +25,11 @@ async function boot() {
 }
 
 async function loadAuthority() {
-  // Database se authority fetch karein
+  // FIX: .ilike use kiya hai taake Capital/Small letters ka masla na ho
   const { data, error } = await supabase
     .from('authorities')
     .select('*')
-    .eq('slug', slug)
+    .ilike('slug', slug) // <--- Ye line masla fix karti hai
     .maybeSingle();
 
   if (error || !data) {
@@ -84,9 +84,6 @@ async function loadServices() {
   if (links && links.length > 0) currentPortalUrl = links[0].url;
 }
 
-// ============================================================
-// SPLIT SCREEN GUIDE
-// ============================================================
 async function initGuidedProcess(serviceId) {
   const svc = currentServices.find((s) => s.id === serviceId);
   if (!svc) return;
