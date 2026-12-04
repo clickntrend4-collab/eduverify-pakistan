@@ -1,113 +1,117 @@
 // ============================================================
-// EduVerify Pakistan — Dashboard Page Logic
+// EduVerify Pakistan — Premium Dashboard Logic
 // ============================================================
 
-import { mountHeader } from '../components/header.js';
-import { requireAuth } from '../auth.js';
+import { requireAuth, logout } from '../auth.js';
 import { supabase } from '../supabaseClient.js';
 import { getState, subscribe } from '../state.js';
-import { showToast, formatDate, escapeHtml, openModal } from '../ui.js';
+import { showToast, formatDate, escapeHtml } from '../ui.js';
 
 const $ = (sel) => document.querySelector(sel);
-
-document.getElementById('year').textContent = new Date().getFullYear();
 
 async function boot() {
   const user = await requireAuth();
   if (!user) return;
 
-  mountHeader();
-  renderAccount();
-  loadSavedServices();
+  // Mobile Sidebar Toggle
+  const sidebar = $('#sidebar');
+  const backdrop = $('#sidebar-backdrop');
+  
+  $('#mobile-menu-btn')?.addEventListener('click', () => {
+    sidebar.classList.remove('-translate-x-full');
+    backdrop.classList.remove('hidden');
+  });
+  
+  backdrop?.addEventListener('click', () => {
+    sidebar.classList.add('-translate-x-full');
+    backdrop.classList.add('hidden');
+  });
 
-  // React to profile loading
-  subscribe(() => renderAccount());
+  // Logout button
+  $('#sidebar-logout')?.addEventListener('click', logout);
 
-  // Actions
-  $('#link-ai')?.addEventListener('click', (e) => {
-    e.preventDefault();
-    showToast('info', 'Coming soon', 'The AI assistant will be available in Phase 4.');
-  });
-  $('#link-dfy')?.addEventListener('click', (e) => {
-    e.preventDefault();
-    showToast('info', 'Coming soon', 'DFY requests will be available in Phase 3.');
-  });
-  $('#btn-export')?.addEventListener('click', () => {
-    showToast('info', 'Coming soon', 'Data export will be available shortly.');
-  });
-  $('#btn-delete')?.addEventListener('click', () => {
-    openModal({
-      title: 'Request Account Deletion',
-      body: '<p>This will create a deletion request. An admin will process it within 7 days.</p><p class="mt-2 text-xs text-slate-400">Your data will be permanently removed.</p>',
-      confirmText: 'Submit Request',
-      onConfirm: () => showToast('info', 'Noted', 'Deletion flow coming in Phase 3.'),
-    });
-  });
+  // Render user data
+  renderUserInfo();
+  subscribe(() => renderUserInfo());
+
+  // Load stats and saved services
+  loadDashboardData();
 }
 
-function renderAccount() {
+function renderUserInfo() {
   const { user, profile } = getState();
   if (!user) return;
 
   const name = profile?.full_name || profile?.display_name || user.email?.split('@')[0] || 'there';
   $('#welcome-name').textContent = ', ' + escapeHtml(name);
-  $('#account-name').textContent = profile?.full_name || profile?.display_name || '—';
-  $('#account-email').textContent = user.email || '—';
-  $('#account-since').textContent = profile?.created_at ? formatDate(profile.created_at) : formatDate(user.created_at);
 }
 
-async function loadSavedServices() {
-  const container = $('#saved-services-list');
-  if (!container) return;
-
+async function loadDashboardData() {
   const { user } = getState();
   if (!user) return;
 
-  const { data, error } = await supabase
+  // 1. Fetch Saved Services
+  const { data: savedData, error } = await supabase
     .from('user_saved_services')
     .select(`
-      id,
-      created_at,
+      id, created_at,
       service:academic_services (
         id, name, slug,
         authority:authorities ( name, short_name, slug )
       )
     `)
     .eq('user_id', user.id)
-    .order('created_at', { ascending: false })
-    .limit(10);
+    .order('created_at', { ascending: false });
 
+  const container = $('#saved-services-list');
+  
   if (error) {
-    container.innerHTML = `<div class="ev-empty"><div class="ev-empty-title">Could not load</div><div class="ev-empty-desc">${escapeHtml(error.message)}</div></div>`;
+    container.innerHTML = `<div class="text-center py-6 text-red-500 font-medium">Failed to load saved services.</div>`;
     return;
   }
 
-  if (!data || data.length === 0) {
+  // Update Stats
+  $('#stat-saved').textContent = savedData?.length || 0;
+
+  // Render List
+  if (!savedData || savedData.length === 0) {
     container.innerHTML = `
-      <div class="ev-empty">
-        <div class="ev-empty-icon">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+      <div class="text-center py-10">
+        <div class="w-12 h-12 mx-auto bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center text-slate-400 mb-3">
+          <i data-lucide="bookmark" class="w-6 h-6"></i>
         </div>
-        <div class="ev-empty-title">No saved services yet</div>
-        <div class="ev-empty-desc">Browse authorities and save the services you need.</div>
-        <a href="index.html#authorities" class="mt-4 ev-btn ev-btn-primary">Browse Authorities</a>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">No saved services yet</h3>
+        <p class="text-sm text-slate-500 mb-4">Explore authorities and save your required services.</p>
+        <a href="index.html#authorities" class="inline-block px-4 py-2 bg-blue-50 text-blue-700 font-semibold rounded-lg text-sm hover:bg-blue-100 transition">Browse Authorities</a>
       </div>
     `;
+    lucide.createIcons();
     return;
   }
 
-  container.innerHTML = data.map((row) => {
+  container.innerHTML = `<div class="divide-y divide-slate-100 dark:divide-slate-800">` + savedData.map((row) => {
     const svc = row.service || {};
     const auth = svc.authority || {};
     return `
-      <a href="authority.html?slug=${encodeURIComponent(auth.slug || '')}"
-         class="block p-4 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-blue-500 transition mb-3">
-        <div class="text-xs font-medium text-blue-700 dark:text-blue-400">${escapeHtml(auth.short_name || auth.name || '')}</div>
-        <div class="mt-1 font-semibold">${escapeHtml(svc.name || 'Service')}</div>
-        <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">Saved on ${formatDate(row.created_at)}</div>
+      <a href="authority.html?slug=${encodeURIComponent(auth.slug || '')}" class="flex items-center justify-between py-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition px-2 rounded-lg group">
+        <div class="flex items-center gap-4">
+          <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-xs">
+            ${escapeHtml(auth.short_name || 'SRV').substring(0,3).toUpperCase()}
+          </div>
+          <div>
+            <div class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-blue-600 transition">${escapeHtml(svc.name || 'Service')}</div>
+            <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(auth.name || 'Authority')}</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 text-slate-400">
+          <span class="text-xs font-medium hidden sm:inline">Saved ${formatDate(row.created_at)}</span>
+          <i data-lucide="chevron-right" class="w-5 h-5 group-hover:text-blue-600 transition"></i>
+        </div>
       </a>
     `;
-  }).join('');
+  }).join('') + `</div>`;
+
+  lucide.createIcons();
 }
 
 boot();
