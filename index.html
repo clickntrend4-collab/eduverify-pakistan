@@ -1,7 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- SEO Meta Tags -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- SEO Meta Tags -->
+  <title>EduVerify Pakistan — Academic Verification & Attestation Guide</title>
   <meta name="description" content="Independent guidance platform for HEC, IBCC, FBISE, and BISE Mirpur AJK degree attestation, verification, and equivalence in Pakistan." />
   <meta name="keywords" content="HEC attestation, IBCC equivalence, FBISE verification, BISE Mirpur, degree attestation Pakistan" />
   <meta name="author" content="EduVerify Pakistan" />
@@ -9,17 +13,12 @@
   <!-- Open Graph (Facebook/WhatsApp par link share karne ke liye) -->
   <meta property="og:title" content="EduVerify Pakistan — Academic Verification Made Simple" />
   <meta property="og:description" content="Clear, step-by-step guidance for degree attestation and verification in Pakistan." />
-  <meta property="og:image" content="https://eduverify-pakistan.pages.dev/assets/img/og-image.jpg" />
   <meta property="og:url" content="https://eduverify-pakistan.pages.dev" />
   <meta property="og:type" content="website" />
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EduVerify Pakistan — Academic Verification & Attestation Guide</title>
-  <meta name="description" content="Independent guidance platform for HEC, IBCC, FBISE, and BISE Mirpur AJK attestation, verification, and equivalence in Pakistan." />
   
-  <!-- Tailwind CSS via CDN -->
+  <!-- Tailwind CSS -->
   <script src="assets/js/tailwind-setup.js"></script>
-<script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
   
   <!-- Design tokens -->
   <link rel="stylesheet" href="assets/css/tokens.css" />
@@ -40,13 +39,11 @@
   <header class="sticky top-0 z-40 backdrop-blur bg-white/80 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       
-      <!-- Logo -->
       <a href="index.html" class="flex items-center gap-2 font-bold text-lg text-slate-900 dark:text-white">
         <span class="w-8 h-8 rounded-lg bg-blue-700 text-white grid place-items-center text-sm font-black">EV</span>
         <span>EduVerify <span class="text-blue-700 dark:text-blue-400">Pakistan</span></span>
       </a>
 
-      <!-- Desktop nav -->
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
         <a href="#authorities" class="hover:text-blue-700 dark:hover:text-blue-400">Authorities</a>
         <a href="#how-it-works" class="hover:text-blue-700 dark:hover:text-blue-400">How It Works</a>
@@ -54,9 +51,7 @@
         <a href="#legal" class="hover:text-blue-700 dark:hover:text-blue-400">Legal</a>
       </nav>
 
-      <!-- Right side: theme toggle + auth buttons -->
       <div class="flex items-center gap-3">
-        <!-- Dark mode toggle -->
         <button id="theme-toggle" aria-label="Toggle dark mode" class="w-9 h-9 rounded-lg border border-slate-300 dark:border-slate-700 grid place-items-center hover:bg-slate-100 dark:hover:bg-slate-800 transition">
           <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
           <svg class="w-4 h-4 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
@@ -102,7 +97,6 @@
         </a>
       </div>
 
-      <!-- Trust row (NO fake numbers) -->
       <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slate-500 dark:text-slate-400">
         <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Official portal links</span>
         <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Bilingual AI assistant</span>
@@ -119,28 +113,24 @@
     </div>
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      <!-- HEC -->
       <a href="authority.html?slug=hec" class="group p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 dark:hover:border-blue-500 hover:shadow-lg transition">
         <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-400 grid place-items-center font-bold text-sm">HEC</div>
         <h3 class="mt-4 font-semibold text-lg group-hover:text-blue-700 dark:group-hover:text-blue-400 transition">Higher Education Commission</h3>
         <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Degree attestation, foreign equivalence, document standards.</p>
       </a>
 
-      <!-- IBCC -->
       <a href="authority.html?slug=ibcc" class="group p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 dark:hover:border-blue-500 hover:shadow-lg transition">
         <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-400 grid place-items-center font-bold text-sm">IBCC</div>
         <h3 class="mt-4 font-semibold text-lg group-hover:text-blue-700 dark:group-hover:text-blue-400 transition">Inter Board Committee</h3>
         <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">SSC/HSSC attestation, foreign qualification equivalence.</p>
       </a>
 
-      <!-- FBISE -->
       <a href="authority.html?slug=fbise" class="group p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 dark:hover:border-blue-500 hover:shadow-lg transition">
         <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-400 grid place-items-center font-bold text-sm">FBISE</div>
         <h3 class="mt-4 font-semibold text-lg group-hover:text-blue-700 dark:group-hover:text-blue-400 transition">Federal Board</h3>
         <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Online certificate verification, DMC, corrections.</p>
       </a>
 
-      <!-- BISE Mirpur AJK -->
       <a href="authority.html?slug=bise-mirpur-ajk" class="group p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 dark:hover:border-blue-500 hover:shadow-lg transition">
         <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-400 grid place-items-center font-bold text-sm">BISE</div>
         <h3 class="mt-4 font-semibold text-lg group-hover:text-blue-700 dark:group-hover:text-blue-400 transition">BISE Mirpur AJK</h3>
@@ -240,7 +230,8 @@
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
     });
   </script>
-<script type="module" src="assets/js/chatLoader.js"></script>
+  
+  <!-- Chat Loader (Only Once) -->
   <script type="module" src="assets/js/chatLoader.js"></script>
 </body>
 </html>
