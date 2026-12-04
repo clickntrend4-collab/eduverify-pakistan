@@ -10,7 +10,7 @@
   <meta name="keywords" content="HEC attestation, IBCC equivalence, FBISE verification, BISE Mirpur, degree attestation Pakistan" />
   <meta name="author" content="EduVerify Pakistan" />
 
-  <!-- Open Graph (Facebook/WhatsApp par link share karne ke liye) -->
+  <!-- Open Graph -->
   <meta property="og:title" content="EduVerify Pakistan — Academic Verification Made Simple" />
   <meta property="og:description" content="Clear, step-by-step guidance for degree attestation and verification in Pakistan." />
   <meta property="og:url" content="https://eduverify-pakistan.pages.dev" />
@@ -35,7 +35,7 @@
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-200">
 
-  <!-- ================= HEADER (AUTO-LOADS AUTH STATUS) ================= -->
+  <!-- ================= HEADER (Dynamic with Theme & Auth) ================= -->
   <div id="ev-header"></div>
 
   <!-- ================= AD SLOT: TOP LEADERBOARD ================= -->
@@ -197,13 +197,15 @@
     </div>
   </footer>
 
-  <!-- Year and Chat Loader -->
+  <!-- Scripts -->
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
+  
+  <!-- Chat Widget Loader -->
   <script type="module" src="assets/js/chatLoader.js"></script>
 
-  <!-- Load Dynamic Header -->
+  <!-- Dynamic Header Loader (Handles Theme & Auth) -->
   <script type="module">
     import { mountHeader } from './assets/js/components/header.js';
     mountHeader();
