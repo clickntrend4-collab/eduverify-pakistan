@@ -169,9 +169,20 @@ async function handleSend(e) {
     const data = await res.json();
     addMessage('assistant', data.reply || 'No response.');
   } catch (err) {
-    typingEl.remove();
-    addMessage('assistant', 'Sorry, AI assistant is currently offline. Please try again later or contact support.');
-  } finally {
+  typingEl.remove();
+
+  console.error("EduVerify AI Error:", err);
+
+  let errorMessage = "AI assistant se connection nahi ho saka.";
+
+  if (err.name === "TypeError") {
+    errorMessage += " Network ya Worker URL check karein.";
+  } else {
+    errorMessage += " " + err.message;
+  }
+
+  addMessage('assistant', errorMessage);
+} finally {
     isSending = false;
     sendBtn.disabled = false;
   }
