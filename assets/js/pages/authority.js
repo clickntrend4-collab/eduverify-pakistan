@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Split-Screen Guided Process
+// EduVerify Pakistan — Authority Page (Fixed)
 // ============================================================
 
 import { mountHeader } from '../components/header.js';
@@ -25,8 +25,23 @@ async function boot() {
 }
 
 async function loadAuthority() {
-  const { data } = await supabase.from('authorities').select('*').eq('slug', slug).maybeSingle();
-  if (!data) { $('#authority-header').innerHTML = `<div class="text-red-500 font-bold">Authority not found.</div>`; return; }
+  // Database se authority fetch karein
+  const { data, error } = await supabase
+    .from('authorities')
+    .select('*')
+    .eq('slug', slug)
+    .maybeSingle();
+
+  if (error || !data) {
+    $('#authority-header').innerHTML = `
+      <div class="p-6 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-900 rounded-xl">
+        <h2 class="text-xl font-bold text-red-600 dark:text-red-400 mb-2">Authority not found</h2>
+        <p class="text-red-800 dark:text-red-300">"${escapeHtml(slug)}" database mein mojood nahi hai. Please go back.</p>
+        <a href="index.html#authorities" class="mt-4 inline-block text-sm font-semibold text-blue-700 hover:underline">← Go Back to Authorities</a>
+      </div>
+    `;
+    return;
+  }
   
   currentAuthority = data;
   document.title = `${data.name} — EduVerify Pakistan`;
@@ -47,7 +62,10 @@ async function loadAuthority() {
 async function loadServices() {
   const { data } = await supabase.from('academic_services').select('*').eq('authority_id', currentAuthority.id).eq('is_active', true);
   const container = $('#services-list');
-  if (!data || data.length === 0) { container.innerHTML = `<p class="text-slate-500">No services available.</p>`; return; }
+  if (!data || data.length === 0) { 
+    container.innerHTML = `<p class="text-slate-500">No services available. Admin has not added services yet.</p>`; 
+    return; 
+  }
 
   currentServices = data;
   container.innerHTML = data.map((s) => `
@@ -67,7 +85,7 @@ async function loadServices() {
 }
 
 // ============================================================
-// THE TRAINER LOGIC
+// SPLIT SCREEN GUIDE
 // ============================================================
 async function initGuidedProcess(serviceId) {
   const svc = currentServices.find((s) => s.id === serviceId);
@@ -79,13 +97,11 @@ async function initGuidedProcess(serviceId) {
   currentSteps = data;
   currentStepIndex = 0;
   
-  // Switch UI to Guide Mode
   $('#initial-state').classList.add('hidden');
   $('#active-guide').classList.remove('hidden');
   $('#active-guide').classList.add('flex');
   $('#guide-title').textContent = svc.name;
   
-  // Update Right Panel
   $('#right-panel').innerHTML = `
     <div class="text-center max-w-md w-full">
       <div class="w-20 h-20 mx-auto bg-blue-600 rounded-2xl flex items-center justify-center text-white mb-6 shadow-lg shadow-blue-500/30">
@@ -93,15 +109,11 @@ async function initGuidedProcess(serviceId) {
       </div>
       <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-3">Official Portal</h2>
       <p class="text-slate-600 dark:text-slate-400 mb-8">
-        Click the button below to open the official website in a new tab. Keep this guide open to follow the steps.
+        Click below to open the official portal. Keep this guide open to follow steps.
       </p>
       <a href="${currentPortalUrl}" target="_blank" class="ev-btn ev-btn-primary w-full py-4 text-lg shadow-xl shadow-blue-500/20">
-        Open Official Portal Now
+        Open Official Portal
       </a>
-      <div class="mt-6 flex items-center gap-2 justify-center text-sm text-amber-600 dark:text-amber-500 font-medium">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        Do not close this tab. Follow steps on the left.
-      </div>
     </div>
   `;
 
@@ -125,14 +137,10 @@ function renderGuideStep() {
         <p>${escapeHtml(step.instructions).replace(/\n/g, '<br>')}</p>
       </div>
 
-      <!-- Practical Action Box -->
       <div class="mt-8 p-4 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 rounded-xl">
-        <h4 class="text-sm font-bold text-amber-800 dark:text-amber-300 mb-2 flex items-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
-          How to do this?
-        </h4>
+        <h4 class="text-sm font-bold text-amber-800 dark:text-amber-300 mb-2">Practical Action Required</h4>
         <p class="text-sm text-amber-900 dark:text-amber-200 mb-3">
-          Open the official portal on the right, complete this step, and then come back to click 'Next Step'.
+          Open the official portal on the right, do this step, then come back and click 'Next'.
         </p>
       </div>
       
@@ -140,7 +148,7 @@ function renderGuideStep() {
         ${currentStepIndex > 0 ? `<button id="btn-prev" class="ev-btn ev-btn-secondary">← Back</button>` : `<div></div>`}
         
         ${currentStepIndex < total - 1 
-          ? `<button id="btn-next" class="ev-btn ev-btn-primary">Mark as Done & Next →</button>`
+          ? `<button id="btn-next" class="ev-btn ev-btn-primary">Mark Done & Next →</button>`
           : `<button id="btn-finish" class="ev-btn ev-btn-primary bg-emerald-600 hover:bg-emerald-700">Finish Process ✓</button>`
         }
       </div>
