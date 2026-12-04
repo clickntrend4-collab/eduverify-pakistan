@@ -1,12 +1,12 @@
 // ============================================================
-// EduVerify Pakistan — Admin Panel Logic (with CMS)
+// EduVerify Pakistan — Admin Panel Logic (with Full CMS)
 // ============================================================
 
 import { mountHeader } from '../components/header.js';
 import { requireAuth } from '../auth.js';
 import { supabase } from '../supabaseClient.js';
 import { getState } from '../state.js';
-import { showToast, escapeHtml, formatDate, openModal } from '../ui.js';
+import { showToast, escapeHtml, formatDate } from '../ui.js';
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -23,11 +23,8 @@ async function boot() {
 
   mountHeader();
   setupTabs();
-  
-  // Load initial tab
   loadRequests();
   
-  // Attach listeners
   $('#refresh-requests')?.addEventListener('click', loadRequests);
   $('#refresh-payments')?.addEventListener('click', loadPayments);
   $('#refresh-users')?.addEventListener('click', loadUsers);
@@ -35,6 +32,8 @@ async function boot() {
   $('#btn-add-authority')?.addEventListener('click', () => showAuthorityForm());
   $('#btn-add-service')?.addEventListener('click', () => showServiceForm());
   $('#btn-add-link')?.addEventListener('click', () => showLinkForm());
+  $('#btn-add-video')?.addEventListener('click', () => showVideoForm());
+  $('#btn-add-faq')?.addEventListener('click', () => showFaqForm());
 }
 
 function setupTabs() {
@@ -53,6 +52,8 @@ function setupTabs() {
       if (target === 'authorities') loadAuthorities();
       if (target === 'services') loadServices();
       if (target === 'links') loadLinks();
+      if (target === 'videos') loadVideos();
+      if (target === 'faqs') loadFaqs();
     });
   });
 }
@@ -62,9 +63,7 @@ async function loadRequests() {
   const container = $('#requests-list');
   const { data } = await supabase.from('service_requests').select(`id, status, complexity_level, quoted_amount_pkr, user_message, created_at, service:academic_services(name), profile:profiles(full_name)`).order('created_at', { ascending: false }).limit(50);
 
-  if (!data || data.length === 0) {
-    container.innerHTML = `<div class="ev-empty"><div class="ev-empty-title">No requests yet</div></div>`; return;
-  }
+  if (!data || data.length === 0) { container.innerHTML = `<div class="ev-empty"><div class="ev-empty-title">No requests yet</div></div>`; return; }
   container.innerHTML = data.map((r) => `
     <div class="p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
       <div class="flex items-start justify-between gap-3">
@@ -79,10 +78,8 @@ async function loadRequests() {
       </div>
     </div>
   `).join('');
-  
   container.querySelectorAll('[data-quote]').forEach((btn) => btn.addEventListener('click', () => quoteRequest(btn.dataset.quote)));
 }
-
 async function quoteRequest(id) {
   const amount = prompt('Enter quoted amount in PKR:');
   if (!amount || isNaN(amount)) return;
@@ -96,7 +93,6 @@ async function loadPayments() {
   const { data } = await supabase.from('payment_proofs').select(`id, payment_method, amount_pkr, transaction_id, status, created_at, profile:profiles(full_name)`).order('created_at', { ascending: false }).limit(50);
   
   if (!data || data.length === 0) { container.innerHTML = `<div class="ev-empty"><div class="ev-empty-title">No payments yet</div></div>`; return; }
-  
   container.innerHTML = data.map((p) => `
     <div class="p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
       <div class="flex items-start justify-between gap-3">
@@ -113,7 +109,6 @@ async function loadPayments() {
   `).join('');
   container.querySelectorAll('[data-verify]').forEach((btn) => btn.addEventListener('click', () => verifyPayment(btn.dataset.verify)));
 }
-
 async function verifyPayment(id) {
   const { user } = getState();
   await supabase.from('payment_proofs').update({ status: 'Verified', reviewed_by: user.id, reviewed_at: new Date().toISOString() }).eq('id', id);
@@ -134,7 +129,7 @@ async function loadUsers() {
   `).join('');
 }
 
-/* ================== 4. AUTHORITIES CMS ================== */
+/* ================== 4. AUTHORITIES ================== */
 async function loadAuthorities() {
   const container = $('#authorities-list');
   const { data } = await supabase.from('authorities').select('*').order('name');
@@ -142,21 +137,11 @@ async function loadAuthorities() {
   container.innerHTML = data.map((a) => `
     <div class="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
       <div><div class="font-medium text-sm">${escapeHtml(a.name)}</div><div class="text-xs text-slate-500">${escapeHtml(a.slug)}</div></div>
-      <div class="flex gap-2">
-        <button class="ev-btn ev-btn-secondary text-xs" onclick="window.editAuthority('${a.id}')">Edit</button>
-        <button class="ev-btn ev-btn-secondary text-xs text-red-600" onclick="window.deleteRow('authorities', '${a.id}', loadAuthorities)">Delete</button>
-      </div>
+      <button class="ev-btn ev-btn-secondary text-xs text-red-600" onclick="window.deleteRow('authorities', '${a.id}', window.loadAuthorities)">Delete</button>
     </div>
   `).join('');
   window.loadAuthorities = loadAuthorities;
 }
-
-window.editAuthority = async (id) => {
-  const name = prompt('Authority Name:'); if (!name) return;
-  await supabase.from('authorities').update({ name }).eq('id', id);
-  showToast('success', 'Updated'); window.loadAuthorities();
-};
-
 async function showAuthorityForm() {
   const name = prompt('Authority Name (e.g. BISE Lahore):'); if (!name) return;
   const slug = prompt('Slug (e.g. bise-lahore):'); if (!slug) return;
@@ -164,7 +149,7 @@ async function showAuthorityForm() {
   showToast('success', 'Authority Added'); loadAuthorities();
 }
 
-/* ================== 5. SERVICES CMS ================== */
+/* ================== 5. SERVICES ================== */
 async function loadServices() {
   const container = $('#services-list');
   const { data } = await supabase.from('academic_services').select(`id, name, authority:authorities(name)`).order('name');
@@ -177,7 +162,6 @@ async function loadServices() {
   `).join('');
   window.loadServices = loadServices;
 }
-
 async function showServiceForm() {
   const name = prompt('Service Name:'); if (!name) return;
   const slug = prompt('Slug:'); if (!slug) return;
@@ -187,7 +171,7 @@ async function showServiceForm() {
   showToast('success', 'Service Added'); loadServices();
 }
 
-/* ================== 6. LINKS CMS ================== */
+/* ================== 6. LINKS ================== */
 async function loadLinks() {
   const container = $('#links-list');
   const { data } = await supabase.from('official_links').select(`id, label, url, authority:authorities(name)`).order('label');
@@ -200,12 +184,51 @@ async function loadLinks() {
   `).join('');
   window.loadLinks = loadLinks;
 }
-
 async function showLinkForm() {
   const label = prompt('Link Label:'); if (!label) return;
   const url = prompt('URL (https://...):'); if (!url) return;
   await supabase.from('official_links').insert({ label, url, verification_status: 'Verified' });
   showToast('success', 'Link Added'); loadLinks();
+}
+
+/* ================== 7. VIDEOS ================== */
+async function loadVideos() {
+  const container = $('#videos-list');
+  const { data } = await supabase.from('video_guides').select(`id, title, youtube_video_id, language`).order('title');
+  if (!data) return;
+  container.innerHTML = data.map((v) => `
+    <div class="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
+      <div><div class="font-medium text-sm">${escapeHtml(v.title)}</div><div class="text-xs text-slate-500">${escapeHtml(v.language)} • ID: ${escapeHtml(v.youtube_video_id)}</div></div>
+      <button class="ev-btn ev-btn-secondary text-xs text-red-600" onclick="window.deleteRow('video_guides', '${v.id}', window.loadVideos)">Delete</button>
+    </div>
+  `).join('');
+  window.loadVideos = loadVideos;
+}
+async function showVideoForm() {
+  const title = prompt('Video Title:'); if (!title) return;
+  const yid = prompt('YouTube Video ID (e.g. dQw4w9WgXcQ):'); if (!yid) return;
+  await supabase.from('video_guides').insert({ title, youtube_video_id: yid, language: 'Urdu', is_active: true });
+  showToast('success', 'Video Added'); loadVideos();
+}
+
+/* ================== 8. FAQs ================== */
+async function loadFaqs() {
+  const container = $('#faqs-list');
+  const { data } = await supabase.from('faqs').select(`id, question, answer`).order('created_at');
+  if (!data) return;
+  container.innerHTML = data.map((f) => `
+    <div class="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-start justify-between gap-3">
+      <div><div class="font-medium text-sm">${escapeHtml(f.question)}</div><div class="text-xs text-slate-500 mt-1 line-clamp-2">${escapeHtml(f.answer)}</div></div>
+      <button class="ev-btn ev-btn-secondary text-xs text-red-600 shrink-0" onclick="window.deleteRow('faqs', '${f.id}', window.loadFaqs)">Delete</button>
+    </div>
+  `).join('');
+  window.loadFaqs = loadFaqs;
+}
+async function showFaqForm() {
+  const question = prompt('Question:'); if (!question) return;
+  const answer = prompt('Answer:'); if (!answer) return;
+  await supabase.from('faqs').insert({ question, answer, is_active: true });
+  showToast('success', 'FAQ Added'); loadFaqs();
 }
 
 /* ================== SHARED DELETE ================== */
