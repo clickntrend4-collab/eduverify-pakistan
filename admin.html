@@ -35,7 +35,9 @@
       <button class="admin-tab" data-tab="users">Users</button>
       <button class="admin-tab" data-tab="authorities">Authorities</button>
       <button class="admin-tab" data-tab="services">Services</button>
-      <button class="admin-tab" data-tab="links">Official Links</button>
+      <button class="admin-tab" data-tab="links">Links</button>
+      <button class="admin-tab" data-tab="videos">Videos</button>
+      <button class="admin-tab" data-tab="faqs">FAQs</button>
     </div>
 
     <!-- Tab: Requests -->
@@ -65,7 +67,7 @@
       <div id="users-list" class="space-y-2"><div class="ev-skeleton" style="height:3rem;"></div></div>
     </section>
 
-    <!-- Tab: Authorities CMS -->
+    <!-- Tab: Authorities -->
     <section id="tab-authorities" class="admin-tab-panel hidden">
       <div class="flex items-center justify-between mb-4">
         <h2 class="text-lg font-semibold">Manage Authorities</h2>
@@ -74,7 +76,7 @@
       <div id="authorities-list" class="space-y-2"><div class="ev-skeleton" style="height:3rem;"></div></div>
     </section>
 
-    <!-- Tab: Services CMS -->
+    <!-- Tab: Services -->
     <section id="tab-services" class="admin-tab-panel hidden">
       <div class="flex items-center justify-between mb-4">
         <h2 class="text-lg font-semibold">Manage Services</h2>
@@ -83,7 +85,7 @@
       <div id="services-list" class="space-y-2"><div class="ev-skeleton" style="height:3rem;"></div></div>
     </section>
 
-    <!-- Tab: Links CMS -->
+    <!-- Tab: Links -->
     <section id="tab-links" class="admin-tab-panel hidden">
       <div class="flex items-center justify-between mb-4">
         <h2 class="text-lg font-semibold">Manage Official Links</h2>
@@ -92,13 +94,28 @@
       <div id="links-list" class="space-y-2"><div class="ev-skeleton" style="height:3rem;"></div></div>
     </section>
 
+    <!-- Tab: Videos -->
+    <section id="tab-videos" class="admin-tab-panel hidden">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-semibold">Manage Video Guides</h2>
+        <button id="btn-add-video" class="ev-btn ev-btn-primary text-sm">+ Add Video</button>
+      </div>
+      <div id="videos-list" class="space-y-2"><div class="ev-skeleton" style="height:3rem;"></div></div>
+    </section>
+
+    <!-- Tab: FAQs -->
+    <section id="tab-faqs" class="admin-tab-panel hidden">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-semibold">Manage FAQs</h2>
+        <button id="btn-add-faq" class="ev-btn ev-btn-primary text-sm">+ Add FAQ</button>
+      </div>
+      <div id="faqs-list" class="space-y-2"><div class="ev-skeleton" style="height:3rem;"></div></div>
+    </section>
+
   </main>
 
   <style>
-    .admin-tab {
-      padding: 0.5rem 1rem; border-radius: 0.5rem; font-size: 0.875rem;
-      font-weight: 500; color: #64748b; transition: all 180ms;
-    }
+    .admin-tab { padding: 0.5rem 1rem; border-radius: 0.5rem; font-size: 0.875rem; font-weight: 500; color: #64748b; transition: all 180ms; }
     .admin-tab:hover { background: #f1f5f9; }
     .admin-tab.active { background: #1D4ED8; color: white; }
     .dark .admin-tab:hover { background: #1e293b; }
