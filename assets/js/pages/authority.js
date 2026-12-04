@@ -1,11 +1,11 @@
 // ============================================================
-// EduVerify Pakistan — Authority Detail Page
+// EduVerify Pakistan — Authority Detail Page (Fixed)
 // ============================================================
 
 import { mountHeader } from '../components/header.js';
 import { supabase } from '../supabaseClient.js';
 import { getState } from '../state.js';
-import { showToast, escapeHtml, verificationBadge, formatDate, skeletonLines } from '../ui.js';
+import { showToast, escapeHtml, verificationBadge, formatDate } from '../ui.js';
 
 const $ = (sel) => document.querySelector(sel);
 document.getElementById('year').textContent = new Date().getFullYear();
@@ -25,12 +25,14 @@ async function boot() {
   mountHeader();
   await loadAuthority();
   if (!currentAuthority) return;
+  
   await loadLinks();
   await loadServices();
   await loadSavedSet();
 }
 
 async function loadAuthority() {
+  // Fetch authority by slug
   const { data, error } = await supabase
     .from('authorities')
     .select('*')
@@ -39,7 +41,14 @@ async function loadAuthority() {
     .maybeSingle();
 
   if (error || !data) {
-    $('#authority-header').innerHTML = `<div class="ev-empty"><div class="ev-empty-title">Authority not found</div><div class="ev-empty-desc">This authority may be inactive or unavailable.</div></div>`;
+    $('#authority-header').innerHTML = `
+      <div class="ev-empty p-8 border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/20 rounded-xl">
+        <div class="ev-empty-title text-red-600 dark:text-red-400">Authority not found</div>
+        <div class="ev-empty-desc text-red-800 dark:text-red-300">"${escapeHtml(slug)}" ka data database mein nahi mila.</div>
+        <a href="index.html#authorities" class="mt-4 ev-btn ev-btn-primary">Go Back</a>
+      </div>`;
+    $('#section-links').classList.add('hidden');
+    $('#section-services').classList.add('hidden');
     return;
   }
 
@@ -102,7 +111,7 @@ async function loadServices() {
 
   const container = $('#services-list');
   if (error || !data || data.length === 0) {
-    container.innerHTML = `<div class="ev-empty"><div class="ev-empty-title">No services yet</div></div>`;
+    container.innerHTML = `<div class="ev-empty"><div class="ev-empty-title">No services yet</div><div class="ev-empty-desc">Admin has not added services for this authority.</div></div>`;
     return;
   }
 
@@ -139,11 +148,12 @@ async function openService(serviceId) {
   $('#detail-title').textContent = svc.name;
   $('#section-detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-  $('#steps-list').innerHTML = skeletonLines(3, '2.5rem');
-  $('#docs-list').innerHTML = skeletonLines(2, '2rem');
-  $('#faqs-list').innerHTML = skeletonLines(2, '2rem');
-  $('#videos-list').innerHTML = skeletonLines(1, '6rem');
+  $('#steps-list').innerHTML = `<div class="ev-skeleton" style="height:3rem;margin-bottom:0.5rem;"></div>`;
+  $('#docs-list').innerHTML = `<div class="ev-skeleton" style="height:3rem;"></div>`;
+  $('#faqs-list').innerHTML = `<div class="ev-skeleton" style="height:3rem;"></div>`;
+  $('#videos-list').innerHTML = `<div class="ev-skeleton" style="height:3rem;"></div>`;
 
+  // Fetch all details in parallel
   const [steps, docs, faqs, videos] = await Promise.all([
     supabase.from('procedure_steps').select('*').eq('service_id', serviceId).order('step_number', { ascending: true }),
     supabase.from('document_requirements').select('*').eq('service_id', serviceId).order('requirement_type', { ascending: true }),
@@ -160,7 +170,7 @@ async function openService(serviceId) {
 function renderSteps(steps) {
   const container = $('#steps-list');
   if (!steps.length) {
-    container.innerHTML = `<div class="ev-empty"><div class="ev-empty-title">No steps yet</div></div>`;
+    container.innerHTML = `<div class="ev-empty"><div class="ev-empty-title">No steps added yet</div></div>`;
     return;
   }
   container.innerHTML = steps.map((s) => `
@@ -177,7 +187,7 @@ function renderSteps(steps) {
 function renderDocs(docs) {
   const container = $('#docs-list');
   if (!docs.length) {
-    container.innerHTML = `<div class="ev-empty"><div class="ev-empty-title">No document requirements yet</div></div>`;
+    container.innerHTML = `<div class="ev-empty"><div class="ev-empty-title">No documents required</div></div>`;
     return;
   }
   container.innerHTML = docs.map((d) => `
@@ -216,16 +226,9 @@ function renderVideos(videos) {
   container.innerHTML = videos.map((v) => `
     <div class="mb-4">
       <div class="aspect-video rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800">
-        <iframe
-          class="w-full h-full"
-          src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtube_video_id)}"
-          title="${escapeHtml(v.title)}"
-          loading="lazy"
-          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen></iframe>
+        <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtube_video_id)}" title="${escapeHtml(v.title)}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       </div>
       <div class="mt-2 text-sm font-medium">${escapeHtml(v.title)}</div>
-      <div class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml(v.language || '')}</div>
     </div>
   `).join('');
 }
@@ -233,10 +236,7 @@ function renderVideos(videos) {
 async function loadSavedSet() {
   const { user } = getState();
   if (!user) return;
-  const { data } = await supabase
-    .from('user_saved_services')
-    .select('service_id')
-    .eq('user_id', user.id);
+  const { data } = await supabase.from('user_saved_services').select('service_id').eq('user_id', user.id);
   savedServiceIds = new Set((data || []).map((r) => r.service_id));
 }
 
@@ -250,24 +250,17 @@ async function toggleSave(serviceId) {
   const isSaved = savedServiceIds.has(serviceId);
 
   if (isSaved) {
-    const { error } = await supabase
-      .from('user_saved_services')
-      .delete()
-      .eq('user_id', user.id)
-      .eq('service_id', serviceId);
+    const { error } = await supabase.from('user_saved_services').delete().eq('user_id', user.id).eq('service_id', serviceId);
     if (error) { showToast('error', 'Could not remove', error.message); return; }
     savedServiceIds.delete(serviceId);
     showToast('success', 'Removed from saved');
   } else {
-    const { error } = await supabase
-      .from('user_saved_services')
-      .insert({ user_id: user.id, service_id: serviceId });
+    const { error } = await supabase.from('user_saved_services').insert({ user_id: user.id, service_id: serviceId });
     if (error) { showToast('error', 'Could not save', error.message); return; }
     savedServiceIds.add(serviceId);
     showToast('success', 'Saved to your dashboard');
   }
 
-  // Update button labels
   document.querySelectorAll(`[data-action="save"][data-service-id="${serviceId}"]`).forEach((btn) => {
     btn.textContent = savedServiceIds.has(serviceId) ? 'Saved ✓' : 'Save';
   });
