@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Auth Page Logic (Fixed Redirect)
+// EduVerify Pakistan — Auth Page (Redirect to Home)
 // ============================================================
 
 import { showToast } from '../ui.js';
@@ -128,9 +128,9 @@ el.panelPassword.addEventListener('submit', async (e) => {
       if (!res.ok) {
         showToast('error', 'Sign up failed', res.error);
       } else {
-        showToast('success', 'Account created', 'Redirecting to dashboard...');
-        // FIX: Seedha Dashboard par bhejein
-        setTimeout(() => (window.location.href = 'dashboard.html'), 1000);
+        showToast('success', 'Account created', 'Redirecting to Homepage...');
+        // FIX: Signup ke baad Homepage par bhejein
+        setTimeout(() => (window.location.href = 'index.html'), 1000);
       }
     } else {
       const res = await signInWithPassword(email, password);
@@ -138,8 +138,8 @@ el.panelPassword.addEventListener('submit', async (e) => {
         showToast('error', 'Sign in failed', res.error);
       } else {
         showToast('success', 'Signed in', 'Redirecting...');
-        // FIX: Seedha Dashboard par bhejein
-        setTimeout(() => (window.location.href = 'dashboard.html'), 800);
+        // FIX: Login ke baad Homepage par bhejein
+        setTimeout(() => (window.location.href = 'index.html'), 800);
       }
     }
   } catch (err) {
@@ -197,7 +197,7 @@ el.panelOtp.addEventListener('submit', async (e) => {
   }
 
   showToast('success', 'Signed in', 'Redirecting...');
-  setTimeout(() => (window.location.href = 'dashboard.html'), 800);
+  setTimeout(() => (window.location.href = 'index.html'), 800);
 });
 
 el.btnForgot.addEventListener('click', async () => {
@@ -218,5 +218,5 @@ renderMode();
 renderTab();
 
 initAuth((user) => {
-  if (user) window.location.href = 'dashboard.html';
+  if (user) window.location.href = 'index.html';
 });
