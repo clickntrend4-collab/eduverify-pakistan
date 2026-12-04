@@ -3,27 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  
-  <!-- SEO Meta Tags -->
   <title>EduVerify Pakistan — Academic Verification & Attestation Guide</title>
   <meta name="description" content="Independent guidance platform for HEC, IBCC, FBISE, and BISE Mirpur AJK degree attestation, verification, and equivalence in Pakistan." />
-  <meta name="keywords" content="HEC attestation, IBCC equivalence, FBISE verification, BISE Mirpur, degree attestation Pakistan" />
-  <meta name="author" content="EduVerify Pakistan" />
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="EduVerify Pakistan — Academic Verification Made Simple" />
-  <meta property="og:description" content="Clear, step-by-step guidance for degree attestation and verification in Pakistan." />
-  <meta property="og:url" content="https://eduverify-pakistan.pages.dev" />
-  <meta property="og:type" content="website" />
   
-  <!-- Tailwind CSS -->
   <script src="assets/js/tailwind-setup.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Design tokens -->
   <link rel="stylesheet" href="assets/css/tokens.css" />
-
-  <!-- FOUC prevention -->
   <script>
     (function() {
       const saved = localStorage.getItem('theme');
@@ -35,17 +20,9 @@
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-200">
 
-  <!-- ================= HEADER ================= -->
   <div id="ev-header"></div>
 
-  <!-- ================= AD SLOT ================= -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-3">
-    <div data-ad-slot="top-leaderboard" class="h-[90px] rounded-lg border border-dashed border-slate-300 dark:border-slate-700 grid place-items-center text-xs text-slate-400">
-      Advertisement Slot — Top Leaderboard
-    </div>
-  </div>
-
-  <!-- ================= HERO ================= -->
+  <!-- HERO SECTION -->
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
     <div class="max-w-3xl">
       <span class="inline-flex items-center gap-2 text-xs font-medium px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900">
@@ -53,9 +30,10 @@
         Verified official links · Independent guidance
       </span>
 
-      <h1 class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
+      <!-- FIXED TEXT: Removed opacity/blur classes -->
+      <h1 class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight text-slate-900 dark:text-white">
         Academic verification,<br />
-        <span class="text-blue-700 dark:text-blue-400">made simple.</span>
+        <span class="text-blue-700 dark:text-blue-500">made simple.</span>
       </h1>
 
       <p class="mt-5 text-lg text-slate-600 dark:text-slate-400 max-w-2xl">
@@ -63,149 +41,56 @@
       </p>
 
       <div class="mt-8 flex flex-wrap gap-3">
-        <!-- FIX: Get Started button goes to dashboard, not signup -->
-        <a href="dashboard.html" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold transition">
+        <a href="auth.html?mode=signup" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold transition shadow-lg shadow-blue-500/30">
           Get Started Free
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
         </a>
-        <a href="#authorities" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold transition">
+        <a href="#authorities" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold transition">
           Explore Authorities
         </a>
-      </div>
-
-      <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slate-500 dark:text-slate-400">
-        <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Official portal links</span>
-        <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Bilingual AI assistant</span>
-        <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Optional DFY assistance</span>
       </div>
     </div>
   </section>
 
-  <!-- ================= AUTHORITIES ================= -->
+  <!-- AUTHORITIES SECTION -->
   <section id="authorities" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
     <div class="mb-10">
-      <h2 class="text-3xl font-bold tracking-tight">Supported Authorities</h2>
+      <h2 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Supported Authorities</h2>
       <p class="mt-2 text-slate-600 dark:text-slate-400">Verified official links and step-by-step guidance for each authority.</p>
     </div>
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
       <a href="authority.html?slug=hec" class="group p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 dark:hover:border-blue-500 hover:shadow-lg transition">
-        <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-400 grid place-items-center font-bold text-sm">HEC</div>
-        <h3 class="mt-4 font-semibold text-lg group-hover:text-blue-700 dark:group-hover:text-blue-400 transition">Higher Education Commission</h3>
+        <div class="w-12 h-12 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-400 grid place-items-center font-bold text-sm">HEC</div>
+        <h3 class="mt-4 font-semibold text-lg group-hover:text-blue-700 dark:group-hover:text-blue-400 transition text-slate-900 dark:text-white">Higher Education Commission</h3>
         <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Degree attestation, foreign equivalence, document standards.</p>
       </a>
 
       <a href="authority.html?slug=ibcc" class="group p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 dark:hover:border-blue-500 hover:shadow-lg transition">
-        <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-400 grid place-items-center font-bold text-sm">IBCC</div>
-        <h3 class="mt-4 font-semibold text-lg group-hover:text-blue-700 dark:group-hover:text-blue-400 transition">Inter Board Committee</h3>
+        <div class="w-12 h-12 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-400 grid place-items-center font-bold text-sm">IBCC</div>
+        <h3 class="mt-4 font-semibold text-lg group-hover:text-blue-700 dark:group-hover:text-blue-400 transition text-slate-900 dark:text-white">Inter Board Committee</h3>
         <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">SSC/HSSC attestation, foreign qualification equivalence.</p>
       </a>
 
       <a href="authority.html?slug=fbise" class="group p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 dark:hover:border-blue-500 hover:shadow-lg transition">
-        <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-400 grid place-items-center font-bold text-sm">FBISE</div>
-        <h3 class="mt-4 font-semibold text-lg group-hover:text-blue-700 dark:group-hover:text-blue-400 transition">Federal Board</h3>
+        <div class="w-12 h-12 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-400 grid place-items-center font-bold text-sm">FBISE</div>
+        <h3 class="mt-4 font-semibold text-lg group-hover:text-blue-700 dark:group-hover:text-blue-400 transition text-slate-900 dark:text-white">Federal Board</h3>
         <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Online certificate verification, DMC, corrections.</p>
       </a>
 
       <a href="authority.html?slug=bise-mirpur-ajk" class="group p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 dark:hover:border-blue-500 hover:shadow-lg transition">
-        <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-400 grid place-items-center font-bold text-sm">BISE</div>
-        <h3 class="mt-4 font-semibold text-lg group-hover:text-blue-700 dark:group-hover:text-blue-400 transition">BISE Mirpur AJK</h3>
+        <div class="w-12 h-12 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-400 grid place-items-center font-bold text-sm">BISE</div>
+        <h3 class="mt-4 font-semibold text-lg group-hover:text-blue-700 dark:group-hover:text-blue-400 transition text-slate-900 dark:text-white">BISE Mirpur AJK</h3>
         <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Online E-Verification, certificate & result verification.</p>
       </a>
     </div>
   </section>
 
-  <!-- ================= AD SLOT ================= -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div data-ad-slot="in-content" class="h-[120px] rounded-lg border border-dashed border-slate-300 dark:border-slate-700 grid place-items-center text-xs text-slate-400">
-      Advertisement Slot — In-Content
-    </div>
-  </div>
-
-  <!-- ================= HOW IT WORKS ================= -->
-  <section id="how-it-works" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-    <div class="mb-10">
-      <h2 class="text-3xl font-bold tracking-tight">How It Works</h2>
-      <p class="mt-2 text-slate-600 dark:text-slate-400">Four simple steps from confusion to clarity.</p>
-    </div>
-
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      <div class="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-        <div class="w-9 h-9 rounded-lg bg-blue-700 text-white grid place-items-center font-bold">1</div>
-        <h3 class="mt-4 font-semibold">Find Your Process</h3>
-        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Answer 4 quick questions. Get the exact authority sequence.</p>
-      </div>
-      <div class="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-        <div class="w-9 h-9 rounded-lg bg-blue-700 text-white grid place-items-center font-bold">2</div>
-        <h3 class="mt-4 font-semibold">Check Documents</h3>
-        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Interactive checklist with exact format specs.</p>
-      </div>
-      <div class="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-        <div class="w-9 h-9 rounded-lg bg-blue-700 text-white grid place-items-center font-bold">3</div>
-        <h3 class="mt-4 font-semibold">Follow the Steps</h3>
-        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Persistent progress tracking — resume anytime.</p>
-      </div>
-      <div class="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-        <div class="w-9 h-9 rounded-lg bg-blue-700 text-white grid place-items-center font-bold">4</div>
-        <h3 class="mt-4 font-semibold">Get Help (Optional)</h3>
-        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Ask AI or request Done-For-You assistance.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= AI ASSISTANT ================= -->
-  <section id="ai-assistant" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-    <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-blue-50 to-slate-50 dark:from-slate-900 dark:to-slate-950 p-8 sm:p-12">
-      <div class="max-w-2xl">
-        <span class="inline-block text-xs font-medium px-3 py-1 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">24/7 AI Assistant</span>
-        <h2 class="mt-4 text-3xl font-bold tracking-tight">Ask anything, in your language.</h2>
-        <p class="mt-3 text-slate-600 dark:text-slate-400">
-          English, Roman Urdu, or Urdu — our AI assistant answers questions about HEC, IBCC, FBISE, and BISE Mirpur AJK processes, grounded in verified records.
-        </p>
-        <!-- FIX: Button now takes you to dashboard -->
-        <a href="dashboard.html" class="mt-6 inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold transition">
-          Try the Assistant
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= LEGAL ================= -->
-  <section id="legal" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-    <div class="p-6 rounded-xl border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/40">
-      <h3 class="font-semibold text-amber-800 dark:text-amber-300">Important Legal Notice</h3>
-      <p class="mt-2 text-sm text-amber-900 dark:text-amber-200/80">
-        EduVerify Pakistan is an <strong>independent private guidance platform</strong>. It is <strong>NOT</strong> a government body, ministry, board, or official portal of HEC, IBCC, FBISE, or BISE Mirpur AJK. We cannot independently attest, verify, approve, or issue official documents. Final authority always rests with the respective official institution. We never ask for your portal passwords, OTPs, or bank PINs.
-      </p>
-    </div>
-  </section>
-
-  <!-- ================= AD SLOT ================= -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
-    <div data-ad-slot="footer" class="h-[90px] rounded-lg border border-dashed border-slate-300 dark:border-slate-700 grid place-items-center text-xs text-slate-400">
-      Advertisement Slot — Footer
-    </div>
-  </div>
-
-  <!-- ================= FOOTER ================= -->
-  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
-      <p>© <span id="year"></span> EduVerify Pakistan. Independent platform.</p>
-      <div class="flex gap-5">
-        <a href="privacy.html" class="hover:text-blue-700 dark:hover:text-blue-400">Privacy Policy</a>
-        <a href="#legal" class="hover:text-blue-700 dark:hover:text-blue-400">Legal</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Scripts -->
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('year')?.textContent = new Date().getFullYear();
   </script>
   
   <script type="module" src="assets/js/chatLoader.js"></script>
-
   <script type="module">
     import { mountHeader } from './assets/js/components/header.js';
     mountHeader();
