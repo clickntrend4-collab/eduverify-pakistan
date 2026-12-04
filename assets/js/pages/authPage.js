@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Auth Page Logic
+// EduVerify Pakistan — Auth Page Logic (Fixed Redirect)
 // ============================================================
 
 import { showToast } from '../ui.js';
@@ -12,7 +12,6 @@ import {
   initAuth,
 } from '../auth.js';
 
-/* ---------- DOM ---------- */
 const $ = (sel) => document.querySelector(sel);
 
 const el = {
@@ -37,15 +36,12 @@ const el = {
   btnToggleMode: $('#btn-toggle-mode'),
 };
 
-/* ---------- STATE ---------- */
-let mode = 'signin'; // 'signin' | 'signup'
-let activeTab = 'password'; // 'password' | 'otp'
+let mode = 'signin'; 
+let activeTab = 'password'; 
 
-/* ---------- URL PARAMS ---------- */
 const params = new URLSearchParams(window.location.search);
 if (params.get('mode') === 'signup') mode = 'signup';
 
-/* ---------- HELPERS ---------- */
 function clearErrors() {
   document.querySelectorAll('.ev-error-text').forEach((n) => (n.textContent = ''));
   document.querySelectorAll('.ev-field').forEach((n) => n.classList.remove('ev-field-error'));
@@ -101,7 +97,6 @@ function renderTab() {
   el.panelOtp.classList.toggle('hidden', isPw);
 }
 
-/* ---------- EVENTS ---------- */
 el.tabPassword.addEventListener('click', () => { activeTab = 'password'; renderTab(); });
 el.tabOtp.addEventListener('click', () => { activeTab = 'otp'; renderTab(); });
 
@@ -111,7 +106,6 @@ el.btnToggleMode.addEventListener('click', () => {
   renderMode();
 });
 
-/* Password form submit */
 el.panelPassword.addEventListener('submit', async (e) => {
   e.preventDefault();
   clearErrors();
@@ -134,18 +128,18 @@ el.panelPassword.addEventListener('submit', async (e) => {
       if (!res.ok) {
         showToast('error', 'Sign up failed', res.error);
       } else {
-        showToast('success', 'Account created', 'Check your email to confirm, then sign in.');
-        mode = 'signin';
-        renderMode();
+        showToast('success', 'Account created', 'Redirecting to dashboard...');
+        // FIX: Seedha Dashboard par bhejein
+        setTimeout(() => (window.location.href = 'dashboard.html'), 1000);
       }
     } else {
       const res = await signInWithPassword(email, password);
       if (!res.ok) {
         showToast('error', 'Sign in failed', res.error);
       } else {
-        showToast('success', 'Signed in', 'Redirecting…');
-        const redirect = params.get('redirect') || 'dashboard.html';
-        setTimeout(() => (window.location.href = redirect), 600);
+        showToast('success', 'Signed in', 'Redirecting...');
+        // FIX: Seedha Dashboard par bhejein
+        setTimeout(() => (window.location.href = 'dashboard.html'), 800);
       }
     }
   } catch (err) {
@@ -156,7 +150,6 @@ el.panelPassword.addEventListener('submit', async (e) => {
   }
 });
 
-/* Send OTP */
 el.btnSendOtp.addEventListener('click', async () => {
   clearErrors();
   const email = el.emailOtp.value.trim();
@@ -174,12 +167,11 @@ el.btnSendOtp.addEventListener('click', async () => {
     return;
   }
 
-  showToast('success', 'Sent', 'Check your email for the link or 6-digit code.');
+  showToast('success', 'Sent', 'Check your email for the code.');
   el.fieldOtpCode.style.display = '';
   el.btnVerifyOtp.style.display = '';
 });
 
-/* Verify OTP */
 el.panelOtp.addEventListener('submit', async (e) => {
   e.preventDefault();
   clearErrors();
@@ -188,7 +180,7 @@ el.panelOtp.addEventListener('submit', async (e) => {
   const token = el.otpCode.value.trim();
 
   if (!/^\d{6}$/.test(token)) {
-    showError('otp-code', 'Enter the 6-digit code from your email.');
+    showError('otp-code', 'Enter the 6-digit code.');
     return;
   }
 
@@ -204,16 +196,14 @@ el.panelOtp.addEventListener('submit', async (e) => {
     return;
   }
 
-  showToast('success', 'Signed in', 'Redirecting…');
-  const redirect = params.get('redirect') || 'dashboard.html';
-  setTimeout(() => (window.location.href = redirect), 600);
+  showToast('success', 'Signed in', 'Redirecting...');
+  setTimeout(() => (window.location.href = 'dashboard.html'), 800);
 });
 
-/* Forgot password */
 el.btnForgot.addEventListener('click', async () => {
   const email = el.emailPw.value.trim();
   if (!isValidEmail(email)) {
-    showError('email-pw', 'Enter your email first, then click Forgot password.');
+    showError('email-pw', 'Enter your email first.');
     return;
   }
   const res = await sendPasswordReset(email);
@@ -224,14 +214,9 @@ el.btnForgot.addEventListener('click', async () => {
   }
 });
 
-/* ---------- BOOT ---------- */
 renderMode();
 renderTab();
 
-// If already logged in, redirect straight to dashboard
 initAuth((user) => {
-  if (user) {
-    const redirect = params.get('redirect') || 'dashboard.html';
-    window.location.href = redirect;
-  }
+  if (user) window.location.href = 'dashboard.html';
 });
