@@ -21,12 +21,6 @@
 
   <div id="ev-header"></div>
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
-    <div data-ad-slot="top-leaderboard" class="h-[90px] rounded-lg border border-dashed border-slate-300 dark:border-slate-700 grid place-items-center text-xs text-slate-400">
-      Advertisement Slot — Top Leaderboard
-    </div>
-  </div>
-
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
     <div class="mb-8">
@@ -39,73 +33,84 @@
 
     <div class="grid lg:grid-cols-3 gap-8">
 
-      <!-- Main Column -->
       <div class="lg:col-span-2 space-y-8">
-
-        <section id="section-links" class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
-          <h2 class="text-xl font-bold mb-4">Official Links</h2>
-          <div id="links-list">
-            <div class="ev-skeleton" style="height:3rem;margin-bottom:0.5rem;"></div>
-            <div class="ev-skeleton" style="height:3rem;"></div>
-          </div>
+        <!-- Official Links Section -->
+        <section id="section-links" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
+          <h2 class="text-xl font-bold mb-4">Official Portals</h2>
+          <div id="links-list" class="space-y-3"></div>
         </section>
 
-        <section id="section-services" class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
+        <!-- Services List -->
+        <section id="section-services" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
           <h2 class="text-xl font-bold mb-4">Services</h2>
-          <div id="services-list">
-            <div class="ev-skeleton" style="height:4rem;margin-bottom:0.5rem;"></div>
-            <div class="ev-skeleton" style="height:4rem;"></div>
-          </div>
+          <div id="services-list" class="space-y-4"></div>
         </section>
 
-        <div data-ad-slot="in-content" class="h-[120px] rounded-lg border border-dashed border-slate-300 dark:border-slate-700 grid place-items-center text-xs text-slate-400">
-          Advertisement Slot — In-Content
-        </div>
-
-        <!-- Detail Section (Steps) -->
-        <section id="section-detail" class="hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
-          <h2 id="detail-title" class="text-2xl font-bold mb-6 text-blue-700 dark:text-blue-400">Service Details</h2>
-
-          <div class="mb-10">
-            <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200 mb-4 border-b border-slate-200 dark:border-slate-800 pb-2">Step-by-Step Guide</h3>
-            <div id="steps-list" class="space-y-4"></div>
-          </div>
-
-          <div class="mb-10">
-            <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200 mb-4 border-b border-slate-200 dark:border-slate-800 pb-2">Document Checklist</h3>
-            <div id="docs-list" class="space-y-3"></div>
-          </div>
-
-          <div class="mb-10">
-            <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200 mb-4 border-b border-slate-200 dark:border-slate-800 pb-2">FAQs</h3>
-            <div id="faqs-list" class="space-y-3"></div>
-          </div>
-
-          <div>
-            <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200 mb-4 border-b border-slate-200 dark:border-slate-800 pb-2">Video Guides</h3>
-            <div id="videos-list" class="space-y-6"></div>
-          </div>
+        <!-- Floating Guide Container -->
+        <section id="section-detail" class="hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+          <!-- Guide content will be injected here by JS -->
         </section>
 
       </div>
 
       <!-- Sidebar -->
       <aside class="space-y-6">
-        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
           <h3 class="text-lg font-bold mb-3">Verified Status</h3>
           <div id="sidebar-status">—</div>
           <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
             We verify official links regularly. Always confirm on the official portal before paying any fee.
           </p>
         </div>
-
-        <div data-ad-slot="sidebar" class="h-[300px] rounded-lg border border-dashed border-slate-300 dark:border-slate-700 grid place-items-center text-xs text-slate-400">
-          Advertisement Slot — Sidebar
-        </div>
       </aside>
 
     </div>
   </main>
+
+  <!-- FLOATING GUIDE OVERLAY -->
+  <div id="guide-overlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col border border-slate-200 dark:border-slate-700">
+      
+      <!-- Guide Header -->
+      <div class="flex items-center justify-between p-6 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 rounded-t-2xl">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-400 flex items-center justify-center font-bold">AI</div>
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white" id="guide-title">Guided Process</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Follow these steps on the official website</p>
+          </div>
+        </div>
+        <button id="close-guide" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 transition">
+          ✕
+        </button>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="px-6 pt-4">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-blue-700 dark:text-blue-400">STEP <span id="guide-step-current">1</span> OF <span id="guide-step-total">5</span></span>
+          <span id="guide-percent" class="text-xs font-bold text-slate-500">0% Complete</span>
+        </div>
+        <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2">
+          <div id="guide-progress-bar" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Guide Content (Scrollable) -->
+      <div class="p-6 overflow-y-auto flex-1" id="guide-content">
+        <!-- Steps go here -->
+      </div>
+
+      <!-- Guide Footer -->
+      <div class="p-6 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 rounded-b-2xl flex justify-between items-center">
+        <p class="text-xs text-slate-500 dark:text-slate-400 max-w-xs">Keep this window open while you work on the official portal.</p>
+        <button id="btn-open-portal" class="ev-btn ev-btn-primary">
+          Open Official Portal <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </div>
 
   <script type="module" src="assets/js/pages/authority.js"></script>
 </body>
