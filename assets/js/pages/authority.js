@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Split Screen (Professional Fallback)
+// EduVerify Pakistan — Authority Guide (All Services)
 // ============================================================
 
 import { mountHeader } from '../components/header.js';
@@ -47,13 +47,13 @@ async function loadAuthority() {
 }
 
 async function loadServices() {
-  const { data } = await supabase.from('academic_services').select('*').eq('authority_id', currentAuthority.id).eq('is_active', true);
+  const { data } = await supabase.from('academic_services').select('*').eq('authority_id', currentAuthority.id).eq('is_active', true).order('name');
   const container = $('#services-list');
   if (!data || data.length === 0) { container.innerHTML = `<p class="text-slate-500">No services available.</p>`; return; }
 
   currentServices = data;
   container.innerHTML = data.map((s) => `
-    <button class="w-full text-left bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition group" data-service-id="${s.id}">
+    <button class="w-full text-left bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition group mb-3" data-service-id="${s.id}">
       <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-blue-600 mb-1">${escapeHtml(s.name)}</h3>
       <p class="text-sm text-slate-500 dark:text-slate-400 mb-3">${escapeHtml(s.description || 'Step-by-step guide.')}</p>
       <div class="text-blue-600 text-sm font-semibold flex items-center gap-1">Start Guide <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></div>
@@ -85,22 +85,19 @@ async function initGuidedProcess(serviceId) {
   $('#active-guide').classList.add('flex');
   $('#guide-title').textContent = svc.name;
   
-  // Right Panel Layout
   $('#right-panel').innerHTML = `
     <div class="w-full h-full flex flex-col bg-white dark:bg-slate-900">
       <div class="p-4 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center bg-slate-50 dark:bg-slate-800">
         <span class="font-bold text-sm">${t('official_portal', lang)}</span>
         <a href="${currentPortalUrl}" target="_blank" class="ev-btn ev-btn-secondary text-xs py-1.5 px-3">Open in New Tab ↗</a>
       </div>
-      
-      <!-- Iframe Area -->
       <div class="flex-1 relative overflow-hidden bg-slate-100 dark:bg-slate-800 flex flex-col items-center justify-center p-8 text-center">
         <div class="max-w-md">
           <div class="w-16 h-16 mx-auto bg-blue-100 dark:bg-blue-900/50 rounded-2xl flex items-center justify-center text-blue-600 dark:text-blue-400 mb-4">
              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
           </div>
           <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Ready to Proceed</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">For your security, some official portals (like IBCC) do not allow embedding inside other websites. Please open the portal in a new tab to continue.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">For security, official portals cannot be embedded. Please open the portal in a new tab to continue.</p>
           <a href="${currentPortalUrl}" target="_blank" class="ev-btn ev-btn-primary w-full py-3 text-base shadow-lg shadow-blue-500/20">
             Open Official Portal
           </a>
@@ -132,14 +129,11 @@ function renderGuideStep() {
 
       <div class="mt-8 p-4 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 rounded-xl">
         <h4 class="text-sm font-bold text-amber-800 dark:text-amber-300 mb-2">${t('practical_action', lang)}</h4>
-        <p class="text-sm text-amber-900 dark:text-amber-200 mb-3">
-          ${t('practical_desc', lang)}
-        </p>
+        <p class="text-sm text-amber-900 dark:text-amber-200 mb-3">${t('practical_desc', lang)}</p>
       </div>
       
       <div class="mt-8 flex items-center justify-between pt-6 border-t border-slate-100 dark:border-slate-800">
         ${currentStepIndex > 0 ? `<button id="btn-prev" class="ev-btn ev-btn-secondary">${t('back', lang)}</button>` : `<div></div>`}
-        
         ${currentStepIndex < total - 1 
           ? `<button id="btn-next" class="ev-btn ev-btn-primary">${t('mark_done', lang)} →</button>`
           : `<button id="btn-finish" class="ev-btn ev-btn-primary bg-emerald-600 hover:bg-emerald-700">${t('finish', lang)} ✓</button>`
