@@ -119,3 +119,16 @@ h1, h2, h3, h4 { color: var(--ev-text); font-weight: 700; letter-spacing: -0.02e
   transition: all 0.2s ease;
 }
 .ev-step-card:hover { border-color: var(--ev-blue-600); box-shadow: var(--ev-shadow); }
+/* Force text visibility in both themes */
+.nav-link {
+  color: #475569; /* Light mode default */
+}
+.dark .nav-link {
+  color: #E2E8F0; /* Dark mode */
+}
+
+/* Fix for dropdowns */
+.dark .dropdown-menu {
+  background-color: #0F172A;
+  border-color: #1E293B;
+}
