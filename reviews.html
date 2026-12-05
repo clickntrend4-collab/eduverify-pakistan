@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Reviews — EduVerify Pakistan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+  <div id="ev-header"></div>
+  <main class="max-w-4xl mx-auto px-6 py-16">
+    <h1 class="text-4xl font-bold mb-8 text-center">What Students Say</h1>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <p class="text-slate-600 dark:text-slate-400 italic mb-4">"This platform saved me so much confusion. The step-by-step guide for IBCC was exactly what I needed."</p>
+        <p class="font-bold text-sm">— Ali Raza</p>
+      </div>
+      <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <p class="text-slate-600 dark:text-slate-400 italic mb-4">"The AI assistant answered my questions about HEC equivalence instantly. Highly recommended!"</p>
+        <p class="font-bold text-sm">— Fatima Noor</p>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { mountHeader } from './assets/js/components/header.js';
+    mountHeader();
+  </script>
+</body>
+</html>
