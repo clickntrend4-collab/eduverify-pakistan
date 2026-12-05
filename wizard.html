@@ -17,29 +17,6 @@
       }
     })();
   </script>
-  <style>
-    .wizard-card {
-      transition: all 0.2s ease;
-      border: 2px solid transparent;
-    }
-    .wizard-card:hover {
-      border-color: #2563EB;
-      background-color: #EFF6FF;
-      transform: translateY(-2px);
-    }
-    .dark .wizard-card:hover {
-      background-color: #1E3A8A;
-      border-color: #3B82F6;
-    }
-    .wizard-card.selected {
-      border-color: #1D4ED8;
-      background-color: #EFF6FF;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
-    }
-    .dark .wizard-card.selected {
-      background-color: #1E3A8A;
-    }
-  </style>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col min-h-screen">
 
@@ -49,7 +26,7 @@
 
     <!-- Header -->
     <div class="text-center mb-10">
-      <h1 class="text-3xl font-extrabold tracking-tight mb-2">Find Your Process</h1>
+      <h1 class="text-3xl font-extrabold tracking-tight mb-2 text-slate-900 dark:text-white">Find Your Process</h1>
       <p class="text-slate-600 dark:text-slate-400">Answer 3 simple questions to get your exact roadmap.</p>
     </div>
 
@@ -68,86 +45,86 @@
     <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10">
 
       <!-- Step 1: Education Level -->
-      <div id="step-1" class="animate-fade-in">
-        <h2 class="text-2xl font-bold mb-6">What is your current education level?</h2>
+      <div id="step-1">
+        <h2 class="text-2xl font-bold mb-6 text-slate-900 dark:text-white">What is your current education level?</h2>
         <div class="grid sm:grid-cols-2 gap-4">
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="education" data-value="matric">
             <div class="font-bold text-lg">Matric / SSC</div>
-            <div class="text-sm text-slate-500 mt-1">9th or 10th Grade</div>
+            <div class="text-sm mt-1">9th or 10th Grade</div>
           </button>
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="education" data-value="inter">
             <div class="font-bold text-lg">Intermediate / HSSC</div>
-            <div class="text-sm text-slate-500 mt-1">11th or 12th Grade</div>
+            <div class="text-sm mt-1">11th or 12th Grade</div>
           </button>
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="education" data-value="bachelors">
             <div class="font-bold text-lg">Bachelor's Degree</div>
-            <div class="text-sm text-slate-500 mt-1">Graduation / BA / BSc</div>
+            <div class="text-sm mt-1">Graduation / BA / BSc</div>
           </button>
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="education" data-value="masters">
             <div class="font-bold text-lg">Master's Degree</div>
-            <div class="text-sm text-slate-500 mt-1">Post-Graduation / MA / MSc</div>
+            <div class="text-sm mt-1">Post-Graduation / MA / MSc</div>
           </button>
         </div>
       </div>
 
       <!-- Step 2: Board / University -->
-      <div id="step-2" class="hidden animate-fade-in">
-        <h2 class="text-2xl font-bold mb-6">Who issued your documents?</h2>
+      <div id="step-2" class="hidden">
+        <h2 class="text-2xl font-bold mb-6 text-slate-900 dark:text-white">Who issued your documents?</h2>
         <div class="grid sm:grid-cols-2 gap-4">
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="board" data-value="fbise">
             <div class="font-bold text-lg">FBISE</div>
-            <div class="text-sm text-slate-500 mt-1">Federal Board</div>
+            <div class="text-sm mt-1">Federal Board</div>
           </button>
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="board" data-value="bise-mirpur-ajk">
             <div class="font-bold text-lg">BISE Mirpur AJK</div>
-            <div class="text-sm text-slate-500 mt-1">AJK Board</div>
+            <div class="text-sm mt-1">AJK Board</div>
           </button>
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="board" data-value="provincial">
             <div class="font-bold text-lg">Provincial BISE</div>
-            <div class="text-sm text-slate-500 mt-1">Lahore, Karachi, Peshawar, etc.</div>
+            <div class="text-sm mt-1">Lahore, Karachi, Peshawar, etc.</div>
           </button>
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="board" data-value="hec">
             <div class="font-bold text-lg">University / HEC</div>
-            <div class="text-sm text-slate-500 mt-1">For Degrees only</div>
+            <div class="text-sm mt-1">For Degrees only</div>
           </button>
         </div>
       </div>
 
       <!-- Step 3: Purpose -->
-      <div id="step-3" class="hidden animate-fade-in">
-        <h2 class="text-2xl font-bold mb-6">What do you need to do?</h2>
+      <div id="step-3" class="hidden">
+        <h2 class="text-2xl font-bold mb-6 text-slate-900 dark:text-white">What do you need to do?</h2>
         <div class="grid sm:grid-cols-2 gap-4">
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="purpose" data-value="attestation">
             <div class="font-bold text-lg">Attestation</div>
-            <div class="text-sm text-slate-500 mt-1">Get stamp from authority</div>
+            <div class="text-sm mt-1">Get stamp from authority</div>
           </button>
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="purpose" data-value="verification">
             <div class="font-bold text-lg">Verification</div>
-            <div class="text-sm text-slate-500 mt-1">Verify certificate/DMC online</div>
+            <div class="text-sm mt-1">Verify certificate/DMC online</div>
           </button>
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="purpose" data-value="equivalence">
             <div class="font-bold text-lg">Equivalence</div>
-            <div class="text-sm text-slate-500 mt-1">Foreign degree equivalence</div>
+            <div class="text-sm mt-1">Foreign degree equivalence</div>
           </button>
         </div>
       </div>
 
       <!-- Result Screen -->
-      <div id="result-screen" class="hidden animate-fade-in">
+      <div id="result-screen" class="hidden">
         <div class="text-center mb-8">
           <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
           </div>
-          <h2 class="text-2xl font-bold">Your Recommended Roadmap</h2>
+          <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Your Recommended Roadmap</h2>
           <p class="text-slate-500 mt-2">Follow these steps in order.</p>
         </div>
         <div id="roadmap-list" class="space-y-4 mb-8"></div>
         <div class="flex justify-center gap-4">
-          <button id="btn-restart" class="px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition">Start Over</button>
+          <button id="btn-restart" class="px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition">Start Over</button>
         </div>
       </div>
 
-      <!-- Navigation (Only visible in steps) -->
+      <!-- Navigation -->
       <div id="nav-buttons" class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 flex justify-between">
         <button id="btn-prev" class="px-6 py-2.5 rounded-xl font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition disabled:opacity-50" disabled>Back</button>
         <button id="btn-next" class="px-6 py-2.5 rounded-xl font-semibold bg-blue-700 text-white hover:bg-blue-800 transition disabled:opacity-50" disabled>Next Step</button>
