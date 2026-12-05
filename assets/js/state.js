@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — State Manager (Fixed)
+// EduVerify Pakistan — State Manager (Fixed Theme)
 // ============================================================
 
 const STORAGE_PREFIX = 'ev_';
@@ -63,7 +63,7 @@ export function setLanguage(lang) {
   state.lang = lang;
   localStorage.setItem(`${STORAGE_PREFIX}lang`, lang);
   document.documentElement.lang = lang;
-  document.documentElement.dir = (lang === 'ur' || lang === 'roman_ur') ? 'rtl' : 'ltr';
+  document.documentElement.dir = (lang === 'ur') ? 'rtl' : 'ltr';
   emit();
 }
 
