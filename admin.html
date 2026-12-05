@@ -38,78 +38,26 @@
       <button class="admin-tab" data-tab="links">Links</button>
       <button class="admin-tab" data-tab="videos">Videos</button>
       <button class="admin-tab" data-tab="faqs">FAQs</button>
+      <button class="admin-tab" data-tab="feedbacks">Feedbacks & Reviews</button>
     </div>
 
-    <!-- Tab: Requests -->
-    <section id="tab-requests" class="admin-tab-panel">
+    <!-- Tabs Content -->
+    <section id="tab-requests" class="admin-tab-panel"><div id="requests-list" class="space-y-3"><div class="ev-skeleton" style="height:5rem;"></div></div></section>
+    <section id="tab-payments" class="admin-tab-panel hidden"><div id="payments-list" class="space-y-3"><div class="ev-skeleton" style="height:5rem;"></div></div></section>
+    <section id="tab-users" class="admin-tab-panel hidden"><div id="users-list" class="space-y-2"><div class="ev-skeleton" style="height:3rem;"></div></div></section>
+    <section id="tab-authorities" class="admin-tab-panel hidden"><div id="authorities-list" class="space-y-2"><div class="ev-skeleton" style="height:3rem;"></div></div></section>
+    <section id="tab-services" class="admin-tab-panel hidden"><div id="services-list" class="space-y-2"><div class="ev-skeleton" style="height:3rem;"></div></div></section>
+    <section id="tab-links" class="admin-tab-panel hidden"><div id="links-list" class="space-y-2"><div class="ev-skeleton" style="height:3rem;"></div></div></section>
+    <section id="tab-videos" class="admin-tab-panel hidden"><div id="videos-list" class="space-y-2"><div class="ev-skeleton" style="height:3rem;"></div></div></section>
+    <section id="tab-faqs" class="admin-tab-panel hidden"><div id="faqs-list" class="space-y-2"><div class="ev-skeleton" style="height:3rem;"></div></div></section>
+    
+    <!-- Feedbacks Tab -->
+    <section id="tab-feedbacks" class="admin-tab-panel hidden">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-semibold">All Service Requests</h2>
-        <button id="refresh-requests" class="ev-btn ev-btn-secondary text-sm">Refresh</button>
+        <h2 class="text-lg font-semibold">All Feedbacks</h2>
+        <button id="refresh-feedbacks" class="ev-btn ev-btn-secondary text-sm">Refresh</button>
       </div>
-      <div id="requests-list" class="space-y-3"><div class="ev-skeleton" style="height:5rem;"></div></div>
-    </section>
-
-    <!-- Tab: Payments -->
-    <section id="tab-payments" class="admin-tab-panel hidden">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-semibold">Pending Payment Proofs</h2>
-        <button id="refresh-payments" class="ev-btn ev-btn-secondary text-sm">Refresh</button>
-      </div>
-      <div id="payments-list" class="space-y-3"><div class="ev-skeleton" style="height:5rem;"></div></div>
-    </section>
-
-    <!-- Tab: Users -->
-    <section id="tab-users" class="admin-tab-panel hidden">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-semibold">Registered Users</h2>
-        <button id="refresh-users" class="ev-btn ev-btn-secondary text-sm">Refresh</button>
-      </div>
-      <div id="users-list" class="space-y-2"><div class="ev-skeleton" style="height:3rem;"></div></div>
-    </section>
-
-    <!-- Tab: Authorities -->
-    <section id="tab-authorities" class="admin-tab-panel hidden">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-semibold">Manage Authorities</h2>
-        <button id="btn-add-authority" class="ev-btn ev-btn-primary text-sm">+ Add Authority</button>
-      </div>
-      <div id="authorities-list" class="space-y-2"><div class="ev-skeleton" style="height:3rem;"></div></div>
-    </section>
-
-    <!-- Tab: Services -->
-    <section id="tab-services" class="admin-tab-panel hidden">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-semibold">Manage Services</h2>
-        <button id="btn-add-service" class="ev-btn ev-btn-primary text-sm">+ Add Service</button>
-      </div>
-      <div id="services-list" class="space-y-2"><div class="ev-skeleton" style="height:3rem;"></div></div>
-    </section>
-
-    <!-- Tab: Links -->
-    <section id="tab-links" class="admin-tab-panel hidden">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-semibold">Manage Official Links</h2>
-        <button id="btn-add-link" class="ev-btn ev-btn-primary text-sm">+ Add Link</button>
-      </div>
-      <div id="links-list" class="space-y-2"><div class="ev-skeleton" style="height:3rem;"></div></div>
-    </section>
-
-    <!-- Tab: Videos -->
-    <section id="tab-videos" class="admin-tab-panel hidden">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-semibold">Manage Video Guides</h2>
-        <button id="btn-add-video" class="ev-btn ev-btn-primary text-sm">+ Add Video</button>
-      </div>
-      <div id="videos-list" class="space-y-2"><div class="ev-skeleton" style="height:3rem;"></div></div>
-    </section>
-
-    <!-- Tab: FAQs -->
-    <section id="tab-faqs" class="admin-tab-panel hidden">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-semibold">Manage FAQs</h2>
-        <button id="btn-add-faq" class="ev-btn ev-btn-primary text-sm">+ Add FAQ</button>
-      </div>
-      <div id="faqs-list" class="space-y-2"><div class="ev-skeleton" style="height:3rem;"></div></div>
+      <div id="feedbacks-list" class="space-y-3"></div>
     </section>
 
   </main>
