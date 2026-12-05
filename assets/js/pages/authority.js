@@ -25,7 +25,7 @@ async function boot() {
 }
 
 async function loadAuthority() {
-  // FIX: .ilike use kiya hai taake capital/small letters ka masla na ho
+  // .ilike use kiya hai taake capital/small letters ka masla na ho
   const { data, error } = await supabase
     .from('authorities')
     .select('*')
@@ -80,7 +80,6 @@ async function loadServices() {
     btn.addEventListener('click', () => initGuidedProcess(btn.dataset.serviceId));
   });
 
-  // Official Links
   const { data: links } = await supabase.from('official_links').select('*').eq('authority_id', currentAuthority.id).limit(1);
   if (links && links.length > 0) currentPortalUrl = links[0].url;
 }
