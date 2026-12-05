@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — State Manager (Theme Fix)
+// EduVerify Pakistan — State Manager (Fixed)
 // ============================================================
 
 const STORAGE_PREFIX = 'ev_';
@@ -50,7 +50,6 @@ export function setTheme(theme) {
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   const useDark = theme === 'dark' || (theme === 'system' && prefersDark);
   
-  // Forcefully add or remove 'dark' class from <html>
   if (useDark) {
     root.classList.add('dark');
   } else {
@@ -63,6 +62,8 @@ export function setTheme(theme) {
 export function setLanguage(lang) {
   state.lang = lang;
   localStorage.setItem(`${STORAGE_PREFIX}lang`, lang);
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === 'ur' || lang === 'roman_ur') ? 'rtl' : 'ltr';
   emit();
 }
 
