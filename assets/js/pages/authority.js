@@ -1,10 +1,12 @@
 // ============================================================
-// EduVerify Pakistan — Practical Split-Screen Guide
+// EduVerify Pakistan — Split Screen with Iframe
 // ============================================================
 
 import { mountHeader } from '../components/header.js';
 import { supabase } from '../supabaseClient.js';
 import { showToast, escapeHtml, verificationBadge } from '../ui.js';
+import { getState } from '../state.js';
+import { t } from '../translations.js';
 
 const $ = (sel) => document.querySelector(sel);
 const params = new URLSearchParams(window.location.search);
@@ -25,18 +27,12 @@ async function boot() {
 }
 
 async function loadAuthority() {
-  // .ilike use kiya hai taake capital/small letters ka masla na ho
-  const { data, error } = await supabase
-    .from('authorities')
-    .select('*')
-    .ilike('slug', slug)
-    .maybeSingle();
+  const { data, error } = await supabase.from('authorities').select('*').ilike('slug', slug).maybeSingle();
 
   if (error || !data) {
     $('#authority-header').innerHTML = `
       <div class="p-6 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-900 rounded-xl">
         <h2 class="text-xl font-bold text-red-600 dark:text-red-400 mb-2">Authority not found</h2>
-        <p class="text-red-800 dark:text-red-300">"${escapeHtml(slug)}" database mein mojood nahi hai. Please go back.</p>
         <a href="index.html#authorities" class="mt-4 inline-block text-sm font-semibold text-blue-700 hover:underline">← Go Back</a>
       </div>
     `;
@@ -63,7 +59,7 @@ async function loadServices() {
   const { data } = await supabase.from('academic_services').select('*').eq('authority_id', currentAuthority.id).eq('is_active', true);
   const container = $('#services-list');
   if (!data || data.length === 0) { 
-    container.innerHTML = `<p class="text-slate-500">No services available. Admin has not added services yet.</p>`; 
+    container.innerHTML = `<p class="text-slate-500">No services available.</p>`; 
     return; 
   }
 
@@ -93,22 +89,20 @@ async function initGuidedProcess(serviceId) {
 
   currentSteps = data;
   currentStepIndex = 0;
-  
+  const lang = getState().lang;
+
   $('#initial-state').classList.add('hidden');
   $('#active-guide').classList.remove('hidden');
   $('#active-guide').classList.add('flex');
   $('#guide-title').textContent = svc.name;
   
   $('#right-panel').innerHTML = `
-    <div class="text-center max-w-md w-full">
-      <div class="w-20 h-20 mx-auto bg-blue-600 rounded-2xl flex items-center justify-center text-white mb-6 shadow-lg shadow-blue-500/30">
-        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+    <div class="w-full h-full flex flex-col">
+      <div class="p-4 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center">
+        <span class="font-bold text-sm">${t('official_portal', lang)}</span>
+        <a href="${currentPortalUrl}" target="_blank" class="text-xs font-semibold text-blue-600 hover:underline">Open in new tab ↗</a>
       </div>
-      <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-3">Official Portal</h2>
-      <p class="text-slate-600 dark:text-slate-400 mb-8">Click below to open the portal. Keep this guide open.</p>
-      <a href="${currentPortalUrl}" target="_blank" class="ev-btn ev-btn-primary w-full py-4 text-lg shadow-xl shadow-blue-500/20">
-        Open Official Portal
-      </a>
+      <iframe src="${currentPortalUrl}" class="w-full flex-1 border-0" title="Official Portal"></iframe>
     </div>
   `;
 
@@ -120,31 +114,32 @@ function renderGuideStep() {
   const total = currentSteps.length;
   const step = currentSteps[currentStepIndex];
   const pct = Math.round(((currentStepIndex + 1) / total) * 100);
+  const lang = getState().lang;
 
   $('#guide-percent').textContent = `${pct}%`;
   $('#guide-progress-bar').style.width = `${pct}%`;
 
   content.innerHTML = `
     <div class="animate-fade-in pb-10">
-      <div class="inline-block px-3 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded-md text-xs font-bold mb-4 uppercase tracking-wider">Step ${step.step_number} of ${total}</div>
+      <div class="inline-block px-3 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded-md text-xs font-bold mb-4 uppercase tracking-wider">${t('step', lang)} ${step.step_number} ${t('of', lang)} ${total}</div>
       <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">${escapeHtml(step.title)}</h2>
       <div class="text-base text-slate-600 dark:text-slate-300 leading-relaxed space-y-4">
         <p>${escapeHtml(step.instructions).replace(/\n/g, '<br>')}</p>
       </div>
 
       <div class="mt-8 p-4 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 rounded-xl">
-        <h4 class="text-sm font-bold text-amber-800 dark:text-amber-300 mb-2">Practical Action Required</h4>
+        <h4 class="text-sm font-bold text-amber-800 dark:text-amber-300 mb-2">${t('practical_action', lang)}</h4>
         <p class="text-sm text-amber-900 dark:text-amber-200 mb-3">
-          Open the portal on the right, do this step, then come back and click 'Next'.
+          ${t('practical_desc', lang)}
         </p>
       </div>
       
       <div class="mt-8 flex items-center justify-between pt-6 border-t border-slate-100 dark:border-slate-800">
-        ${currentStepIndex > 0 ? `<button id="btn-prev" class="ev-btn ev-btn-secondary">← Back</button>` : `<div></div>`}
+        ${currentStepIndex > 0 ? `<button id="btn-prev" class="ev-btn ev-btn-secondary">${t('back', lang)}</button>` : `<div></div>`}
         
         ${currentStepIndex < total - 1 
-          ? `<button id="btn-next" class="ev-btn ev-btn-primary">Mark Done & Next →</button>`
-          : `<button id="btn-finish" class="ev-btn ev-btn-primary bg-emerald-600 hover:bg-emerald-700">Finish Process ✓</button>`
+          ? `<button id="btn-next" class="ev-btn ev-btn-primary">${t('mark_done', lang)} →</button>`
+          : `<button id="btn-finish" class="ev-btn ev-btn-primary bg-emerald-600 hover:bg-emerald-700">${t('finish', lang)} ✓</button>`
         }
       </div>
     </div>
