@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Authority Guide (All Services)
+// EduVerify Pakistan — Authority Page (Final Link Fix)
 // ============================================================
 
 import { mountHeader } from '../components/header.js';
@@ -64,9 +64,13 @@ async function loadServices() {
     btn.addEventListener('click', () => initGuidedProcess(btn.dataset.serviceId));
   });
 
+  // Get exact portal link
   const { data: links } = await supabase.from('official_links').select('*').eq('authority_id', currentAuthority.id).limit(1);
-  if (links && links.length > 0) currentPortalUrl = links[0].url;
-  else currentPortalUrl = '#';
+  if (links && links.length > 0) {
+    currentPortalUrl = links[0].url;
+  } else {
+    currentPortalUrl = currentAuthority.website_url || '#'; // Fallback to main website
+  }
 }
 
 async function initGuidedProcess(serviceId) {
