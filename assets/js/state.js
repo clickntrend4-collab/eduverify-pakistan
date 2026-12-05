@@ -1,10 +1,8 @@
 // ============================================================
-// EduVerify Pakistan — State Manager (Session Fix)
+// EduVerify Pakistan — State Manager (Theme Fix)
 // ============================================================
 
 const STORAGE_PREFIX = 'ev_';
-
-// LocalStorage se purana data uthayen taake refresh par logout na ho
 const savedState = localStorage.getItem(`${STORAGE_PREFIX}state`) || '{}';
 let parsedState = {};
 try { parsedState = JSON.parse(savedState); } catch (e) {}
@@ -30,20 +28,13 @@ function emit() {
   }
 }
 
-export function getState() {
-  return { ...state };
-}
+export function getState() { return { ...state }; }
 
 export function setState(patch) {
   Object.assign(state, patch);
-  
-  // Nayi state ko localStorage mein save karein
   localStorage.setItem(`${STORAGE_PREFIX}state`, JSON.stringify({
-    user: state.user,
-    session: state.session,
-    profile: state.profile
+    user: state.user, session: state.session, profile: state.profile
   }));
-  
   emit();
 }
 
@@ -54,13 +45,25 @@ export function clearAuth() {
 export function setTheme(theme) {
   state.theme = theme;
   localStorage.setItem('theme', theme);
+  
   const root = document.documentElement;
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   const useDark = theme === 'dark' || (theme === 'system' && prefersDark);
-  root.classList.toggle('dark', useDark);
+  
+  // Forcefully add or remove 'dark' class from <html>
+  if (useDark) {
+    root.classList.add('dark');
+  } else {
+    root.classList.remove('dark');
+  }
+  
   emit();
 }
 
-export function isLoggedIn() {
-  return !!state.user;
+export function setLanguage(lang) {
+  state.lang = lang;
+  localStorage.setItem(`${STORAGE_PREFIX}lang`, lang);
+  emit();
 }
+
+export function isLoggedIn() { return !!state.user; }
