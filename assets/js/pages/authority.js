@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Authority Page (Final Link Fix)
+// EduVerify Pakistan — Authority Page (Colorful Grid Design)
 // ============================================================
 
 import { mountHeader } from '../components/header.js';
@@ -17,6 +17,16 @@ let currentServices = [];
 let currentSteps = [];
 let currentStepIndex = 0;
 let currentPortalUrl = '';
+
+// Colorful classes for grids (FBISE Style)
+const colorClasses = [
+  { bg: 'bg-rose-500', hover: 'hover:bg-rose-600', text: 'text-white' },
+  { bg: 'bg-emerald-500', hover: 'hover:bg-emerald-600', text: 'text-white' },
+  { bg: 'bg-blue-500', hover: 'hover:bg-blue-600', text: 'text-white' },
+  { bg: 'bg-amber-500', hover: 'hover:bg-amber-600', text: 'text-white' },
+  { bg: 'bg-purple-500', hover: 'hover:bg-purple-600', text: 'text-white' },
+  { bg: 'bg-teal-500', hover: 'hover:bg-teal-600', text: 'text-white' }
+];
 
 async function boot() {
   if (!slug) { window.location.href = 'index.html#authorities'; return; }
@@ -52,25 +62,31 @@ async function loadServices() {
   if (!data || data.length === 0) { container.innerHTML = `<p class="text-slate-500">No services available.</p>`; return; }
 
   currentServices = data;
-  container.innerHTML = data.map((s) => `
-    <button class="w-full text-left bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition group mb-3" data-service-id="${s.id}">
-      <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-blue-600 mb-1">${escapeHtml(s.name)}</h3>
-      <p class="text-sm text-slate-500 dark:text-slate-400 mb-3">${escapeHtml(s.description || 'Step-by-step guide.')}</p>
-      <div class="text-blue-600 text-sm font-semibold flex items-center gap-1">Start Guide <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></div>
+  
+  // Colorful Grid Render
+  container.innerHTML = data.map((s, index) => {
+    const color = colorClasses[index % colorClasses.length];
+    return `
+    <button class="w-full text-left ${color.bg} ${color.hover} p-5 rounded-2xl shadow-lg transition-transform hover:-translate-y-1 flex flex-col justify-between h-40" data-service-id="${s.id}">
+      <div>
+        <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center mb-3">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        </div>
+        <h3 class="text-lg font-bold text-white leading-tight">${escapeHtml(s.name)}</h3>
+      </div>
+      <div class="bg-white text-slate-900 text-center font-bold py-2 rounded-lg text-sm mt-3 w-full shadow-sm">
+        APPLY
+      </div>
     </button>
-  `).join('');
+  `}).join('');
 
   container.querySelectorAll('[data-service-id]').forEach((btn) => {
     btn.addEventListener('click', () => initGuidedProcess(btn.dataset.serviceId));
   });
 
-  // Get exact portal link
   const { data: links } = await supabase.from('official_links').select('*').eq('authority_id', currentAuthority.id).limit(1);
-  if (links && links.length > 0) {
-    currentPortalUrl = links[0].url;
-  } else {
-    currentPortalUrl = currentAuthority.website_url || '#'; // Fallback to main website
-  }
+  if (links && links.length > 0) currentPortalUrl = links[0].url;
+  else currentPortalUrl = currentAuthority.website_url || '#';
 }
 
 async function initGuidedProcess(serviceId) {
