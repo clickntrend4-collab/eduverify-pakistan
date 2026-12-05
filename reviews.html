@@ -3,28 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Student Reviews — EduVerify Pakistan</title>
+  <title>Feedback & Reviews — EduVerify Pakistan</title>
+  <script src="assets/js/tailwind-setup.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="assets/css/tokens.css" />
+  <script>
+    (function() {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
 </head>
-<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col min-h-screen">
+
   <div id="ev-header"></div>
-  <main class="max-w-4xl mx-auto px-6 py-16">
-    <h1 class="text-4xl font-bold mb-8 text-center">What Students Say</h1>
-    <div class="grid md:grid-cols-2 gap-6">
-      <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
-        <p class="text-slate-600 dark:text-slate-400 italic mb-4">"This platform saved me so much confusion. The step-by-step guide for IBCC was exactly what I needed."</p>
-        <p class="font-bold text-sm">— Ali Raza</p>
-      </div>
-      <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
-        <p class="text-slate-600 dark:text-slate-400 italic mb-4">"The AI assistant answered my questions about HEC equivalence instantly. Highly recommended!"</p>
-        <p class="font-bold text-sm">— Fatima Noor</p>
+
+  <main class="flex-1 max-w-3xl mx-auto px-6 py-16 w-full">
+    <div class="text-center mb-10">
+      <h1 class="text-4xl font-bold mb-4">We Value Your Feedback</h1>
+      <p class="text-slate-600 dark:text-slate-400">Your reviews help us improve EduVerify Pakistan. Share your experience or report an issue.</p>
+    </div>
+
+    <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm mb-8">
+      <form id="feedback-form" class="space-y-5">
+        <div>
+          <label class="block text-sm font-semibold mb-2">Your Name</label>
+          <input type="text" id="name" class="ev-input w-full" placeholder="e.g. Ali Khan" required />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2">Email Address</label>
+          <input type="email" id="email" class="ev-input w-full" placeholder="you@example.com" required />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2">Your Feedback / Review</label>
+          <textarea id="message" rows="4" class="ev-input w-full" placeholder="Tell us what you liked or how we can improve..." required></textarea>
+        </div>
+        <button type="submit" id="btn-submit" class="ev-btn ev-btn-primary w-full py-3">Submit Feedback</button>
+      </form>
+    </div>
+
+    <!-- User's own feedback list -->
+    <div>
+      <h2 class="text-xl font-bold mb-4">Your Previous Feedback</h2>
+      <div id="my-feedback-list" class="space-y-4">
+        <p class="text-sm text-slate-500">Loading...</p>
       </div>
     </div>
   </main>
-  <script type="module">
-    import { mountHeader } from './assets/js/components/header.js';
-    mountHeader();
-  </script>
+
+  <script type="module" src="assets/js/pages/reviews.js"></script>
 </body>
 </html>
