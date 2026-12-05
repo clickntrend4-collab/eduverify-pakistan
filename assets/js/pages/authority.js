@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Split Screen with Iframe
+// EduVerify Pakistan — Split Screen Guide (Final)
 // ============================================================
 
 import { mountHeader } from '../components/header.js';
@@ -28,16 +28,7 @@ async function boot() {
 
 async function loadAuthority() {
   const { data, error } = await supabase.from('authorities').select('*').ilike('slug', slug).maybeSingle();
-
-  if (error || !data) {
-    $('#authority-header').innerHTML = `
-      <div class="p-6 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-900 rounded-xl">
-        <h2 class="text-xl font-bold text-red-600 dark:text-red-400 mb-2">Authority not found</h2>
-        <a href="index.html#authorities" class="mt-4 inline-block text-sm font-semibold text-blue-700 hover:underline">← Go Back</a>
-      </div>
-    `;
-    return;
-  }
+  if (error || !data) { $('#authority-header').innerHTML = `<div class="p-6 text-red-600 font-bold">Authority not found.</div>`; return; }
   
   currentAuthority = data;
   document.title = `${data.name} — EduVerify Pakistan`;
@@ -58,10 +49,7 @@ async function loadAuthority() {
 async function loadServices() {
   const { data } = await supabase.from('academic_services').select('*').eq('authority_id', currentAuthority.id).eq('is_active', true);
   const container = $('#services-list');
-  if (!data || data.length === 0) { 
-    container.innerHTML = `<p class="text-slate-500">No services available.</p>`; 
-    return; 
-  }
+  if (!data || data.length === 0) { container.innerHTML = `<p class="text-slate-500">No services available.</p>`; return; }
 
   currentServices = data;
   container.innerHTML = data.map((s) => `
@@ -76,8 +64,10 @@ async function loadServices() {
     btn.addEventListener('click', () => initGuidedProcess(btn.dataset.serviceId));
   });
 
+  // Get Portal Link
   const { data: links } = await supabase.from('official_links').select('*').eq('authority_id', currentAuthority.id).limit(1);
   if (links && links.length > 0) currentPortalUrl = links[0].url;
+  else currentPortalUrl = '#'; // Fallback
 }
 
 async function initGuidedProcess(serviceId) {
@@ -96,13 +86,21 @@ async function initGuidedProcess(serviceId) {
   $('#active-guide').classList.add('flex');
   $('#guide-title').textContent = svc.name;
   
+  // Right Panel: Iframe Setup
   $('#right-panel').innerHTML = `
     <div class="w-full h-full flex flex-col">
       <div class="p-4 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center">
         <span class="font-bold text-sm">${t('official_portal', lang)}</span>
         <a href="${currentPortalUrl}" target="_blank" class="text-xs font-semibold text-blue-600 hover:underline">Open in new tab ↗</a>
       </div>
-      <iframe src="${currentPortalUrl}" class="w-full flex-1 border-0" title="Official Portal"></iframe>
+      <div class="flex-1 relative bg-white">
+        <iframe src="${currentPortalUrl}" class="absolute inset-0 w-full h-full border-0" title="Official Portal"></iframe>
+        <!-- Agar iframe block ho to ye message dikhega -->
+        <div id="iframe-blocked-msg" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-slate-50 dark:bg-slate-900">
+          <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">This official website has blocked being embedded.</p>
+          <a href="${currentPortalUrl}" target="_blank" class="ev-btn ev-btn-primary">Open Portal in New Tab</a>
+        </div>
+      </div>
     </div>
   `;
 
