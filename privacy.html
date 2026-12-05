@@ -1,26 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — EduVerify Pakistan</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css" />
 </head>
-<body class="bg-slate-50 p-8 text-slate-800">
-  <div class="max-w-3xl mx-auto bg-white p-8 rounded-xl shadow-sm">
-    <h1 class="text-2xl font-bold mb-4">Privacy Policy</h1>
-    <p class="mb-4">EduVerify Pakistan is an independent platform. We respect your privacy.</p>
-    
-    <h2 class="text-xl font-semibold mt-6 mb-2">1. Information We Collect</h2>
-    <p class="mb-4">We collect your email address and name when you sign up. We do NOT collect or store your portal passwords, OTPs, or bank PINs.</p>
-
-    <h2 class="text-xl font-semibold mt-6 mb-2">2. Payment Proofs</h2>
-    <p class="mb-4">Any payment receipts (JazzCash/EasyPaisa) you upload are stored in a private, secure cloud bucket. Only authorized admins can view them.</p>
-
-    <h2 class="text-xl font-semibold mt-6 mb-2">3. AI Assistant</h2>
-    <p class="mb-4">Your chat messages with our AI may be processed by Google Gemini to provide answers. Do not share sensitive information in the chat.</p>
-
-    <p class="mt-8 text-sm text-slate-500">Last updated: Today</p>
-    <a href="index.html" class="text-blue-600 hover:underline mt-4 inline-block">← Back to Home</a>
-  </div>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+  <div id="ev-header"></div>
+  <main class="max-w-3xl mx-auto px-6 py-16">
+    <h1 class="text-4xl font-bold mb-6">Privacy Policy</h1>
+    <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-slate-400 space-y-4">
+      <p>EduVerify Pakistan respects your privacy. This policy explains how we handle your data.</p>
+      <h2 class="text-xl font-bold text-slate-900 dark:text-white mt-8">1. Information We Collect</h2>
+      <p>We collect basic profile information (name, email) when you register. We do NOT collect passwords, OTPs, or bank PINs.</p>
+      <h2 class="text-xl font-bold text-slate-900 dark:text-white mt-8">2. Official Documents</h2>
+      <p>We do not store your original degrees or certificates. All document submissions are done directly on official government portals.</p>
+      <h2 class="text-xl font-bold text-slate-900 dark:text-white mt-8">3. AI Assistant</h2>
+      <p>Your chat messages may be processed securely to provide answers. Do not share sensitive personal information in the chat.</p>
+    </div>
+  </main>
+  <script type="module">
+    import { mountHeader } from './assets/js/components/header.js';
+    mountHeader();
+  </script>
 </body>
 </html>
