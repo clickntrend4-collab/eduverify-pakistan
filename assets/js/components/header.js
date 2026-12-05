@@ -1,8 +1,8 @@
 // ============================================================
-// EduVerify Pakistan — Premium Header (Final)
+// EduVerify Pakistan — Premium Header Component (Clean Fix)
 // ============================================================
 
-import { getState, subscribe, setState, setTheme, setLanguage, initTheme } from '../state.js';
+import { getState, subscribe, setState, setLanguage } from '../state.js';
 import { logout, initAuth } from '../auth.js';
 import { t } from '../translations.js';
 
@@ -16,7 +16,6 @@ const HTML = `
     </a>
 
     <nav class="hidden md:flex items-center gap-8 text-sm font-semibold" id="nav-links">
-    <a href="index.html" class="nav-link hover:text-blue-700 dark:hover:text-blue-400 transition" data-tr="home">Home</a>
       <a href="index.html" class="text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 transition" data-tr="home">Home</a>
       <a href="index.html#authorities" class="text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 transition" data-tr="authorities">Authorities</a>
       <a href="wizard.html" class="text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 transition" data-tr="find_process">Find My Process</a>
@@ -113,8 +112,6 @@ export function mountHeader() {
   if (!mount) return;
   mount.innerHTML = HTML;
 
-  initTheme(); // Initialize theme on load
-
   const themeBtn = document.getElementById('ev-theme-btn');
   const themeMenu = document.getElementById('ev-theme-menu');
   const langBtn = document.getElementById('ev-lang-btn');
@@ -139,7 +136,19 @@ export function mountHeader() {
 
   document.querySelectorAll('[data-theme]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      setTheme(btn.dataset.theme);
+      const theme = btn.dataset.theme;
+      localStorage.setItem('theme', theme);
+      
+      const root = document.documentElement;
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const useDark = theme === 'dark' || (theme === 'system' && prefersDark);
+      
+      if (useDark) {
+        root.classList.add('dark');
+      } else {
+        root.classList.remove('dark');
+      }
+      
       themeMenu.classList.add('hidden');
     });
   });
