@@ -12,10 +12,8 @@ const $ = (sel) => document.querySelector(sel);
 async function boot() {
   mountHeader();
   
-  // Note: requireAuth hata diya hai taake baghair login ke form dikhe
   await loadServices();
   
-  // Agar user login hai to requests load karein
   const { user } = getState();
   if (user) {
     await loadMyRequests();
@@ -26,7 +24,6 @@ async function boot() {
 
 async function loadServices() {
   const select = $('#service-select');
-  // Bina login ke bhi data fetch karne ki koshish karein (RLS policy chahiye)
   const { data, error } = await supabase
     .from('academic_services')
     .select('id, name, authority:authorities(short_name)')
