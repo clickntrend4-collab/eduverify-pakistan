@@ -4,10 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Find My Process — EduVerify Pakistan</title>
+  
   <script src="assets/js/tailwind-setup.js"></script>
-<script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="assets/css/tokens.css" />
-  <link rel="stylesheet" href="assets/css/components.css" />
+  
   <script>
     (function() {
       const saved = localStorage.getItem('theme');
@@ -16,129 +17,145 @@
       }
     })();
   </script>
+  <style>
+    .wizard-card {
+      transition: all 0.2s ease;
+      border: 2px solid transparent;
+    }
+    .wizard-card:hover {
+      border-color: #2563EB;
+      background-color: #EFF6FF;
+      transform: translateY(-2px);
+    }
+    .dark .wizard-card:hover {
+      background-color: #1E3A8A;
+      border-color: #3B82F6;
+    }
+    .wizard-card.selected {
+      border-color: #1D4ED8;
+      background-color: #EFF6FF;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+    }
+    .dark .wizard-card.selected {
+      background-color: #1E3A8A;
+    }
+  </style>
 </head>
-<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col min-h-screen">
 
   <div id="ev-header"></div>
 
-  <main class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <main class="flex-1 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
 
+    <!-- Header -->
     <div class="text-center mb-10">
-      <span class="inline-block text-xs font-medium px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-400 border border-blue-200 dark:border-blue-900">Smart Process Finder</span>
-      <h1 class="mt-4 text-3xl font-bold tracking-tight">Find your exact process</h1>
-      <p class="mt-2 text-slate-600 dark:text-slate-400">Answer 4 quick questions. Get the right authority sequence and steps.</p>
+      <h1 class="text-3xl font-extrabold tracking-tight mb-2">Find Your Process</h1>
+      <p class="text-slate-600 dark:text-slate-400">Answer 3 simple questions to get your exact roadmap.</p>
     </div>
 
-    <!-- Progress bar -->
-    <div class="mb-6">
-      <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-2">
-        <span>Step <span id="current-step">1</span> of 4</span>
-        <span id="progress-percent">25%</span>
+    <!-- Progress Bar -->
+    <div class="mb-10">
+      <div class="flex justify-between text-xs font-bold text-slate-500 mb-2">
+        <span>Step <span id="current-step">1</span> of 3</span>
+        <span id="progress-percent">33%</span>
       </div>
-      <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-        <div id="progress-bar" class="h-full bg-blue-700 transition-all" style="width:25%"></div>
+      <div class="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-2">
+        <div id="progress-bar" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 33%"></div>
       </div>
     </div>
 
     <!-- Card -->
-    <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10">
 
-      <!-- Step 1: Education level -->
-      <div id="step-1" class="wizard-step">
-        <h2 class="text-lg font-semibold mb-4">What is your current education level?</h2>
-        <div class="grid sm:grid-cols-2 gap-3">
-          <button class="wizard-option" data-key="education_level" data-value="matric">Matric / SSC</button>
-          <button class="wizard-option" data-key="education_level" data-value="inter">Intermediate / HSSC</button>
-          <button class="wizard-option" data-key="education_level" data-value="bachelors">Bachelor's Degree</button>
-          <button class="wizard-option" data-key="education_level" data-value="masters">Master's Degree</button>
+      <!-- Step 1: Education Level -->
+      <div id="step-1" class="animate-fade-in">
+        <h2 class="text-2xl font-bold mb-6">What is your current education level?</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <button class="wizard-card p-5 rounded-2xl text-left" data-key="education" data-value="matric">
+            <div class="font-bold text-lg">Matric / SSC</div>
+            <div class="text-sm text-slate-500 mt-1">9th or 10th Grade</div>
+          </button>
+          <button class="wizard-card p-5 rounded-2xl text-left" data-key="education" data-value="inter">
+            <div class="font-bold text-lg">Intermediate / HSSC</div>
+            <div class="text-sm text-slate-500 mt-1">11th or 12th Grade</div>
+          </button>
+          <button class="wizard-card p-5 rounded-2xl text-left" data-key="education" data-value="bachelors">
+            <div class="font-bold text-lg">Bachelor's Degree</div>
+            <div class="text-sm text-slate-500 mt-1">Graduation / BA / BSc</div>
+          </button>
+          <button class="wizard-card p-5 rounded-2xl text-left" data-key="education" data-value="masters">
+            <div class="font-bold text-lg">Master's Degree</div>
+            <div class="text-sm text-slate-500 mt-1">Post-Graduation / MA / MSc</div>
+          </button>
         </div>
       </div>
 
-      <!-- Step 2: Issuing board -->
-      <div id="step-2" class="wizard-step hidden">
-        <h2 class="text-lg font-semibold mb-4">Who issued your certificate/degree?</h2>
-        <div class="grid sm:grid-cols-2 gap-3">
-          <button class="wizard-option" data-key="issuing_board" data-value="fbise">FBISE</button>
-          <button class="wizard-option" data-key="issuing_board" data-value="bise-mirpur-ajk">BISE Mirpur AJK</button>
-          <button class="wizard-option" data-key="issuing_board" data-value="provincial">Provincial Board (BISE Lahore, Karachi, Peshawar, etc.)</button>
-          <button class="wizard-option" data-key="issuing_board" data-value="hec">University / HEC</button>
+      <!-- Step 2: Board / University -->
+      <div id="step-2" class="hidden animate-fade-in">
+        <h2 class="text-2xl font-bold mb-6">Who issued your documents?</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <button class="wizard-card p-5 rounded-2xl text-left" data-key="board" data-value="fbise">
+            <div class="font-bold text-lg">FBISE</div>
+            <div class="text-sm text-slate-500 mt-1">Federal Board</div>
+          </button>
+          <button class="wizard-card p-5 rounded-2xl text-left" data-key="board" data-value="bise-mirpur-ajk">
+            <div class="font-bold text-lg">BISE Mirpur AJK</div>
+            <div class="text-sm text-slate-500 mt-1">AJK Board</div>
+          </button>
+          <button class="wizard-card p-5 rounded-2xl text-left" data-key="board" data-value="provincial">
+            <div class="font-bold text-lg">Provincial BISE</div>
+            <div class="text-sm text-slate-500 mt-1">Lahore, Karachi, Peshawar, etc.</div>
+          </button>
+          <button class="wizard-card p-5 rounded-2xl text-left" data-key="board" data-value="hec">
+            <div class="font-bold text-lg">University / HEC</div>
+            <div class="text-sm text-slate-500 mt-1">For Degrees only</div>
+          </button>
         </div>
       </div>
 
-      <!-- Step 3: Document type -->
-      <div id="step-3" class="wizard-step hidden">
-        <h2 class="text-lg font-semibold mb-4">What do you need?</h2>
-        <div class="grid sm:grid-cols-2 gap-3">
-          <button class="wizard-option" data-key="document_type" data-value="certificate">Certificate</button>
-          <button class="wizard-option" data-key="document_type" data-value="transcript">Transcript / DMC</button>
-          <button class="wizard-option" data-key="document_type" data-value="degree">Degree</button>
-          <button class="wizard-option" data-key="document_type" data-value="both">Both Certificate & Degree</button>
+      <!-- Step 3: Purpose -->
+      <div id="step-3" class="hidden animate-fade-in">
+        <h2 class="text-2xl font-bold mb-6">What do you need to do?</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <button class="wizard-card p-5 rounded-2xl text-left" data-key="purpose" data-value="attestation">
+            <div class="font-bold text-lg">Attestation</div>
+            <div class="text-sm text-slate-500 mt-1">Get stamp from authority</div>
+          </button>
+          <button class="wizard-card p-5 rounded-2xl text-left" data-key="purpose" data-value="verification">
+            <div class="font-bold text-lg">Verification</div>
+            <div class="text-sm text-slate-500 mt-1">Verify certificate/DMC online</div>
+          </button>
+          <button class="wizard-card p-5 rounded-2xl text-left" data-key="purpose" data-value="equivalence">
+            <div class="font-bold text-lg">Equivalence</div>
+            <div class="text-sm text-slate-500 mt-1">Foreign degree equivalence</div>
+          </button>
         </div>
       </div>
 
-      <!-- Step 4: Purpose -->
-      <div id="step-4" class="wizard-step hidden">
-        <h2 class="text-lg font-semibold mb-4">What is the purpose?</h2>
-        <div class="grid sm:grid-cols-2 gap-3">
-          <button class="wizard-option" data-key="purpose" data-value="local_job">Local Job</button>
-          <button class="wizard-option" data-key="purpose" data-value="foreign_study">Foreign Study / Work</button>
-          <button class="wizard-option" data-key="purpose" data-value="immigration">Immigration</button>
-          <button class="wizard-option" data-key="purpose" data-value="equivalence">Equivalence</button>
+      <!-- Result Screen -->
+      <div id="result-screen" class="hidden animate-fade-in">
+        <div class="text-center mb-8">
+          <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <h2 class="text-2xl font-bold">Your Recommended Roadmap</h2>
+          <p class="text-slate-500 mt-2">Follow these steps in order.</p>
+        </div>
+        <div id="roadmap-list" class="space-y-4 mb-8"></div>
+        <div class="flex justify-center gap-4">
+          <button id="btn-restart" class="px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition">Start Over</button>
         </div>
       </div>
 
-      <!-- Result -->
-      <div id="wizard-result" class="hidden">
-        <h2 class="text-lg font-semibold mb-2">Your Recommended Roadmap</h2>
-        <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">Follow these authorities in order for a smooth process.</p>
-        <div id="result-list"></div>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <button id="btn-restart" class="ev-btn ev-btn-secondary">Start Over</button>
-          <a href="index.html#authorities" class="ev-btn ev-btn-primary">Browse Authorities</a>
-        </div>
-      </div>
-
-      <!-- Navigation -->
-      <div id="wizard-nav" class="mt-8 flex items-center justify-between">
-        <button id="btn-prev" class="ev-btn ev-btn-secondary" disabled>← Back</button>
-        <button id="btn-next" class="ev-btn ev-btn-primary" disabled>Next →</button>
+      <!-- Navigation (Only visible in steps) -->
+      <div id="nav-buttons" class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 flex justify-between">
+        <button id="btn-prev" class="px-6 py-2.5 rounded-xl font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition disabled:opacity-50" disabled>Back</button>
+        <button id="btn-next" class="px-6 py-2.5 rounded-xl font-semibold bg-blue-700 text-white hover:bg-blue-800 transition disabled:opacity-50" disabled>Next Step</button>
       </div>
 
     </div>
-
-    <!-- Ad slot -->
-    <div data-ad-slot="in-content" class="mt-8 h-[120px] rounded-lg border border-dashed border-slate-300 dark:border-slate-700 grid place-items-center text-xs text-slate-400">
-      Advertisement Slot — In-Content
-    </div>
-
   </main>
 
-  <style>
-    .wizard-option {
-      padding: 1rem;
-      border-radius: 0.625rem;
-      border: 1px solid var(--ev-border-strong);
-      background: var(--ev-surface);
-      text-align: left;
-      font-size: 0.875rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 180ms;
-    }
-    .wizard-option:hover {
-      border-color: var(--ev-blue-600);
-      background: var(--ev-blue-50);
-    }
-    .dark .wizard-option:hover { background: #1E293B; }
-    .wizard-option.selected {
-      border-color: var(--ev-blue-700);
-      background: var(--ev-blue-50);
-      box-shadow: 0 0 0 3px rgb(37 99 235 / 0.2);
-    }
-    .dark .wizard-option.selected { background: #1E3A8A; }
-  </style>
-
   <script type="module" src="assets/js/pages/wizard.js"></script>
-  <script type="module" src="assets/js/chatLoader.js"></script>
 </body>
 </html>
