@@ -1,39 +1,31 @@
 // ============================================================
-// EduVerify Pakistan — Smart Process Finder Wizard (Upgraded)
+// EduVerify Pakistan — Smart Process Finder Wizard
 // ============================================================
 
 import { mountHeader } from '../components/header.js';
-import { supabase } from '../supabaseClient.js';
-import { escapeHtml, showToast } from '../ui.js';
+import { escapeHtml } from '../ui.js';
 
 const $ = (sel) => document.querySelector(sel);
 
-const TOTAL_STEPS = 4;
+const TOTAL_STEPS = 3;
 let currentStep = 1;
 const answers = {
-  education_level: null,
-  issuing_board: null,
-  document_type: null,
+  education: null,
+  board: null,
   purpose: null,
 };
 
-let dbAuthorities = [];
-
-async function boot() {
+function boot() {
   mountHeader();
 
-  // Load authorities from database to show real names
-  const { data } = await supabase.from('authorities').select('id, slug, name, short_name').eq('is_active', true);
-  if (data) dbAuthorities = data;
-
-  document.querySelectorAll('.wizard-option').forEach((btn) => {
+  document.querySelectorAll('.wizard-card').forEach((btn) => {
     btn.addEventListener('click', () => {
       const key = btn.dataset.key;
       const value = btn.dataset.value;
       answers[key] = value;
 
       // Visual selection
-      btn.parentElement.querySelectorAll('.wizard-option').forEach((b) => b.classList.remove('selected'));
+      btn.parentElement.querySelectorAll('.wizard-card').forEach((b) => b.classList.remove('selected'));
       btn.classList.add('selected');
 
       $('#btn-next').disabled = false;
@@ -53,8 +45,8 @@ function renderStep() {
     if (el) el.classList.toggle('hidden', i !== currentStep);
   }
 
-  $('#wizard-result').classList.add('hidden');
-  $('#wizard-nav').classList.remove('hidden');
+  $('#result-screen').classList.add('hidden');
+  $('#nav-buttons').classList.remove('hidden');
 
   $('#current-step').textContent = String(currentStep);
   const pct = Math.round((currentStep / TOTAL_STEPS) * 100);
@@ -63,14 +55,12 @@ function renderStep() {
 
   $('#btn-prev').disabled = currentStep === 1;
 
-  // Next enabled only if current step has an answer
-  const currentKey = ['education_level', 'issuing_board', 'document_type', 'purpose'][currentStep - 1];
+  const currentKey = ['education', 'board', 'purpose'][currentStep - 1];
   $('#btn-next').disabled = !answers[currentKey];
 
-  // Restore selection
   const selected = answers[currentKey];
   if (selected) {
-    document.querySelectorAll(`#step-${currentStep} .wizard-option`).forEach((btn) => {
+    document.querySelectorAll(`#step-${currentStep} .wizard-card`).forEach((btn) => {
       btn.classList.toggle('selected', btn.dataset.value === selected);
     });
   }
@@ -95,7 +85,7 @@ function prev() {
 function restart() {
   currentStep = 1;
   Object.keys(answers).forEach((k) => (answers[k] = null));
-  document.querySelectorAll('.wizard-option').forEach((b) => b.classList.remove('selected'));
+  document.querySelectorAll('.wizard-card').forEach((b) => b.classList.remove('selected'));
   renderStep();
 }
 
@@ -103,88 +93,60 @@ function showResult() {
   for (let i = 1; i <= TOTAL_STEPS; i++) {
     document.getElementById(`step-${i}`)?.classList.add('hidden');
   }
-  $('#wizard-nav').classList.add('hidden');
-  $('#wizard-result').classList.remove('hidden');
+  $('#nav-buttons').classList.add('hidden');
+  $('#result-screen').classList.remove('hidden');
 
   const roadmap = buildRoadmap(answers);
-  const list = $('#result-list');
+  const list = $('#roadmap-list');
 
   list.innerHTML = roadmap.map((step, idx) => `
-    <div class="ev-step">
-      <div class="ev-step-num">${idx + 1}</div>
-      <div class="ev-step-body">
-        <div class="ev-step-title">${escapeHtml(step.title)}</div>
-        <div class="ev-step-desc">${escapeHtml(step.desc)}</div>
-        ${step.slug ? `<a href="authority.html?slug=${encodeURIComponent(step.slug)}" class="mt-2 inline-block text-sm font-medium text-blue-700 dark:text-blue-400 hover:underline">Open ${escapeHtml(step.title)} →</a>` : ''}
+    <div class="flex items-start gap-4 p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
+      <div class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center flex-shrink-0">${idx + 1}</div>
+      <div class="flex-1">
+        <div class="font-bold text-lg">${escapeHtml(step.title)}</div>
+        <div class="text-sm text-slate-600 dark:text-slate-400 mt-1">${escapeHtml(step.desc)}</div>
+        ${step.link ? `<a href="${step.link}" class="mt-3 inline-block px-4 py-2 bg-blue-700 text-white text-sm font-semibold rounded-lg hover:bg-blue-800">Start Guide →</a>` : ''}
       </div>
     </div>
   `).join('');
 
   $('#progress-bar').style.width = '100%';
   $('#progress-percent').textContent = '100%';
-  $('#current-step').textContent = '4';
+  $('#current-step').textContent = '3';
 }
 
 function buildRoadmap(a) {
   const steps = [];
+  const isBoard = a.education === 'matric' || a.education === 'inter';
 
-  // 1. Board verification (if matric/inter from a board)
-  const isBoardLevel = a.education_level === 'matric' || a.education_level === 'inter';
-  if (isBoardLevel && a.issuing_board) {
-    if (a.issuing_board === 'fbise') {
-      steps.push({
-        title: 'FBISE — Board Verification',
-        desc: 'Get your certificate/DMC verified at FBISE first. This is a prerequisite for IBCC attestation.',
-        slug: 'fbise',
-      });
-    } else if (a.issuing_board === 'bise-mirpur-ajk') {
-      steps.push({
-        title: 'BISE Mirpur AJK — Board Verification',
-        desc: 'Get your certificate/DMC verified at BISE Mirpur AJK first. This is a prerequisite for IBCC attestation.',
-        slug: 'bise-mirpur-ajk',
-      });
+  // 1. Board Verification
+  if (isBoard) {
+    if (a.board === 'fbise') {
+      steps.push({ title: 'FBISE — Board Verification', desc: 'Get your certificate verified from FBISE. This is required before IBCC.', link: 'authority.html?slug=fbise' });
+    } else if (a.board === 'bise-mirpur-ajk') {
+      steps.push({ title: 'BISE Mirpur AJK — Board Verification', desc: 'Get your certificate verified from BISE Mirpur. Required before IBCC.', link: 'authority.html?slug=bise-mirpur-ajk' });
     } else {
-      steps.push({
-        title: 'Your Provincial Board — Board Verification',
-        desc: 'Get your certificate/DMC verified at your issuing board first (e.g. BISE Lahore, Karachi, etc). This is a prerequisite for IBCC attestation.',
-        slug: null,
-      });
+      steps.push({ title: 'Provincial Board — Verification', desc: 'Visit your respective board (Lahore, Karachi, etc.) to verify your documents first.', link: null });
     }
   }
 
-  // 2. IBCC attestation (if certificate / both)
-  if (isBoardLevel && a.issuing_board !== 'hec') {
-    steps.push({
-      title: 'IBCC — Certificate Attestation',
-      desc: 'After board verification, IBCC attests your SSC/HSSC certificate. This is required for foreign study/work.',
-      slug: 'ibcc',
-    });
+  // 2. IBCC Attestation
+  if (a.purpose === 'attestation' && isBoard) {
+    steps.push({ title: 'IBCC — Certificate Attestation', desc: 'After board verification, apply on IBCC portal for attestation.', link: 'authority.html?slug=ibcc' });
   }
 
-  // 3. HEC attestation (if degree / university)
-  if (a.education_level === 'bachelors' || a.education_level === 'masters' || a.issuing_board === 'hec' || a.document_type === 'degree' || a.document_type === 'both') {
-    steps.push({
-      title: 'HEC — Degree Attestation',
-      desc: 'Get your degree and transcript attested at HEC. Required for foreign study/work and many local jobs.',
-      slug: 'hec',
-    });
+  // 3. HEC Degree
+  if (a.education === 'bachelors' || a.education === 'masters' || a.board === 'hec') {
+    steps.push({ title: 'HEC — Degree Attestation', desc: 'Apply for HEC attestation via e-services portal.', link: 'authority.html?slug=hec' });
   }
 
-  // 4. Equivalence if foreign study/purpose
-  if (a.purpose === 'foreign_study' || a.purpose === 'equivalence') {
-    steps.push({
-      title: 'HEC — Foreign Degree Equivalence',
-      desc: 'If you studied abroad and need equivalence, HEC handles foreign degree equivalence.',
-      slug: 'hec',
-    });
+  // 4. Equivalence
+  if (a.purpose === 'equivalence') {
+    steps.push({ title: 'HEC — Foreign Equivalence', desc: 'Apply for equivalence of your foreign qualification.', link: 'authority.html?slug=hec' });
   }
 
   if (steps.length === 0) {
-    steps.push({
-      title: 'Browse Authorities',
-      desc: 'We could not determine a precise roadmap from your answers. Please explore the authorities to find your exact process.',
-      slug: null,
-    });
+    steps.push({ title: 'Browse Authorities', desc: 'We could not determine an exact match. Please explore the authorities page.', link: 'index.html#authorities' });
   }
 
   return steps;
