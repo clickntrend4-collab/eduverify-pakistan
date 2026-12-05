@@ -1,9 +1,8 @@
 // ============================================================
-// EduVerify Pakistan — DFY Request Logic
+// EduVerify Pakistan — DFY Request Logic (Fixed)
 // ============================================================
 
 import { mountHeader } from '../components/header.js';
-import { requireAuth } from '../auth.js';
 import { supabase } from '../supabaseClient.js';
 import { getState } from '../state.js';
 import { showToast, escapeHtml, formatDate } from '../ui.js';
@@ -11,26 +10,36 @@ import { showToast, escapeHtml, formatDate } from '../ui.js';
 const $ = (sel) => document.querySelector(sel);
 
 async function boot() {
-  const user = await requireAuth();
-  if (!user) return;
-
   mountHeader();
+  
+  // Note: requireAuth hata diya hai taake baghair login ke form dikhe
   await loadServices();
-  await loadMyRequests();
+  
+  // Agar user login hai to requests load karein
+  const { user } = getState();
+  if (user) {
+    await loadMyRequests();
+  }
 
   $('#dfy-form').addEventListener('submit', handleSubmit);
 }
 
 async function loadServices() {
   const select = $('#service-select');
+  // Bina login ke bhi data fetch karne ki koshish karein (RLS policy chahiye)
   const { data, error } = await supabase
     .from('academic_services')
     .select('id, name, authority:authorities(short_name)')
     .eq('is_active', true)
     .order('name');
 
-  if (error || !data) {
-    select.innerHTML = '<option value="">Error loading services</option>';
+  if (error) {
+    select.innerHTML = '<option value="">Database error. Please refresh.</option>';
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    select.innerHTML = '<option value="">No services found in database.</option>';
     return;
   }
 
@@ -41,7 +50,11 @@ async function loadServices() {
 async function handleSubmit(e) {
   e.preventDefault();
   const { user } = getState();
-  if (!user) return;
+  
+  if (!user) {
+    showToast('error', 'Login Required', 'Please sign in to submit a DFY request.');
+    return;
+  }
 
   const serviceId = $('#service-select').value;
   const complexity = document.querySelector('input[name="complexity"]:checked')?.value || 'standard';
@@ -80,7 +93,10 @@ async function handleSubmit(e) {
 async function loadMyRequests() {
   const { user } = getState();
   const container = $('#my-requests');
-  if (!user) return;
+  if (!user) {
+    container.innerHTML = `<p class="text-sm text-slate-500">Please login to see your requests.</p>`;
+    return;
+  }
 
   const { data, error } = await supabase
     .from('service_requests')
