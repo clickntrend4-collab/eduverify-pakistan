@@ -24,13 +24,11 @@
 
   <main class="flex-1 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
 
-    <!-- Header -->
     <div class="text-center mb-10">
       <h1 class="text-3xl font-extrabold tracking-tight mb-2 text-slate-900 dark:text-white">Find Your Process</h1>
       <p class="text-slate-600 dark:text-slate-400">Answer 3 simple questions to get your exact roadmap.</p>
     </div>
 
-    <!-- Progress Bar -->
     <div class="mb-10">
       <div class="flex justify-between text-xs font-bold text-slate-500 mb-2">
         <span>Step <span id="current-step">1</span> of 3</span>
@@ -41,75 +39,70 @@
       </div>
     </div>
 
-    <!-- Card -->
     <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10">
 
-      <!-- Step 1: Education Level -->
       <div id="step-1">
         <h2 class="text-2xl font-bold mb-6 text-slate-900 dark:text-white">What is your current education level?</h2>
         <div class="grid sm:grid-cols-2 gap-4">
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="education" data-value="matric">
-            <div class="font-bold text-lg">Matric / SSC</div>
-            <div class="text-sm mt-1">9th or 10th Grade</div>
+            <div class="title text-lg">Matric / SSC</div>
+            <div class="subtitle text-sm mt-1">9th or 10th Grade</div>
           </button>
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="education" data-value="inter">
-            <div class="font-bold text-lg">Intermediate / HSSC</div>
-            <div class="text-sm mt-1">11th or 12th Grade</div>
+            <div class="title text-lg">Intermediate / HSSC</div>
+            <div class="subtitle text-sm mt-1">11th or 12th Grade</div>
           </button>
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="education" data-value="bachelors">
-            <div class="font-bold text-lg">Bachelor's Degree</div>
-            <div class="text-sm mt-1">Graduation / BA / BSc</div>
+            <div class="title text-lg">Bachelor's Degree</div>
+            <div class="subtitle text-sm mt-1">Graduation / BA / BSc</div>
           </button>
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="education" data-value="masters">
-            <div class="font-bold text-lg">Master's Degree</div>
-            <div class="text-sm mt-1">Post-Graduation / MA / MSc</div>
+            <div class="title text-lg">Master's Degree</div>
+            <div class="subtitle text-sm mt-1">Post-Graduation / MA / MSc</div>
           </button>
         </div>
       </div>
 
-      <!-- Step 2: Board / University -->
       <div id="step-2" class="hidden">
         <h2 class="text-2xl font-bold mb-6 text-slate-900 dark:text-white">Who issued your documents?</h2>
         <div class="grid sm:grid-cols-2 gap-4">
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="board" data-value="fbise">
-            <div class="font-bold text-lg">FBISE</div>
-            <div class="text-sm mt-1">Federal Board</div>
+            <div class="title text-lg">FBISE</div>
+            <div class="subtitle text-sm mt-1">Federal Board</div>
           </button>
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="board" data-value="bise-mirpur-ajk">
-            <div class="font-bold text-lg">BISE Mirpur AJK</div>
-            <div class="text-sm mt-1">AJK Board</div>
+            <div class="title text-lg">BISE Mirpur AJK</div>
+            <div class="subtitle text-sm mt-1">AJK Board</div>
           </button>
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="board" data-value="provincial">
-            <div class="font-bold text-lg">Provincial BISE</div>
-            <div class="text-sm mt-1">Lahore, Karachi, Peshawar, etc.</div>
+            <div class="title text-lg">Provincial BISE</div>
+            <div class="subtitle text-sm mt-1">Lahore, Karachi, Peshawar, etc.</div>
           </button>
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="board" data-value="hec">
-            <div class="font-bold text-lg">University / HEC</div>
-            <div class="text-sm mt-1">For Degrees only</div>
+            <div class="title text-lg">University / HEC</div>
+            <div class="subtitle text-sm mt-1">For Degrees only</div>
           </button>
         </div>
       </div>
 
-      <!-- Step 3: Purpose -->
       <div id="step-3" class="hidden">
         <h2 class="text-2xl font-bold mb-6 text-slate-900 dark:text-white">What do you need to do?</h2>
         <div class="grid sm:grid-cols-2 gap-4">
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="purpose" data-value="attestation">
-            <div class="font-bold text-lg">Attestation</div>
-            <div class="text-sm mt-1">Get stamp from authority</div>
+            <div class="title text-lg">Attestation</div>
+            <div class="subtitle text-sm mt-1">Get stamp from authority</div>
           </button>
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="purpose" data-value="verification">
-            <div class="font-bold text-lg">Verification</div>
-            <div class="text-sm mt-1">Verify certificate/DMC online</div>
+            <div class="title text-lg">Verification</div>
+            <div class="subtitle text-sm mt-1">Verify certificate/DMC online</div>
           </button>
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="purpose" data-value="equivalence">
-            <div class="font-bold text-lg">Equivalence</div>
-            <div class="text-sm mt-1">Foreign degree equivalence</div>
+            <div class="title text-lg">Equivalence</div>
+            <div class="subtitle text-sm mt-1">Foreign degree equivalence</div>
           </button>
         </div>
       </div>
 
-      <!-- Result Screen -->
       <div id="result-screen" class="hidden">
         <div class="text-center mb-8">
           <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -124,7 +117,6 @@
         </div>
       </div>
 
-      <!-- Navigation -->
       <div id="nav-buttons" class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 flex justify-between">
         <button id="btn-prev" class="px-6 py-2.5 rounded-xl font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition disabled:opacity-50" disabled>Back</button>
         <button id="btn-next" class="px-6 py-2.5 rounded-xl font-semibold bg-blue-700 text-white hover:bg-blue-800 transition disabled:opacity-50" disabled>Next Step</button>
