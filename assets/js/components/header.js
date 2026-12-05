@@ -16,6 +16,7 @@ const HTML = `
     </a>
 
     <nav class="hidden md:flex items-center gap-8 text-sm font-semibold" id="nav-links">
+    <a href="index.html" class="nav-link hover:text-blue-700 dark:hover:text-blue-400 transition" data-tr="home">Home</a>
       <a href="index.html" class="text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 transition" data-tr="home">Home</a>
       <a href="index.html#authorities" class="text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 transition" data-tr="authorities">Authorities</a>
       <a href="wizard.html" class="text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 transition" data-tr="find_process">Find My Process</a>
