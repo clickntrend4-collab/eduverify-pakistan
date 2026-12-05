@@ -1,8 +1,8 @@
 // ============================================================
-// EduVerify Pakistan — Premium Header Component (Final)
+// EduVerify Pakistan — Premium Header (Theme Fixed)
 // ============================================================
 
-import { getState, subscribe, setTheme, setState, setLanguage } from '../state.js';
+import { getState, subscribe, setState } from '../state.js';
 import { logout, initAuth } from '../auth.js';
 import { t } from '../translations.js';
 
@@ -26,7 +26,7 @@ const HTML = `
 
     <div class="flex items-center gap-2">
       
-      <!-- Language Dropdown -->
+      <!-- Language -->
       <div class="relative">
         <button id="ev-lang-btn" class="w-10 h-10 rounded-full border border-slate-200 dark:border-slate-800 grid place-items-center hover:bg-slate-100 dark:hover:bg-slate-800 transition text-slate-600 dark:text-slate-300 font-bold text-xs">EN</button>
         <div id="ev-lang-menu" class="hidden absolute right-0 mt-2 w-40 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl py-1 z-50 overflow-hidden">
@@ -37,7 +37,7 @@ const HTML = `
         </div>
       </div>
 
-      <!-- Theme Dropdown -->
+      <!-- Theme Toggle -->
       <div class="relative">
         <button id="ev-theme-btn" class="w-10 h-10 rounded-full border border-slate-200 dark:border-slate-800 grid place-items-center hover:bg-slate-100 dark:hover:bg-slate-800 transition text-slate-600 dark:text-slate-300">
           <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
@@ -62,7 +62,6 @@ function updateTranslations(lang) {
     if (key) el.textContent = t(key, lang);
   });
   
-  // Auth area buttons ko bhi translate karein
   const authArea = document.getElementById('ev-auth-area');
   if (authArea) {
     const signIn = authArea.querySelector('a[href="auth.html"]');
@@ -118,6 +117,7 @@ export function mountHeader() {
   const langBtn = document.getElementById('ev-lang-btn');
   const langMenu = document.getElementById('ev-lang-menu');
 
+  // Dropdowns close logic
   themeBtn?.addEventListener('click', (e) => {
     e.stopPropagation();
     themeMenu.classList.toggle('hidden');
@@ -135,31 +135,50 @@ export function mountHeader() {
     if (!langMenu?.contains(e.target) && e.target !== langBtn) langMenu?.classList.add('hidden');
   });
 
+  // === THEME FIX (PROFESSIONAL WAY) ===
   document.querySelectorAll('[data-theme]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      setTheme(btn.dataset.theme);
+      const theme = btn.dataset.theme;
+      localStorage.setItem('theme', theme);
+      
+      const root = document.documentElement;
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const useDark = theme === 'dark' || (theme === 'system' && prefersDark);
+      
+      if (useDark) {
+        root.classList.add('dark');
+      } else {
+        root.classList.remove('dark');
+      }
+      
       themeMenu.classList.add('hidden');
     });
   });
 
+  // === LANGUAGE FIX ===
   document.querySelectorAll('[data-lang]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const lang = btn.dataset.lang;
-      setLanguage(lang);
+      localStorage.setItem('ev_lang', lang);
       langBtn.textContent = lang.toUpperCase();
       updateTranslations(lang);
       langMenu.classList.add('hidden');
+      
+      document.documentElement.dir = (lang === 'ur') ? 'rtl' : 'ltr';
     });
   });
 
+  // Initial State Setup
   const s = getState();
-  renderAuthArea(s.user, s.profile, s.lang);
-  updateTranslations(s.lang);
-  langBtn.textContent = s.lang.toUpperCase();
+  const currentLang = localStorage.getItem('ev_lang') || 'en';
+  
+  renderAuthArea(s.user, s.profile, currentLang);
+  updateTranslations(currentLang);
+  langBtn.textContent = currentLang.toUpperCase();
+  document.documentElement.dir = (currentLang === 'ur') ? 'rtl' : 'ltr';
 
   subscribe((next) => {
-    renderAuthArea(next.user, next.profile, next.lang);
-    updateTranslations(next.lang);
+    renderAuthArea(next.user, next.profile, currentLang);
   });
 
   initAuth((user) => {
