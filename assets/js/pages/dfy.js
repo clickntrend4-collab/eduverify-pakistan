@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — DFY Request Page
+// EduVerify Pakistan — DFY Request Logic
 // ============================================================
 
 import { mountHeader } from '../components/header.js';
@@ -25,43 +25,31 @@ async function loadServices() {
   const select = $('#service-select');
   const { data, error } = await supabase
     .from('academic_services')
-    .select('id, name, authority:authorities(name, short_name)')
+    .select('id, name, authority:authorities(short_name)')
     .eq('is_active', true)
     .order('name');
 
   if (error || !data) {
-    select.innerHTML = '<option value="">Could not load services</option>';
+    select.innerHTML = '<option value="">Error loading services</option>';
     return;
   }
 
   select.innerHTML = '<option value="">Select a service…</option>' +
-    data.map((s) => `<option value="${s.id}">${escapeHtml(s.authority?.short_name || s.authority?.name || '')} — ${escapeHtml(s.name)}</option>`).join('');
+    data.map((s) => `<option value="${s.id}">${escapeHtml(s.authority?.short_name || '')} — ${escapeHtml(s.name)}</option>`).join('');
 }
 
 async function handleSubmit(e) {
   e.preventDefault();
-
   const { user } = getState();
   if (!user) return;
-
-  // Reset errors
-  document.querySelectorAll('.ev-error-text').forEach((n) => (n.textContent = ''));
 
   const serviceId = $('#service-select').value;
   const complexity = document.querySelector('input[name="complexity"]:checked')?.value || 'standard';
   const message = $('#user-message').value.trim();
   const consent = $('#consent').checked;
 
-  let hasError = false;
-  if (!serviceId) {
-    document.querySelector('[data-error-for="service-select"]').textContent = 'Please select a service.';
-    hasError = true;
-  }
-  if (!consent) {
-    document.querySelector('[data-error-for="consent"]').textContent = 'You must give consent to continue.';
-    hasError = true;
-  }
-  if (hasError) return;
+  if (!serviceId) { showToast('error', 'Please select a service'); return; }
+  if (!consent) { showToast('error', 'Please give consent'); return; }
 
   const btn = $('#btn-submit');
   btn.disabled = true;
@@ -81,13 +69,12 @@ async function handleSubmit(e) {
   btn.textContent = 'Submit Request';
 
   if (error) {
-    showToast('error', 'Could not submit', error.message);
-    return;
+    showToast('error', 'Failed to submit', error.message);
+  } else {
+    showToast('success', 'Request submitted successfully');
+    $('#dfy-form').reset();
+    await loadMyRequests();
   }
-
-  showToast('success', 'Request submitted', 'Our team will review it shortly.');
-  $('#dfy-form').reset();
-  await loadMyRequests();
 }
 
 async function loadMyRequests() {
@@ -97,35 +84,22 @@ async function loadMyRequests() {
 
   const { data, error } = await supabase
     .from('service_requests')
-    .select('id, status, complexity_level, quoted_amount_pkr, created_at, service:academic_services(name)')
+    .select('id, status, complexity_level, created_at, service:academic_services(name)')
     .eq('user_id', user.id)
     .order('created_at', { ascending: false });
 
-  if (error) {
-    container.innerHTML = `<div class="ev-empty"><div class="ev-empty-title">Could not load</div><div class="ev-empty-desc">${escapeHtml(error.message)}</div></div>`;
-    return;
-  }
-
-  if (!data || data.length === 0) {
-    container.innerHTML = `<div class="ev-empty"><div class="ev-empty-title">No requests yet</div><div class="ev-empty-desc">Submit your first request above.</div></div>`;
+  if (error || !data || data.length === 0) {
+    container.innerHTML = `<p class="text-sm text-slate-500">No requests yet.</p>`;
     return;
   }
 
   container.innerHTML = data.map((r) => `
-    <div class="p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 mb-3">
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <div class="font-semibold">${escapeHtml(r.service?.name || 'Service')}</div>
-          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            ${formatDate(r.created_at)} · ${escapeHtml(r.complexity_level)}
-            ${r.quoted_amount_pkr ? ` · Quoted: PKR ${Number(r.quoted_amount_pkr).toLocaleString()}` : ''}
-          </div>
-        </div>
-        <span class="ev-badge ev-badge-review">${escapeHtml(r.status)}</span>
+    <div class="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
+      <div class="font-bold text-sm mb-1">${escapeHtml(r.service?.name || 'Service')}</div>
+      <div class="flex items-center justify-between text-xs">
+        <span class="text-slate-500">${formatDate(r.created_at)}</span>
+        <span class="font-semibold text-blue-600">${escapeHtml(r.status)}</span>
       </div>
-      ${r.status === 'Quoted' || r.status === 'Awaiting User Approval' ? `
-        <a href="payment.html?request=${r.id}" class="mt-3 inline-block ev-btn ev-btn-primary text-xs">View & Pay</a>
-      ` : ''}
     </div>
   `).join('');
 }
