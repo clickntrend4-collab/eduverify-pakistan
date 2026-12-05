@@ -55,7 +55,8 @@ function renderAuthArea(user, profile) {
 
   if (user) {
     if (navDashboard) navDashboard.classList.remove('hidden');
-    
+    const navDfy = document.getElementById('nav-dfy');
+if (navDfy) navDfy.classList.remove('hidden');
     const name = profile?.full_name || profile?.display_name || user.email?.split('@')[0] || 'User';
     area.innerHTML = `
       <a href="dashboard.html" class="hidden sm:flex items-center gap-2.5 pl-1 pr-3 py-1 rounded-full border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
