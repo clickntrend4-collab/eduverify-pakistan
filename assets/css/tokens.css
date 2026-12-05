@@ -1,134 +1,116 @@
 /* ============================================================
-   EduVerify Pakistan — Design Tokens (Premium Upgrade)
+   EduVerify Pakistan — Design Tokens (Ultimate Fix)
    ============================================================ */
 
 :root {
-  /* Brand Colors */
   --ev-navy-900: #0F172A;
   --ev-navy-800: #1E293B;
   --ev-blue-700: #1D4ED8;
   --ev-blue-600: #2563EB;
   --ev-blue-50:  #EFF6FF;
-
-  /* Semantic Colors */
   --ev-emerald-600: #059669;
   --ev-amber-600:   #D97706;
   --ev-crimson-600: #DC2626;
 
-  /* Surface & Text (Light Mode) */
+  /* Default Light Mode Colors */
   --ev-bg:            #F8FAFC;
   --ev-surface:       #FFFFFF;
   --ev-surface-2:     #F1F5F9;
   --ev-border:        #E2E8F0;
   --ev-border-strong: #CBD5E1;
-  --ev-text:          #0F172A;
+  --ev-text:          #0F172A; /* Dark text */
   --ev-text-muted:    #475569;
-  --ev-text-subtle:   #64748B;
 
-  /* Elevation */
   --ev-shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.05);
-  --ev-shadow:    0 4px 6px -1px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.08);
-  --ev-shadow-lg: 0 10px 15px -3px rgb(15 23 42 / 0.08), 0 4px 6px -4px rgb(15 23 42 / 0.08);
-
-  /* Radii */
-  --ev-radius-sm: 8px;
-  --ev-radius:    12px;
-  --ev-radius-lg: 16px;
-
-  /* Typography Scale (Increased for readability) */
-  --ev-font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  
-  --ev-text-xs:   0.875rem; /* 14px */
-  --ev-text-sm:   1rem;     /* 16px */
-  --ev-text-base: 1.125rem; /* 18px */
-  --ev-text-lg:   1.25rem;  /* 20px */
-  --ev-text-xl:   1.5rem;   /* 24px */
-  --ev-text-2xl:  1.875rem; /* 30px */
-  --ev-text-3xl:  2.25rem;  /* 36px */
-  --ev-text-4xl:  3rem;     /* 48px */
+  --ev-shadow:    0 4px 6px -1px rgb(15 23 42 / 0.08);
+  --ev-shadow-lg: 0 10px 15px -3px rgb(15 23 42 / 0.08);
 }
 
 .dark {
+  /* Dark Mode Colors */
   --ev-bg:            #020617;
   --ev-surface:       #0F172A;
   --ev-surface-2:     #1E293B;
   --ev-border:        #1E293B;
   --ev-border-strong: #334155;
-  --ev-text:          #F8FAFC;
+  --ev-text:          #F1F5F9; /* Light text */
   --ev-text-muted:    #CBD5E1;
-  --ev-text-subtle:   #94A3B8;
+
+  --ev-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --ev-shadow:    0 4px 6px -1px rgb(0 0 0 / 0.5);
+  --ev-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5);
 }
 
-/* Base Styles */
+/* ============================================================
+   GLOBAL STYLES (Force Override)
+   ============================================================ */
 body {
-  background-color: var(--ev-bg);
-  color: var(--ev-text);
-  font-family: var(--ev-font-sans);
-  font-size: var(--ev-text-base);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
+  background-color: var(--ev-bg) !important;
+  color: var(--ev-text) !important;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-h1, h2, h3, h4 { color: var(--ev-text); font-weight: 700; letter-spacing: -0.02em; }
+h1, h2, h3, h4, h5, h6 {
+  color: var(--ev-text) !important;
+  font-weight: 700;
+}
 
-/* Card Styles */
-.ev-card {
-  background-color: var(--ev-surface);
-  border: 1px solid var(--ev-border);
-  border-radius: var(--ev-radius);
-  box-shadow: var(--ev-shadow-sm);
+p {
+  color: var(--ev-text-muted) !important;
+}
+
+/* ============================================================
+   WIZARD SPECIFIC FIXES (Yahan masla tha)
+   ============================================================ */
+.wizard-card {
+  background-color: var(--ev-surface) !important;
+  border: 2px solid var(--ev-border) !important;
+  color: var(--ev-text) !important;
   transition: all 0.2s ease;
 }
-.ev-card:hover { box-shadow: var(--ev-shadow); border-color: var(--ev-border-strong); }
 
-/* Inputs & Buttons */
-.ev-input {
-  width: 100%;
-  padding: 0.75rem 1rem;
-  border-radius: var(--ev-radius-sm);
-  border: 1px solid var(--ev-border-strong);
-  background: var(--ev-surface);
-  color: var(--ev-text);
-  font-size: var(--ev-text-sm);
-}
-.ev-input:focus { outline: none; border-color: var(--ev-blue-600); box-shadow: 0 0 0 3px rgb(37 99 235 / 0.2); }
-
-.ev-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  border-radius: var(--ev-radius-sm);
-  font-weight: 600;
-  font-size: var(--ev-text-sm);
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-.ev-btn-primary { background: var(--ev-blue-700); color: white; }
-.ev-btn-primary:hover { background: #1e40af; transform: translateY(-1px); }
-.ev-btn-secondary { background: transparent; border: 1px solid var(--ev-border-strong); color: var(--ev-text); }
-.ev-btn-secondary:hover { background: var(--ev-surface-2); }
-
-/* Steps Interactive */
-.ev-step-card {
-  border: 1px solid var(--ev-border);
-  border-radius: var(--ev-radius);
-  padding: 1.5rem;
-  background: var(--ev-surface);
-  transition: all 0.2s ease;
-}
-.ev-step-card:hover { border-color: var(--ev-blue-600); box-shadow: var(--ev-shadow); }
-/* Force text visibility in both themes */
-.nav-link {
-  color: #475569; /* Light mode default */
-}
-.dark .nav-link {
-  color: #E2E8F0; /* Dark mode */
+.wizard-card:hover {
+  border-color: var(--ev-blue-600) !important;
+  background-color: var(--ev-blue-50) !important;
 }
 
-/* Fix for dropdowns */
-.dark .dropdown-menu {
-  background-color: #0F172A;
-  border-color: #1E293B;
+/* Dark mode hover fix */
+.dark .wizard-card:hover {
+  background-color: #1E3A8A !important;
+}
+
+.wizard-card.selected {
+  border-color: var(--ev-blue-700) !important;
+  background-color: var(--ev-blue-50) !important;
+  box-shadow: 0 0 0 3px rgb(37 99 235 / 0.2) !important;
+}
+
+.dark .wizard-card.selected {
+  background-color: #1E3A8A !important;
+  color: white !important;
+}
+
+/* Card ke andar ka text (Matric, Inter, etc) */
+.wizard-card div:first-child {
+  color: var(--ev-text) !important; /* Force black text in light mode */
+  font-weight: 700;
+}
+
+.dark .wizard-card div:first-child {
+  color: #FFFFFF !important; /* Force white text in dark mode */
+}
+
+/* Card ke andar ka subtext (9th, 10th, etc) */
+.wizard-card div:last-child {
+  color: var(--ev-text-muted) !important;
+}
+
+.dark .wizard-card div:last-child {
+  color: #CBD5E1 !important;
+}
+
+/* Selected card text ko white karein (taake blue bg par nazar aaye) */
+.wizard-card.selected div:first-child,
+.wizard-card.selected div:last-child {
+  color: #FFFFFF !important;
 }
