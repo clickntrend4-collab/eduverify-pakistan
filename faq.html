@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQs — EduVerify Pakistan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+  <div id="ev-header"></div>
+  <main class="max-w-3xl mx-auto px-6 py-16">
+    <h1 class="text-4xl font-bold mb-8">Frequently Asked Questions</h1>
+    
+    <div class="space-y-4">
+      <details class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer">
+        <summary class="font-bold text-lg">Is EduVerify Pakistan a government website?</summary>
+        <p class="mt-4 text-slate-600 dark:text-slate-400">No, we are an independent private platform. Final attestation and verification are always done by official authorities (HEC, IBCC, etc.).</p>
+      </details>
+      
+      <details class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer">
+        <summary class="font-bold text-lg">Do you charge for the guidance?</summary>
+        <p class="mt-4 text-slate-600 dark:text-slate-400">Our basic guidance and checklists are 100% free. We only charge for optional "Done-For-You" assistance.</p>
+      </details>
+
+      <details class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer">
+        <summary class="font-bold text-lg">Who created this platform?</summary>
+        <p class="mt-4 text-slate-600 dark:text-slate-400">EduVerify Pakistan was created and developed by Salahuddin Ranu.</p>
+      </details>
+    </div>
+  </main>
+  <script type="module">
+    import { mountHeader } from './assets/js/components/header.js';
+    mountHeader();
+  </script>
+</body>
+</html>
