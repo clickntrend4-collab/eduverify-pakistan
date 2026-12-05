@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Authority Page (Colorful Grid Design)
+// EduVerify Pakistan — Authority Page (Exact Link Fix)
 // ============================================================
 
 import { mountHeader } from '../components/header.js';
@@ -18,7 +18,7 @@ let currentSteps = [];
 let currentStepIndex = 0;
 let currentPortalUrl = '';
 
-// Colorful classes for grids (FBISE Style)
+// Colorful classes
 const colorClasses = [
   { bg: 'bg-rose-500', hover: 'hover:bg-rose-600', text: 'text-white' },
   { bg: 'bg-emerald-500', hover: 'hover:bg-emerald-600', text: 'text-white' },
@@ -63,11 +63,10 @@ async function loadServices() {
 
   currentServices = data;
   
-  // Colorful Grid Render
   container.innerHTML = data.map((s, index) => {
     const color = colorClasses[index % colorClasses.length];
     return `
-    <button class="w-full text-left ${color.bg} ${color.hover} p-5 rounded-2xl shadow-lg transition-transform hover:-translate-y-1 flex flex-col justify-between h-40" data-service-id="${s.id}">
+    <button class="w-full text-left ${color.bg} ${color.hover} p-5 rounded-2xl shadow-lg transition-transform hover:-translate-y-1 flex flex-col justify-between h-40" data-service-id="${s.id}" data-service-slug="${s.slug}">
       <div>
         <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center mb-3">
           <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
@@ -81,15 +80,11 @@ async function loadServices() {
   `}).join('');
 
   container.querySelectorAll('[data-service-id]').forEach((btn) => {
-    btn.addEventListener('click', () => initGuidedProcess(btn.dataset.serviceId));
+    btn.addEventListener('click', () => initGuidedProcess(btn.dataset.serviceId, btn.dataset.serviceSlug));
   });
-
-  const { data: links } = await supabase.from('official_links').select('*').eq('authority_id', currentAuthority.id).limit(1);
-  if (links && links.length > 0) currentPortalUrl = links[0].url;
-  else currentPortalUrl = currentAuthority.website_url || '#';
 }
 
-async function initGuidedProcess(serviceId) {
+async function initGuidedProcess(serviceId, serviceSlug) {
   const svc = currentServices.find((s) => s.id === serviceId);
   if (!svc) return;
 
@@ -100,6 +95,17 @@ async function initGuidedProcess(serviceId) {
   currentStepIndex = 0;
   const lang = getState().lang;
 
+  // LOGIC: Find exact link from database, or fallback
+  let exactLink = currentAuthority.website_url || '#';
+  const { data: links } = await supabase.from('official_links').select('*').eq('authority_id', currentAuthority.id);
+  
+  if (links && links.length > 0) {
+    // Try to find a link that matches the service slug (e.g., 'fbise-change-group')
+    const matchedLink = links.find(l => l.url.includes(serviceSlug) || l.label.toLowerCase().includes(serviceSlug.replace(/-/g, ' ')));
+    if (matchedLink) exactLink = matchedLink.url;
+    else exactLink = links[0].url; // Fallback to first link if no match
+  }
+
   $('#initial-state').classList.add('hidden');
   $('#active-guide').classList.remove('hidden');
   $('#active-guide').classList.add('flex');
@@ -109,7 +115,7 @@ async function initGuidedProcess(serviceId) {
     <div class="w-full h-full flex flex-col bg-white dark:bg-slate-900">
       <div class="p-4 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center bg-slate-50 dark:bg-slate-800">
         <span class="font-bold text-sm">${t('official_portal', lang)}</span>
-        <a href="${currentPortalUrl}" target="_blank" class="ev-btn ev-btn-secondary text-xs py-1.5 px-3">Open in New Tab ↗</a>
+        <a href="${exactLink}" target="_blank" class="ev-btn ev-btn-secondary text-xs py-1.5 px-3">Open in New Tab ↗</a>
       </div>
       <div class="flex-1 relative overflow-hidden bg-slate-100 dark:bg-slate-800 flex flex-col items-center justify-center p-8 text-center">
         <div class="max-w-md">
@@ -118,7 +124,7 @@ async function initGuidedProcess(serviceId) {
           </div>
           <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Ready to Proceed</h3>
           <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">For security, official portals cannot be embedded. Please open the portal in a new tab to continue.</p>
-          <a href="${currentPortalUrl}" target="_blank" class="ev-btn ev-btn-primary w-full py-3 text-base shadow-lg shadow-blue-500/20">
+          <a href="${exactLink}" target="_blank" class="ev-btn ev-btn-primary w-full py-3 text-base shadow-lg shadow-blue-500/20">
             Open Official Portal
           </a>
         </div>
