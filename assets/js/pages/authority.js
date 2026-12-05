@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Split Screen Guide (Final)
+// EduVerify Pakistan — Split Screen (Professional Fallback)
 // ============================================================
 
 import { mountHeader } from '../components/header.js';
@@ -64,10 +64,9 @@ async function loadServices() {
     btn.addEventListener('click', () => initGuidedProcess(btn.dataset.serviceId));
   });
 
-  // Get Portal Link
   const { data: links } = await supabase.from('official_links').select('*').eq('authority_id', currentAuthority.id).limit(1);
   if (links && links.length > 0) currentPortalUrl = links[0].url;
-  else currentPortalUrl = '#'; // Fallback
+  else currentPortalUrl = '#';
 }
 
 async function initGuidedProcess(serviceId) {
@@ -86,19 +85,25 @@ async function initGuidedProcess(serviceId) {
   $('#active-guide').classList.add('flex');
   $('#guide-title').textContent = svc.name;
   
-  // Right Panel: Iframe Setup
+  // Right Panel Layout
   $('#right-panel').innerHTML = `
-    <div class="w-full h-full flex flex-col">
-      <div class="p-4 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center">
+    <div class="w-full h-full flex flex-col bg-white dark:bg-slate-900">
+      <div class="p-4 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center bg-slate-50 dark:bg-slate-800">
         <span class="font-bold text-sm">${t('official_portal', lang)}</span>
-        <a href="${currentPortalUrl}" target="_blank" class="text-xs font-semibold text-blue-600 hover:underline">Open in new tab ↗</a>
+        <a href="${currentPortalUrl}" target="_blank" class="ev-btn ev-btn-secondary text-xs py-1.5 px-3">Open in New Tab ↗</a>
       </div>
-      <div class="flex-1 relative bg-white">
-        <iframe src="${currentPortalUrl}" class="absolute inset-0 w-full h-full border-0" title="Official Portal"></iframe>
-        <!-- Agar iframe block ho to ye message dikhega -->
-        <div id="iframe-blocked-msg" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-slate-50 dark:bg-slate-900">
-          <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">This official website has blocked being embedded.</p>
-          <a href="${currentPortalUrl}" target="_blank" class="ev-btn ev-btn-primary">Open Portal in New Tab</a>
+      
+      <!-- Iframe Area -->
+      <div class="flex-1 relative overflow-hidden bg-slate-100 dark:bg-slate-800 flex flex-col items-center justify-center p-8 text-center">
+        <div class="max-w-md">
+          <div class="w-16 h-16 mx-auto bg-blue-100 dark:bg-blue-900/50 rounded-2xl flex items-center justify-center text-blue-600 dark:text-blue-400 mb-4">
+             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Ready to Proceed</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">For your security, some official portals (like IBCC) do not allow embedding inside other websites. Please open the portal in a new tab to continue.</p>
+          <a href="${currentPortalUrl}" target="_blank" class="ev-btn ev-btn-primary w-full py-3 text-base shadow-lg shadow-blue-500/20">
+            Open Official Portal
+          </a>
         </div>
       </div>
     </div>
