@@ -20,6 +20,7 @@ const HTML = `
       <a href="index.html" class="text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 transition">Home</a>
       <a href="index.html#authorities" class="text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 transition">Authorities</a>
       <a href="wizard.html" class="text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 transition">Find My Process<a href="checklist.html" class="text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 transition">Checklist</a></a>
+      <a href="dfy.html" id="nav-dfy" class="hidden text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 transition">My Requests</a>
       <a href="dashboard.html" id="nav-dashboard" class="hidden text-blue-700 dark:text-blue-400 font-bold hover:text-blue-800 transition">My Dashboard</a>
     </nav>
 
