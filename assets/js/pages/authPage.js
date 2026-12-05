@@ -1,8 +1,9 @@
 // ============================================================
-// EduVerify Pakistan — Auth Page (Redirect to Home)
+// EduVerify Pakistan — Auth Page Logic (With Google Sign In)
 // ============================================================
 
 import { showToast } from '../ui.js';
+import { supabase } from '../supabaseClient.js';
 import {
   signUpWithPassword,
   signInWithPassword,
@@ -34,6 +35,7 @@ const el = {
   btnVerifyOtp: $('#btn-verify-otp'),
   toggleText: $('#toggle-text'),
   btnToggleMode: $('#btn-toggle-mode'),
+  btnGoogle: $('#btn-google'),
 };
 
 let mode = 'signin'; 
@@ -106,6 +108,36 @@ el.btnToggleMode.addEventListener('click', () => {
   renderMode();
 });
 
+/* ==========================================
+   GOOGLE SIGN IN LOGIC
+   ========================================== */
+el.btnGoogle.addEventListener('click', async () => {
+  try {
+    el.btnGoogle.disabled = true;
+    el.btnGoogle.innerHTML = 'Redirecting to Google...';
+
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: `${window.location.origin}/dashboard.html` // Login ke baad dashboard par bhejega
+      }
+    });
+
+    if (error) {
+      showToast('error', 'Google Sign-In failed', error.message);
+      el.btnGoogle.disabled = false;
+      el.btnGoogle.innerHTML = 'Continue with Google';
+    }
+  } catch (err) {
+    showToast('error', 'Error', err.message);
+    el.btnGoogle.disabled = false;
+    el.btnGoogle.innerHTML = 'Continue with Google';
+  }
+});
+
+/* ==========================================
+   EMAIL LOGIC
+   ========================================== */
 el.panelPassword.addEventListener('submit', async (e) => {
   e.preventDefault();
   clearErrors();
@@ -128,9 +160,8 @@ el.panelPassword.addEventListener('submit', async (e) => {
       if (!res.ok) {
         showToast('error', 'Sign up failed', res.error);
       } else {
-        showToast('success', 'Account created', 'Redirecting to Homepage...');
-        // FIX: Signup ke baad Homepage par bhejein
-        setTimeout(() => (window.location.href = 'index.html'), 1000);
+        showToast('success', 'Account created', 'Redirecting to dashboard...');
+        setTimeout(() => (window.location.href = 'dashboard.html'), 1000);
       }
     } else {
       const res = await signInWithPassword(email, password);
@@ -138,8 +169,7 @@ el.panelPassword.addEventListener('submit', async (e) => {
         showToast('error', 'Sign in failed', res.error);
       } else {
         showToast('success', 'Signed in', 'Redirecting...');
-        // FIX: Login ke baad Homepage par bhejein
-        setTimeout(() => (window.location.href = 'index.html'), 800);
+        setTimeout(() => (window.location.href = 'dashboard.html'), 800);
       }
     }
   } catch (err) {
@@ -197,7 +227,7 @@ el.panelOtp.addEventListener('submit', async (e) => {
   }
 
   showToast('success', 'Signed in', 'Redirecting...');
-  setTimeout(() => (window.location.href = 'index.html'), 800);
+  setTimeout(() => (window.location.href = 'dashboard.html'), 800);
 });
 
 el.btnForgot.addEventListener('click', async () => {
@@ -218,5 +248,5 @@ renderMode();
 renderTab();
 
 initAuth((user) => {
-  if (user) window.location.href = 'index.html';
+  if (user) window.location.href = 'dashboard.html';
 });
