@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — State Manager (Fixed Theme)
+// EduVerify Pakistan — State Manager (Theme Fixed)
 // ============================================================
 
 const STORAGE_PREFIX = 'ev_';
@@ -12,7 +12,7 @@ const state = {
   session: parsedState.session || null,
   profile: parsedState.profile || null,
   theme: localStorage.getItem('theme') || 'system',
-  lang: localStorage.getItem(`${STORAGE_PREFIX}lang`) || 'en',
+  lang: localStorage.getItem('ev_lang') || 'en',
 };
 
 const listeners = new Set();
@@ -42,7 +42,10 @@ export function clearAuth() {
   setState({ user: null, session: null, profile: null });
 }
 
-export function setTheme(theme) {
+// ============================================================
+// THEME LOGIC (Root Cause Fix)
+// ============================================================
+export function applyTheme(theme) {
   state.theme = theme;
   localStorage.setItem('theme', theme);
   
@@ -59,9 +62,25 @@ export function setTheme(theme) {
   emit();
 }
 
+export function initTheme() {
+  const savedTheme = localStorage.getItem('theme') || 'system';
+  applyTheme(savedTheme);
+  
+  // Listen for system changes
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    if (state.theme === 'system') {
+      applyTheme('system');
+    }
+  });
+}
+
+export function setTheme(theme) {
+  applyTheme(theme);
+}
+
 export function setLanguage(lang) {
   state.lang = lang;
-  localStorage.setItem(`${STORAGE_PREFIX}lang`, lang);
+  localStorage.setItem('ev_lang', lang);
   document.documentElement.lang = lang;
   document.documentElement.dir = (lang === 'ur') ? 'rtl' : 'ltr';
   emit();
