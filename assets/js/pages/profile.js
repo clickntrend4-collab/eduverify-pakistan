@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Profile Settings Logic
+// EduVerify Pakistan — Profile Settings Logic (Redirect Fix)
 // ============================================================
 
 import { mountHeader } from '../components/header.js';
@@ -51,7 +51,6 @@ async function handleAvatarUpload(e) {
   const file = e.target.files[0];
   if (!file) return;
 
-  // Validation
   if (file.size > 2 * 1024 * 1024) {
     showToast('error', 'File too large', 'Please upload a file smaller than 2MB.');
     return;
@@ -61,7 +60,6 @@ async function handleAvatarUpload(e) {
   const fileName = `${currentUser.id}-${Date.now()}.${fileExt}`;
   const filePath = `${fileName}`;
 
-  // Upload to Supabase Storage
   const { error: uploadError } = await supabase.storage.from('avatars').upload(filePath, file, { upsert: true });
 
   if (uploadError) {
@@ -69,11 +67,9 @@ async function handleAvatarUpload(e) {
     return;
   }
 
-  // Get Public URL
   const { data: urlData } = supabase.storage.from('avatars').getPublicUrl(filePath);
   const newAvatarUrl = urlData.publicUrl;
 
-  // Update Profile
   const { error: updateError } = await supabase.from('profiles').update({ avatar_url: newAvatarUrl }).eq('id', currentUser.id);
 
   if (updateError) {
@@ -81,9 +77,9 @@ async function handleAvatarUpload(e) {
     return;
   }
 
-  // Update UI
   $('#avatar-preview').src = newAvatarUrl;
-  showToast('success', 'Profile picture updated!');
+  showToast('success', 'Profile picture updated!', 'Reloading...');
+  setTimeout(() => window.location.reload(), 1000);
 }
 
 async function handleRemoveAvatar() {
@@ -93,6 +89,7 @@ async function handleRemoveAvatar() {
 
   $('#avatar-preview').src = `https://ui-avatars.com/api/?name=${encodeURIComponent(currentProfile.full_name || 'User')}&background=2563EB&color=fff&size=128`;
   showToast('success', 'Profile picture removed');
+  setTimeout(() => window.location.reload(), 1000);
 }
 
 async function handleSave(e) {
@@ -120,8 +117,8 @@ async function handleSave(e) {
   if (error) {
     showToast('error', 'Save failed', error.message);
   } else {
-    showToast('success', 'Profile updated successfully!');
-    $('#profile-display-name').textContent = name || 'User Name';
+    showToast('success', 'Profile updated successfully!', 'Redirecting to dashboard...');
+    setTimeout(() => window.location.href = 'dashboard.html', 1000);
   }
 }
 
