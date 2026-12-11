@@ -29,7 +29,7 @@
     <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
       
       <!-- Free Plan -->
-      <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm opacity-70">
+      <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
         <h2 class="text-2xl font-bold mb-2">Free</h2>
         <p class="text-4xl font-black mb-6">Rs. 0<span class="text-base font-normal text-slate-500">/month</span></p>
         <ul class="space-y-3 mb-8 text-slate-600 dark:text-slate-400">
@@ -62,7 +62,7 @@
 
     </div>
 
-    <!-- Payment Form (Hidden by default) -->
+    <!-- Payment Form (Hidden) -->
     <div id="payment-section" class="hidden mt-12 max-w-lg mx-auto bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl">
       <h3 class="text-2xl font-bold mb-6">Submit Payment Proof</h3>
       
@@ -76,7 +76,7 @@
       <form id="payment-form" class="space-y-4">
         <div>
           <label class="block text-sm font-semibold mb-2">Payment Method</label>
-          <select id="pay-method" class="ev-input w-full" required>
+          <select id="pay-method" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" required>
             <option value="">Select...</option>
             <option value="JazzCash">JazzCash</option>
             <option value="EasyPaisa">EasyPaisa</option>
@@ -85,13 +85,13 @@
         </div>
         <div>
           <label class="block text-sm font-semibold mb-2">Transaction ID (TID)</label>
-          <input type="text" id="pay-tid" class="ev-input w-full" required />
+          <input type="text" id="pay-tid" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" required />
         </div>
         <div>
           <label class="block text-sm font-semibold mb-2">Upload Receipt</label>
-          <input type="file" id="pay-receipt" accept="image/*" class="ev-input w-full" required />
+          <input type="file" id="pay-receipt" accept="image/*" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" required />
         </div>
-        <button type="submit" id="btn-submit-payment" class="ev-btn ev-btn-primary w-full py-3">Submit Proof</button>
+        <button type="submit" id="btn-submit-payment" class="w-full py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold shadow-lg shadow-blue-500/30 transition">Submit Proof</button>
       </form>
     </div>
 
