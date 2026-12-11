@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Premium Header (With Admin Badges)
+// EduVerify Pakistan — Premium Header (Fixed Links)
 // ============================================================
 
 import { getState, subscribe, setTheme, setState, setLanguage } from '../state.js';
@@ -83,7 +83,6 @@ async function renderAuthArea(user, profile, lang) {
     if (navDashboard) navDashboard.classList.remove('hidden');
     if (navDfy) navDfy.classList.remove('hidden');
     
-    // Fetch latest profile to check role
     const { data: dbProfile } = await supabase.from('profiles').select('role, plan, avatar_url, full_name, username').eq('id', user.id).single();
     
     const isAdmin = dbProfile?.role === 'admin' || user.email === 'salahuddinranu@gmail.com';
@@ -140,9 +139,22 @@ export function mountHeader() {
     if (!langMenu?.contains(e.target) && e.target !== langBtn) langMenu?.classList.add('hidden');
   });
 
+  // THEME FIX: Direct classList toggle
   document.querySelectorAll('[data-theme]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      setTheme(btn.dataset.theme);
+      const theme = btn.dataset.theme;
+      localStorage.setItem('theme', theme);
+      
+      const root = document.documentElement;
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const useDark = theme === 'dark' || (theme === 'system' && prefersDark);
+      
+      if (useDark) {
+        root.classList.add('dark');
+      } else {
+        root.classList.remove('dark');
+      }
+      
       themeMenu.classList.add('hidden');
     });
   });
