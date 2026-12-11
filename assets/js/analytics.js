@@ -15,7 +15,6 @@ export async function trackVisit() {
       localStorage.setItem('ev_visitor_id', visitorId);
     }
 
-    // Basic device info
     const device = window.innerWidth < 768 ? 'Mobile' : 'Desktop';
     const browser = navigator.userAgent.includes('Chrome') ? 'Chrome' : navigator.userAgent.includes('Firefox') ? 'Firefox' : 'Other';
     const os = navigator.userAgent.includes('Win') ? 'Windows' : navigator.userAgent.includes('Mac') ? 'Mac' : 'Other';
