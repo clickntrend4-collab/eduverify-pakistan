@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Premium Header (Clean)
+// EduVerify Pakistan — Premium Header Component (Final)
 // ============================================================
 
 import { getState, subscribe, setTheme, setState, setLanguage } from '../state.js';
@@ -98,7 +98,8 @@ async function renderAuthArea(user, profile, lang) {
     const avatar = dbProfile?.avatar_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=2563EB&color=fff`;
 
     area.innerHTML = `
-      <a href="dashboard.html" class="hidden sm:flex items-center gap-2 px-2 py-1 rounded-full border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+      <!-- Profile Link (Ab ye Profile Settings par jayega) -->
+      <a href="profile.html" class="hidden sm:flex items-center gap-2 px-2 py-1 rounded-full border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
         <img src="${avatar}" class="w-8 h-8 rounded-full object-cover" />
         <span class="text-sm font-semibold text-slate-700 dark:text-slate-300 max-w-[100px] truncate">${name}</span>
         ${isAdmin ? `<span class="text-[10px] font-bold bg-rose-100 text-rose-700 px-1.5 py-0.5 rounded">Creator</span>` : ''}
