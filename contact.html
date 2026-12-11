@@ -7,17 +7,46 @@
   <script src="assets/js/tailwind-setup.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="assets/css/tokens.css" />
+  <script>
+    (function() {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col min-h-screen">
   <div id="ev-header"></div>
   <main class="flex-1 max-w-3xl mx-auto px-6 py-16">
-    <h1 class="text-4xl font-bold mb-6">Contact Us</h1>
-    <p class="text-lg text-slate-600 dark:text-slate-400 mb-8">Have a question or need help? Reach out to us directly.</p>
-    <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-      <h2 class="text-xl font-bold mb-4">Email Support</h2>
-      <p class="text-lg font-medium text-blue-600 dark:text-blue-400 mb-6">salahuddinranu@gmail.com</p>
-      <h2 class="text-xl font-bold mb-4">Feedback & Queries</h2>
-      <p class="text-sm text-slate-500 dark:text-slate-400">We typically respond within 24-48 hours.</p>
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-bold tracking-tight mb-4">Contact Us</h1>
+      <p class="text-lg text-slate-600 dark:text-slate-400">Have a question or need help? Reach out to us directly.</p>
+    </div>
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-8 sm:p-12 space-y-8">
+      <div>
+        <h2 class="text-xl font-bold mb-2">Email Support</h2>
+        <a href="mailto:salahuddinranu@gmail.com" class="text-lg font-medium text-blue-600 dark:text-blue-400 hover:underline">salahuddinranu@gmail.com</a>
+        <p class="text-sm text-slate-500 mt-1">We typically respond within 24-48 hours.</p>
+      </div>
+      <div class="pt-8 border-t border-slate-100 dark:border-slate-800">
+        <h2 class="text-xl font-bold mb-4">Feedback Form</h2>
+        <form id="contact-form" class="space-y-4">
+          <div>
+            <label class="block text-sm font-semibold mb-2">Your Name</label>
+            <input type="text" id="c-name" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" required />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-2">Email</label>
+            <input type="email" id="c-email" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" required />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-2">Message</label>
+            <textarea id="c-message" rows="4" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" required></textarea>
+          </div>
+          <button type="submit" class="px-6 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold transition">Send Message</button>
+        </form>
+      </div>
     </div>
   </main>
   <div id="ev-footer"></div>
