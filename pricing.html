@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Go Pro — EduVerify Pakistan</title>
+  <script src="assets/js/tailwind-setup.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <script>
+    (function() {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen">
+
+  <div id="ev-header"></div>
+
+  <main class="max-w-5xl mx-auto px-4 py-16">
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-extrabold tracking-tight mb-4">Upgrade to Pro</h1>
+      <p class="text-xl text-slate-600 dark:text-slate-400">Remove ads, get priority support, and unlock all features.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+      
+      <!-- Free Plan -->
+      <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm opacity-70">
+        <h2 class="text-2xl font-bold mb-2">Free</h2>
+        <p class="text-4xl font-black mb-6">Rs. 0<span class="text-base font-normal text-slate-500">/month</span></p>
+        <ul class="space-y-3 mb-8 text-slate-600 dark:text-slate-400">
+          <li class="flex items-center gap-2">✓ Access to all guides</li>
+          <li class="flex items-center gap-2">✓ Document checklists</li>
+          <li class="flex items-center gap-2">✓ AI Assistant (Basic)</li>
+          <li class="flex items-center gap-2 text-slate-400">✗ Ad-free experience</li>
+          <li class="flex items-center gap-2 text-slate-400">✗ Priority support</li>
+        </ul>
+        <button disabled class="w-full py-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 font-bold cursor-not-allowed">Current Plan</button>
+      </div>
+
+      <!-- Pro Plan -->
+      <div class="bg-gradient-to-br from-blue-600 to-indigo-700 p-1 rounded-3xl shadow-xl">
+        <div class="bg-white dark:bg-slate-900 p-8 rounded-[22px] h-full">
+          <div class="flex justify-between items-start mb-2">
+            <h2 class="text-2xl font-bold">Pro</h2>
+            <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-1 rounded-md">Recommended</span>
+          </div>
+          <p class="text-4xl font-black mb-6">Rs. 1,500<span class="text-base font-normal text-slate-500">/one-time</span></p>
+          <ul class="space-y-3 mb-8 text-slate-600 dark:text-slate-400 font-medium">
+            <li class="flex items-center gap-2 text-slate-900 dark:text-white">✓ Everything in Free</li>
+            <li class="flex items-center gap-2 text-slate-900 dark:text-white">✓ <strong>Ad-free</strong> experience</li>
+            <li class="flex items-center gap-2 text-slate-900 dark:text-white">✓ Priority email support</li>
+            <li class="flex items-center gap-2 text-slate-900 dark:text-white">✓ Verified Pro Badge</li>
+          </ul>
+          <button id="btn-go-pro" class="w-full py-3.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold shadow-lg shadow-blue-500/30 transition">Upgrade Now</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Payment Form (Hidden by default) -->
+    <div id="payment-section" class="hidden mt-12 max-w-lg mx-auto bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl">
+      <h3 class="text-2xl font-bold mb-6">Submit Payment Proof</h3>
+      
+      <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-xl mb-6 text-sm">
+        <p class="font-bold mb-2">Payment Instructions:</p>
+        <p>Send <strong>Rs. 1,500</strong> to:</p>
+        <p class="font-mono text-lg mt-1">JazzCash: 0300-1234567</p>
+        <p class="font-mono text-lg">EasyPaisa: 0300-1234567</p>
+      </div>
+
+      <form id="payment-form" class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold mb-2">Payment Method</label>
+          <select id="pay-method" class="ev-input w-full" required>
+            <option value="">Select...</option>
+            <option value="JazzCash">JazzCash</option>
+            <option value="EasyPaisa">EasyPaisa</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2">Transaction ID (TID)</label>
+          <input type="text" id="pay-tid" class="ev-input w-full" required />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2">Upload Receipt</label>
+          <input type="file" id="pay-receipt" accept="image/*" class="ev-input w-full" required />
+        </div>
+        <button type="submit" id="btn-submit-payment" class="ev-btn ev-btn-primary w-full py-3">Submit Proof</button>
+      </form>
+    </div>
+
+  </main>
+
+  <script type="module" src="assets/js/pages/pricing.js"></script>
+</body>
+</html>
