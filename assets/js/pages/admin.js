@@ -12,7 +12,6 @@ async function boot() {
   const user = await requireAuth();
   if (!user) return;
 
-  // SMART ADMIN CHECK
   const isAdmin = user.email === 'salahuddinranu@gmail.com';
   if (!isAdmin) {
     const { data } = await supabase.from('user_admin_roles').select('role_id').eq('user_id', user.id).maybeSingle();
@@ -23,7 +22,7 @@ async function boot() {
   loadOverview();
   loadAuthorities();
   loadServices();
-  loadPayments();
+  loadProPayments();
   loadFeedbacks();
 }
 
@@ -77,7 +76,6 @@ $('#btn-add-authority')?.addEventListener('click', async () => {
   const name = prompt('Authority Name:');
   const slug = prompt('Slug (e.g. hec):');
   if (!name || !slug) return;
-  
   await supabase.from('authorities').insert({ name, slug, authority_type: 'board', is_active: true });
   showToast('success', 'Authority Added');
   loadAuthorities();
@@ -111,32 +109,30 @@ async function loadServices() {
 
 $('#btn-add-service')?.addEventListener('click', async () => {
   const name = prompt('Service Name:');
-  const slug = prompt('Slug (e.g. degree-attestation):');
+  const slug = prompt('Slug:');
   const { data: auths } = await supabase.from('authorities').select('id').limit(1);
   if (!name || !slug || !auths?.length) return;
-  
   await supabase.from('academic_services').insert({ name, slug, authority_id: auths[0].id, is_active: true });
   showToast('success', 'Service Added');
   loadServices();
 });
 
 /* ================== PRO PAYMENTS ================== */
-async function loadPayments() {
-  const container = $('#payments-list');
+async function loadProPayments() {
+  const container = $('#pro-payments-list');
   const { data } = await supabase.from('pro_payments').select(`*, profile:profiles(full_name)`).order('created_at', { ascending: false });
-  
-  if (!data || data.length === 0) { container.innerHTML = `<p class="text-slate-500">No payment requests found.</p>`; return; }
+
+  if (!data || data.length === 0) { container.innerHTML = `<p class="text-slate-500">No payment requests.</p>`; return; }
 
   container.innerHTML = data.map(p => `
-    <div class="p-4 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
-      <div class="flex items-center justify-between mb-2">
+    <div class="p-4 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm mb-3">
+      <div class="flex justify-between items-start mb-2">
         <div class="font-bold">${escapeHtml(p.profile?.full_name || 'User')}</div>
         <span class="text-xs font-bold px-2 py-1 rounded-md ${p.status === 'Approved' ? 'bg-emerald-100 text-emerald-700' : p.status === 'Rejected' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700'}">${p.status}</span>
       </div>
-      <div class="text-sm text-slate-500 mb-2">Method: ${p.method} | TID: ${p.transaction_id} | Amount: Rs. ${p.amount_pkr}</div>
-      
+      <div class="text-sm text-slate-500 mb-3">Method: ${p.method} | TID: ${p.transaction_id} | Rs. ${p.amount_pkr}</div>
       ${p.status === 'Pending' ? `
-        <div class="flex gap-2 mt-3">
+        <div class="flex gap-2">
           <button class="ev-btn ev-btn-primary text-xs" onclick="approvePayment('${p.id}', '${p.user_id}')">Approve</button>
           <button class="ev-btn ev-btn-secondary text-xs text-red-600" onclick="rejectPayment('${p.id}')">Reject</button>
         </div>
@@ -146,20 +142,17 @@ async function loadPayments() {
 }
 
 window.approvePayment = async (paymentId, userId) => {
-  // 1. Update payment status
   await supabase.from('pro_payments').update({ status: 'Approved', reviewed_at: new Date().toISOString() }).eq('id', paymentId);
-  // 2. Update user plan
   await supabase.from('profiles').update({ plan: 'Pro' }).eq('id', userId);
-  
   showToast('success', 'Payment Approved', 'User upgraded to Pro.');
-  loadPayments();
+  loadProPayments();
   loadOverview();
 };
 
 window.rejectPayment = async (paymentId) => {
   await supabase.from('pro_payments').update({ status: 'Rejected', reviewed_at: new Date().toISOString() }).eq('id', paymentId);
   showToast('success', 'Payment Rejected');
-  loadPayments();
+  loadProPayments();
 };
 
 /* ================== FEEDBACKS ================== */
