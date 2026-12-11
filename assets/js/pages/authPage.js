@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Auth Page Logic (Full)
+// EduVerify Pakistan — Auth Page Logic (Fixed)
 // ============================================================
 
 import { showToast } from '../ui.js';
@@ -140,7 +140,7 @@ $('#auth-form').addEventListener('submit', async (e) => {
       const confirmPass = el.confirmPassword.value;
 
       if (!name || !username) throw new Error("Name and Username are required.");
-      if (!checkStrength(password)) throw new Error("Please create a strong password (8+ chars, uppercase, lowercase, number, symbol).");
+      if (!checkStrength(password)) throw new Error("Please create a strong password.");
       if (password !== confirmPass) throw new Error("Passwords do not match.");
 
       const { data: authData, error: authError } = await supabase.auth.signUp({ email, password });
