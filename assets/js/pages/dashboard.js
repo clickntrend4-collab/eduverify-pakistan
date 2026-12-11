@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Dashboard Logic (With Progress)
+// EduVerify Pakistan — Dashboard Logic (Final)
 // ============================================================
 
 import { requireAuth, logout } from '../auth.js';
@@ -29,8 +29,8 @@ async function boot() {
   });
 
   await loadUserInfo(user);
-  loadDashboardData();
-  loadProgress();
+  await loadDashboardData();
+  await loadProgress();
 
   subscribe(() => loadUserInfo(user));
 }
@@ -123,28 +123,31 @@ async function loadProgress() {
   const { user } = getState();
   if (!user) return;
 
+  const container = $('#progress-list');
+  if (!container) return;
+
   const { data } = await supabase.from('user_progress').select(`
     current_step, is_completed, updated_at,
     service:academic_services(name, slug, authority:authorities(short_name, slug))
   `).eq('user_id', user.id).order('updated_at', { ascending: false }).limit(5);
-
-  const container = $('#progress-list');
-  if (!container) return;
 
   if (!data || data.length === 0) {
     container.innerHTML = `<p class="text-sm text-slate-500">No progress yet. Start a guide to see it here.</p>`;
     return;
   }
 
-  container.innerHTML = data.map(p => `
+  container.innerHTML = data.map(p => {
+    const svc = p.service || {};
+    const auth = svc.authority || {};
+    return `
     <div class="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-slate-800 mb-2">
       <div>
-        <div class="font-bold text-sm">${escapeHtml(p.service?.name || 'Service')}</div>
-        <div class="text-xs text-slate-500">Step ${p.current_step + 1} ${p.is_completed ? '(Completed)' : ''}</div>
+        <div class="font-bold text-sm">${escapeHtml(svc.name || 'Service')}</div>
+        <div class="text-xs text-slate-500">${escapeHtml(auth.short_name || '')} | Step ${p.current_step + 1} ${p.is_completed ? '(Completed)' : ''}</div>
       </div>
-      <a href="authority.html?slug=${p.service?.authority?.slug || ''}" class="text-sm font-semibold text-blue-600 hover:underline">Resume →</a>
+      <a href="authority.html?slug=${auth.slug || ''}" class="text-sm font-semibold text-blue-600 hover:underline">Resume →</a>
     </div>
-  `).join('');
+  `}).join('');
 }
 
 boot();
