@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Premium Header Component (Final)
+// EduVerify Pakistan — Premium Header (Clean)
 // ============================================================
 
 import { getState, subscribe, setTheme, setState, setLanguage } from '../state.js';
@@ -7,9 +7,9 @@ import { logout, initAuth } from '../auth.js';
 import { t } from '../translations.js';
 import { supabase } from '../supabaseClient.js';
 
-// FAVICON AUTO-LOADER (Har page par khud lag jayega)
+// FAVICON AUTO-LOADER
 (function loadFavicon() {
-  if (document.querySelector('link[rel="icon"]')) return; // Agar pehle se hai to skip
+  if (document.querySelector('link[rel="icon"]')) return;
   const link = document.createElement('link');
   link.rel = 'icon';
   link.type = 'image/svg+xml';
@@ -32,7 +32,6 @@ const HTML = `
       <a href="wizard.html" class="text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 transition" data-tr="find_process">Find My Process</a>
       <a href="checklist.html" class="text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 transition" data-tr="checklist">Checklist</a>
       <a href="dfy.html" id="nav-dfy" class="hidden text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 transition" data-tr="my_requests">My Requests</a>
-      <a href="dashboard.html" id="nav-dashboard" class="hidden text-blue-700 dark:text-blue-400 font-bold hover:text-blue-800 transition" data-tr="dashboard">My Dashboard</a>
     </nav>
 
     <div class="flex items-center gap-2">
@@ -84,13 +83,11 @@ function updateTranslations(lang) {
 
 async function renderAuthArea(user, profile, lang) {
   const area = document.getElementById('ev-auth-area');
-  const navDashboard = document.getElementById('nav-dashboard');
   const navDfy = document.getElementById('nav-dfy');
   
   if (!area) return;
 
   if (user) {
-    if (navDashboard) navDashboard.classList.remove('hidden');
     if (navDfy) navDfy.classList.remove('hidden');
     
     const { data: dbProfile } = await supabase.from('profiles').select('role, plan, avatar_url, full_name, username').eq('id', user.id).single();
@@ -113,7 +110,6 @@ async function renderAuthArea(user, profile, lang) {
     `;
     document.getElementById('ev-logout')?.addEventListener('click', logout);
   } else {
-    if (navDashboard) navDashboard.classList.add('hidden');
     if (navDfy) navDfy.classList.add('hidden');
     area.innerHTML = `
       <a href="auth.html" class="hidden sm:inline-block text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 transition px-3 py-2">${t('sign_in', lang)}</a>
