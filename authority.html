@@ -18,16 +18,12 @@
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 h-screen overflow-hidden flex flex-col">
 
-  <!-- HEADER (Focus Mode mein hide ho jayega) -->
-  <div id="ev-header" class="shrink-0 transition-all duration-300"></div>
+  <div id="ev-header" class="shrink-0"></div>
 
-  <!-- Main Split Container -->
-  <div class="flex-1 flex flex-col lg:flex-row overflow-hidden w-full h-full relative" id="main-container">
+  <div class="flex-1 flex flex-col lg:flex-row overflow-hidden w-full h-full">
     
-    <!-- RIGHT PANEL: Official Portal (IFRAME) -->
+    <!-- RIGHT PANEL: Official Portal (Iframe) -->
     <div class="hidden lg:flex flex-col w-full lg:w-1/2 bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 h-full" id="right-panel">
-      
-      <!-- Default State (Before Guide Starts) -->
       <div id="default-right-view" class="flex-1 flex flex-col items-center justify-center p-8 text-center">
         <div class="w-20 h-20 mx-auto bg-blue-100 dark:bg-blue-900/50 rounded-2xl flex items-center justify-center text-blue-600 dark:text-blue-400 mb-6">
           <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
@@ -36,14 +32,11 @@
         <p class="text-slate-600 dark:text-slate-400 max-w-md">Select a service from the left panel to begin the guided process.</p>
       </div>
 
-      <!-- Active Iframe View (Injected by JS) -->
       <div id="iframe-container" class="hidden w-full h-full flex flex-col">
         <div class="p-3 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center shrink-0">
           <span class="font-bold text-sm text-slate-700 dark:text-slate-300">Official Portal</span>
-          
           <div class="flex items-center gap-4">
-            <!-- FULL SCREEN BUTTON -->
-            <button id="btn-fullscreen" class="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 flex items-center gap-1 transition" title="Focus Mode">
+            <button id="btn-fullscreen" class="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-600 flex items-center gap-1" title="Focus Mode">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
               Focus
             </button>
@@ -52,26 +45,23 @@
             </a>
           </div>
         </div>
-        <div class="flex-1 relative bg-slate-50 dark:bg-slate-950 w-full h-full">
-          <iframe id="official-iframe" src="about:blank" class="w-full h-full border-0 absolute inset-0" title="Official Portal"></iframe>
-          
-          <!-- Overlay: If Iframe is blocked -->
+        <div class="flex-1 relative bg-slate-50 dark:bg-slate-950">
+          <iframe id="official-iframe" src="about:blank" class="w-full h-full border-0 absolute inset-0"></iframe>
           <div id="iframe-blocked-overlay" class="hidden absolute inset-0 bg-white/95 dark:bg-slate-900/95 flex flex-col items-center justify-center p-6 text-center z-10">
             <div class="w-16 h-16 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mb-4">
               <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
             </div>
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Portal Blocked</h3>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 max-w-sm">This official website does not allow being embedded for security reasons. Please open it in a new tab.</p>
+            <h3 class="text-xl font-bold mb-2">Portal Blocked</h3>
+            <p class="text-sm text-slate-500 mb-6 max-w-sm">This portal cannot be embedded. Please open it in a new tab.</p>
             <a id="blocked-external-link" href="#" target="_blank" class="ev-btn ev-btn-primary w-full max-w-xs">Open in New Tab</a>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- LEFT PANEL: Guided Steps (SCROLLABLE) -->
+    <!-- LEFT PANEL: Guided Steps -->
     <div class="w-full lg:w-1/2 h-full overflow-y-auto bg-white dark:bg-slate-950 flex flex-col" id="left-panel">
       
-      <!-- Initial State: Services List -->
       <div id="initial-state" class="p-8">
         <a href="index.html#authorities" class="text-sm font-medium text-blue-700 dark:text-blue-400 hover:underline">← All Authorities</a>
         <div id="authority-header" class="mt-6">
@@ -79,11 +69,10 @@
         </div>
         <div class="mt-8">
           <h3 class="text-lg font-bold mb-4">Available Services</h3>
-          <div id="services-list" class="space-y-4"></div>
+          <div id="services-list" class="grid sm:grid-cols-2 gap-4"></div>
         </div>
       </div>
 
-      <!-- Active Guide State -->
       <div id="active-guide" class="hidden h-full flex flex-col">
         <div class="bg-slate-50 dark:bg-slate-900 p-6 border-b border-slate-200 dark:border-slate-800 shrink-0 sticky top-0 z-10">
           <div class="flex items-center justify-between mb-2">
@@ -93,8 +82,14 @@
           <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2">
             <div id="guide-progress-bar" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
+          <div class="flex justify-between items-center mt-3">
+            <button id="btn-print" class="text-xs font-semibold text-slate-500 hover:text-blue-600 flex items-center gap-1">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+              Print Guide
+            </button>
+            <a href="dfy.html" class="text-xs font-semibold text-blue-600 hover:underline">Need help? Request Assistance</a>
+          </div>
         </div>
-        <!-- Scrollable content area -->
         <div class="p-6 flex-1 overflow-y-auto" id="guide-content"></div>
       </div>
 
