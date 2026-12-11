@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Authority Page (Auth Protected)
+// EduVerify Pakistan — Authority Page (Manual Select)
 // ============================================================
 
 import { mountHeader } from '../components/header.js';
@@ -30,20 +30,15 @@ const colorClasses = [
 ];
 
 async function boot() {
-  // ==========================================
-  // SECURITY GUARD: Check Auth First
-  // ==========================================
+  // Security Guard
   const { data: { session } } = await supabase.auth.getSession();
-  
   if (!session) {
-    // Agar user logged in nahi hai, to login page par bhejein
     showToast('info', 'Login Required', 'Please sign in to access guided processes.');
     const redirect = encodeURIComponent(window.location.pathname + window.location.search);
     window.location.href = `auth.html?redirect=${redirect}`;
-    return; // Stop further execution
+    return;
   }
 
-  // Agar logged in hai, to aage badhein
   if (!slug) { window.location.href = 'index.html#authorities'; return; }
   mountHeader();
   
@@ -135,6 +130,10 @@ async function initGuidedProcess(serviceId) {
   currentSteps = data;
   currentStepIndex = 0;
 
+  // Load saved progress
+  const saved = localStorage.getItem(`progress_${currentServiceId}`);
+  if (saved) currentStepIndex = parseInt(saved);
+
   $('#initial-state').classList.add('hidden');
   $('#active-guide').classList.remove('hidden');
   $('#active-guide').classList.add('flex');
@@ -208,8 +207,6 @@ function renderGuideStep() {
 }
 
 // Print Guide
-$('#btn-print')?.addEventListener('click', () => {
-  window.print();
-});
+$('#btn-print')?.addEventListener('click', () => { window.print(); });
 
 boot();
