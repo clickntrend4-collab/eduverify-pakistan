@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Footer Component (Full Links)
+// EduVerify Pakistan — Footer Component (Complete)
 // ============================================================
 
 const HTML = `
