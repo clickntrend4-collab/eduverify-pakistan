@@ -81,6 +81,14 @@
   </style>
 
   <!-- YAHAN 'type="module"' ZAROORI HAI -->
-  <script type="module" src="assets/js/pages/admin.js"></script>
+  <script type="module">
+  import { requireAdmin } from './assets/js/guards.js';
+  requireAdmin().then(user => {
+    if (user) {
+      // Agar admin hai to admin.js load karein
+      import('./assets/js/pages/admin.js');
+    }
+  });
+</script>
 </body>
 </html>
