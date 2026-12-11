@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Premium Dashboard Logic (Final Fix)
+// EduVerify Pakistan — Premium Dashboard Logic (Final with Avatar)
 // ============================================================
 
 import { requireAuth, logout } from '../auth.js';
@@ -63,7 +63,17 @@ async function loadUserInfo(user) {
     }
 
     const name = profile.full_name || profile.username || user.email?.split('@')[0] || 'User';
-    $('#welcome-name').textContent = ', ' + escapeHtml(name);
+    
+    // Check if welcome name element exists
+    const welcomeEl = $('#welcome-name');
+    if (welcomeEl) {
+      // Avatar URL generate karein (Agar profile picture nahi hai to ui-avatars use karein)
+      const avatarUrl = profile.avatar_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=2563EB&color=fff&size=128`;
+      
+      welcomeEl.innerHTML = `, ${escapeHtml(name)} 
+        <img src="${avatarUrl}" alt="${escapeHtml(name)}" class="w-10 h-10 rounded-full inline-block ml-2 object-cover border-2 border-slate-200 dark:border-slate-700 shadow-sm" />
+      `;
+    }
 
     // ADMIN CHECK (Double Verification: DB Role + Hardcoded Email)
     const isAdmin = profile.role === 'admin' || user.email === 'salahuddinranu@gmail.com';
@@ -87,7 +97,13 @@ async function loadUserInfo(user) {
       $('#nav-admin').classList.remove('hidden');
       $('#admin-badge').classList.remove('hidden');
       $('#pro-badge').classList.remove('hidden');
-      $('#welcome-name').textContent = ', ' + escapeHtml(user.email.split('@')[0]);
+      
+      const welcomeEl = $('#welcome-name');
+      if (welcomeEl) {
+        welcomeEl.innerHTML = `, ${escapeHtml(user.email.split('@')[0])}
+          <img src="https://ui-avatars.com/api/?name=${encodeURIComponent(user.email.split('@')[0])}&background=2563EB&color=fff&size=128" class="w-10 h-10 rounded-full inline-block ml-2 object-cover border-2 border-slate-200 dark:border-slate-700 shadow-sm" />
+        `;
+      }
     }
   }
 }
