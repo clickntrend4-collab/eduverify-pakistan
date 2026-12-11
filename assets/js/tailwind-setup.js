@@ -1,4 +1,13 @@
-// EduVerify Pakistan — Tailwind Dark Mode Setup
-// Ye file har page par load hogi aur dark mode fix karegi.
-tailwind = window.tailwind || {};
-tailwind.config = { darkMode: 'class' };
+// ============================================================
+// Tailwind Configuration (Forces Dark Mode)
+// ============================================================
+
+window.tailwind = window.tailwind || {};
+window.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: { sans: ['Inter', 'sans-serif'] },
+    }
+  }
+};
