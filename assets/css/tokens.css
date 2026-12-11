@@ -229,3 +229,26 @@ header .text-blue-400 {
 :root:not(.dark) .text-slate-400 {
   color: #475569 !important;
 }
+/* ============================================================
+   LIGHT MODE TEXT FIX (Remove Blur)
+   ============================================================ */
+:root:not(.dark) h1, 
+:root:not(.dark) h2, 
+:root:not(.dark) h3, 
+:root:not(.dark) h4,
+:root:not(.dark) h5,
+:root:not(.dark) h6 {
+  color: #0F172A !important;
+}
+
+:root:not(.dark) p,
+:root:not(.dark) span:not([class*="text-blue"]):not([class*="text-emerald"]):not([class*="text-amber"]):not([class*="text-rose"]),
+:root:not(.dark) a:not([class*="text-blue"]):not([class*="text-emerald"]):not([class*="text-amber"]):not([class*="text-rose"]):not(.ev-btn):not([class*="text-white"]) {
+  color: #475569 !important;
+}
+
+:root:not(.dark) label,
+:root:not(.dark) li,
+:root:not(.dark) div:not([class*="bg-"]):not([class*="text-"]) {
+  color: #0F172A;
+}
