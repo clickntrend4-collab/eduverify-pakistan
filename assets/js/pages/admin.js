@@ -232,3 +232,40 @@ window.deleteRow = async (table, id, callback) => {
 };
 
 boot();
+/* ================== PRO PAYMENTS ================== */
+async function loadProPayments() {
+  const container = $('#pro-payments-list');
+  const { data } = await supabase.from('pro_payments').select(`*, profile:profiles(full_name)`).order('created_at', { ascending: false });
+
+  if (!data || data.length === 0) { container.innerHTML = `<p class="text-slate-500">No payment requests.</p>`; return; }
+
+  container.innerHTML = data.map(p => `
+    <div class="p-4 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm mb-3">
+      <div class="flex justify-between items-start mb-2">
+        <div class="font-bold">${escapeHtml(p.profile?.full_name || 'User')}</div>
+        <span class="text-xs font-bold px-2 py-1 rounded-md ${p.status === 'Approved' ? 'bg-emerald-100 text-emerald-700' : p.status === 'Rejected' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700'}">${p.status}</span>
+      </div>
+      <div class="text-sm text-slate-500 mb-3">Method: ${p.method} | TID: ${p.transaction_id} | Rs. ${p.amount_pkr}</div>
+      ${p.status === 'Pending' ? `
+        <div class="flex gap-2">
+          <button class="ev-btn ev-btn-primary text-xs" onclick="approvePayment('${p.id}', '${p.user_id}')">Approve</button>
+          <button class="ev-btn ev-btn-secondary text-xs text-red-600" onclick="rejectPayment('${p.id}')">Reject</button>
+        </div>
+      ` : ''}
+    </div>
+  `).join('');
+}
+
+window.approvePayment = async (paymentId, userId) => {
+  await supabase.from('pro_payments').update({ status: 'Approved', reviewed_at: new Date().toISOString() }).eq('id', paymentId);
+  await supabase.from('profiles').update({ plan: 'Pro' }).eq('id', userId);
+  showToast('success', 'Payment Approved', 'User upgraded to Pro.');
+  loadProPayments();
+  loadOverview();
+};
+
+window.rejectPayment = async (paymentId) => {
+  await supabase.from('pro_payments').update({ status: 'Rejected', reviewed_at: new Date().toISOString() }).eq('id', paymentId);
+  showToast('success', 'Payment Rejected');
+  loadProPayments();
+};
