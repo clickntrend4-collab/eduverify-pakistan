@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Premium Dashboard Logic
+// EduVerify Pakistan — Premium Dashboard Logic (Admin Fix)
 // ============================================================
 
 import { requireAuth, logout } from '../auth.js';
@@ -13,45 +13,57 @@ async function boot() {
   const user = await requireAuth();
   if (!user) return;
 
-  // Mobile Sidebar Toggle
+  // Mobile Sidebar
   const sidebar = $('#sidebar');
   const backdrop = $('#sidebar-backdrop');
-  
   $('#mobile-menu-btn')?.addEventListener('click', () => {
     sidebar.classList.remove('-translate-x-full');
     backdrop.classList.remove('hidden');
   });
-  
   backdrop?.addEventListener('click', () => {
     sidebar.classList.add('-translate-x-full');
     backdrop.classList.add('hidden');
   });
 
-  // Logout button
   $('#sidebar-logout')?.addEventListener('click', logout);
 
-  // Render user data
-  renderUserInfo();
-  subscribe(() => renderUserInfo());
-
-  // Load stats and saved services
+  // Load user info & roles
+  await loadUserInfo(user);
+  
+  // Load Dashboard Data
   loadDashboardData();
+
+  // Listen for auth changes
+  subscribe(() => loadUserInfo(user));
 }
 
-function renderUserInfo() {
-  const { user, profile } = getState();
-  if (!user) return;
+async function loadUserInfo(user) {
+  // Fetch profile from database to get role and plan
+  const { data: profile } = await supabase.from('profiles').select('*').eq('id', user.id).single();
+  
+  if (!profile) return;
 
-  const name = profile?.full_name || profile?.display_name || user.email?.split('@')[0] || 'there';
+  const name = profile.full_name || profile.username || user.email?.split('@')[0] || 'User';
   $('#welcome-name').textContent = ', ' + escapeHtml(name);
+
+  // Check if Admin
+  if (profile.role === 'admin') {
+    $('#nav-admin').classList.remove('hidden');
+    $('#admin-badge').classList.remove('hidden');
+  }
+
+  // Check if Pro
+  if (profile.plan === 'Pro') {
+    $('#pro-badge').classList.remove('hidden');
+  }
 }
 
 async function loadDashboardData() {
   const { user } = getState();
   if (!user) return;
 
-  // 1. Fetch Saved Services
-  const { data: savedData, error } = await supabase
+  // 1. Saved Services
+  const { data: savedData } = await supabase
     .from('user_saved_services')
     .select(`
       id, created_at,
@@ -65,15 +77,6 @@ async function loadDashboardData() {
 
   const container = $('#saved-services-list');
   
-  if (error) {
-    container.innerHTML = `<div class="text-center py-6 text-red-500 font-medium">Failed to load saved services.</div>`;
-    return;
-  }
-
-  // Update Stats
-  $('#stat-saved').textContent = savedData?.length || 0;
-
-  // Render List
   if (!savedData || savedData.length === 0) {
     container.innerHTML = `
       <div class="text-center py-10">
@@ -86,32 +89,31 @@ async function loadDashboardData() {
       </div>
     `;
     lucide.createIcons();
-    return;
+  } else {
+    $('#stat-saved').textContent = savedData.length;
+    container.innerHTML = `<div class="divide-y divide-slate-100 dark:divide-slate-800">` + savedData.map((row) => {
+      const svc = row.service || {};
+      const auth = svc.authority || {};
+      return `
+        <a href="authority.html?slug=${encodeURIComponent(auth.slug || '')}" class="flex items-center justify-between py-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition px-2 rounded-lg group">
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-xs">
+              ${escapeHtml(auth.short_name || 'SRV').substring(0,3).toUpperCase()}
+            </div>
+            <div>
+              <div class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-blue-600 transition">${escapeHtml(svc.name || 'Service')}</div>
+              <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(auth.name || 'Authority')}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 text-slate-400">
+            <span class="text-xs font-medium hidden sm:inline">Saved ${formatDate(row.created_at)}</span>
+            <i data-lucide="chevron-right" class="w-5 h-5 group-hover:text-blue-600 transition"></i>
+          </div>
+        </a>
+      `;
+    }).join('') + `</div>`;
+    lucide.createIcons();
   }
-
-  container.innerHTML = `<div class="divide-y divide-slate-100 dark:divide-slate-800">` + savedData.map((row) => {
-    const svc = row.service || {};
-    const auth = svc.authority || {};
-    return `
-      <a href="authority.html?slug=${encodeURIComponent(auth.slug || '')}" class="flex items-center justify-between py-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition px-2 rounded-lg group">
-        <div class="flex items-center gap-4">
-          <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-xs">
-            ${escapeHtml(auth.short_name || 'SRV').substring(0,3).toUpperCase()}
-          </div>
-          <div>
-            <div class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-blue-600 transition">${escapeHtml(svc.name || 'Service')}</div>
-            <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(auth.name || 'Authority')}</div>
-          </div>
-        </div>
-        <div class="flex items-center gap-2 text-slate-400">
-          <span class="text-xs font-medium hidden sm:inline">Saved ${formatDate(row.created_at)}</span>
-          <i data-lucide="chevron-right" class="w-5 h-5 group-hover:text-blue-600 transition"></i>
-        </div>
-      </a>
-    `;
-  }).join('') + `</div>`;
-
-  lucide.createIcons();
 }
 
 boot();
