@@ -38,45 +38,57 @@ async function boot() {
 }
 
 async function loadUserInfo(user) {
-  // Database se profile fetch karein
-  const { data: profile, error } = await supabase
-    .from('profiles')
-    .select('*')
-    .eq('id', user.id)
-    .maybeSingle();
-  
-  if (error) {
-    console.error("Error fetching profile:", error);
-    return;
-  }
-
-  // Agar profile nahi mili to nayi banayein
-  if (!profile) {
-    const { data: newProfile } = await supabase.from('profiles').insert({
-      id: user.id,
-      full_name: user.user_metadata?.full_name || user.email?.split('@')[0] || 'User',
-      role: 'user',
-      plan: 'Free'
-    }).select().single();
+  try {
+    // Database se profile fetch karein
+    const { data: profile, error } = await supabase
+      .from('profiles')
+      .select('*')
+      .eq('id', user.id)
+      .maybeSingle();
     
-    if (newProfile) return loadUserInfo(user);
-    return;
-  }
+    if (error) throw error;
 
-  const name = profile.full_name || profile.username || user.email?.split('@')[0] || 'User';
-  
-  // Welcome Name Update karein (HTML jaisa hai waisa hi rakhein)
-  $('#welcome-name').textContent = ', ' + escapeHtml(name);
+    // Agar profile nahi mili to nayi banayein
+    if (!profile) {
+      const { data: newProfile, error: insertError } = await supabase.from('profiles').insert({
+        id: user.id,
+        full_name: user.user_metadata?.full_name || user.email?.split('@')[0] || 'User',
+        role: 'user',
+        plan: 'Free'
+      }).select().single();
+      
+      if (insertError) throw insertError;
+      if (newProfile) return loadUserInfo(user);
+      return;
+    }
 
-  // Admin Badge & Link
-  if (profile.role === 'admin' || user.email === 'salahuddinranu@gmail.com') {
-    $('#nav-admin').classList.remove('hidden');
-    $('#admin-badge').classList.remove('hidden');
-  }
+    const name = profile.full_name || profile.username || user.email?.split('@')[0] || 'User';
+    $('#welcome-name').textContent = ', ' + escapeHtml(name);
 
-  // Pro Badge
-  if (profile.plan === 'Pro') {
-    $('#pro-badge').classList.remove('hidden');
+    // ADMIN CHECK (Double Verification: DB Role + Hardcoded Email)
+    const isAdmin = profile.role === 'admin' || user.email === 'salahuddinranu@gmail.com';
+    
+    if (isAdmin) {
+      $('#nav-admin').classList.remove('hidden');
+      $('#admin-badge').classList.remove('hidden');
+    }
+
+    // PRO CHECK (Double Verification: DB Plan + Admin is always Pro)
+    const isPro = profile.plan === 'Pro' || isAdmin;
+    
+    if (isPro) {
+      $('#pro-badge').classList.remove('hidden');
+    }
+
+  } catch (err) {
+    console.error("Error loading user info:", err.message);
+    // Fallback: Agar error aaye, aur email admin ka hai, to phir bhi access de do
+    if (user.email === 'salahuddinranu@gmail.com') {
+      $('#nav-admin').classList.remove('hidden');
+      $('#admin-badge').classList.remove('hidden');
+      $('#pro-badge').classList.remove('hidden');
+      $('#welcome-name').textContent = ', ' + escapeHtml(user.email.split('@')[0]);
+    }
   }
 }
 
@@ -85,7 +97,7 @@ async function loadDashboardData() {
   if (!user) return;
 
   // 1. Saved Services
-  const { data: savedData } = await supabase
+  const { data: savedData, error } = await supabase
     .from('user_saved_services')
     .select(`
       id, created_at,
@@ -99,7 +111,7 @@ async function loadDashboardData() {
 
   const container = $('#saved-services-list');
   
-  if (!savedData || savedData.length === 0) {
+  if (error || !savedData || savedData.length === 0) {
     container.innerHTML = `
       <div class="text-center py-10">
         <div class="w-12 h-12 mx-auto bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center text-slate-400 mb-3">
@@ -110,7 +122,6 @@ async function loadDashboardData() {
         <a href="index.html#authorities" class="inline-block px-4 py-2 bg-blue-50 text-blue-700 font-semibold rounded-lg text-sm hover:bg-blue-100 transition">Browse Authorities</a>
       </div>
     `;
-    lucide.createIcons();
   } else {
     $('#stat-saved').textContent = savedData.length;
     container.innerHTML = `<div class="divide-y divide-slate-100 dark:divide-slate-800">` + savedData.map((row) => {
@@ -134,8 +145,10 @@ async function loadDashboardData() {
         </a>
       `;
     }).join('') + `</div>`;
-    lucide.createIcons();
   }
+  
+  // Re-initialize icons after rendering
+  lucide.createIcons();
 }
 
 boot();
