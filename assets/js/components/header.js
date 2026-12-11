@@ -1,13 +1,15 @@
 // ============================================================
-// EduVerify Pakistan — Header Component (Redesign)
+// EduVerify Pakistan — Header Component (Final Fixed)
 // ============================================================
 
+// 1. Imports SABSE UPAR
 import { getState, subscribe, setTheme, setState, setLanguage } from '../state.js';
 import { logout, initAuth } from '../auth.js';
 import { supabase } from '../supabaseClient.js';
 import { showLogoutConfirmation } from '../ui.js';
+import { trackVisit } from '../analytics.js';
 
-// Favicon Loader
+// 2. Favicon Loader
 (function loadFavicon() {
   if (document.querySelector('link[rel="icon"]')) return;
   const link = document.createElement('link');
@@ -17,17 +19,16 @@ import { showLogoutConfirmation } from '../ui.js';
   document.head.appendChild(link);
 })();
 
+// 3. HTML Template
 const HTML = `
 <header class="sticky top-0 z-50 backdrop-blur-lg bg-white/90 dark:bg-slate-950/90 border-b border-slate-200 dark:border-slate-800 transition-colors">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
     
-    <!-- Logo -->
     <a href="index.html" class="flex items-center gap-2.5 font-bold text-xl text-slate-900 dark:text-white group">
       <span class="w-9 h-9 rounded-xl bg-blue-700 text-white grid place-items-center text-sm font-black shadow-lg shadow-blue-500/30 group-hover:scale-105 transition">EV</span>
       <span class="hidden sm:inline tracking-tight">EduVerify <span class="text-blue-700 dark:text-blue-400">Pakistan</span></span>
     </a>
 
-    <!-- Nav Links -->
     <nav class="hidden md:flex items-center gap-8 text-sm font-semibold">
       <a href="index.html" class="text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 transition">Home</a>
       <a href="index.html#authorities" class="text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 transition">Authorities</a>
@@ -37,7 +38,6 @@ const HTML = `
       <a href="contact.html" class="text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 transition">Contact</a>
     </nav>
 
-    <!-- Right Side -->
     <div class="flex items-center gap-3">
       
       <!-- Theme Toggle -->
@@ -56,6 +56,7 @@ const HTML = `
 </header>
 `;
 
+// 4. Render Auth Area
 async function renderAuthArea(user, profile) {
   const area = document.getElementById('ev-auth-area');
   if (!area) return;
@@ -97,6 +98,7 @@ async function renderAuthArea(user, profile) {
   }
 }
 
+// 5. Mount Header
 export function mountHeader() {
   const mount = document.getElementById('ev-header');
   if (!mount) return;
@@ -106,8 +108,14 @@ export function mountHeader() {
   document.getElementById('ev-theme-btn')?.addEventListener('click', () => {
     const root = document.documentElement;
     const isDark = root.classList.contains('dark');
-    root.classList.toggle('dark', !isDark);
-    localStorage.setItem('theme', !isDark ? 'dark' : 'light');
+    
+    if (isDark) {
+      root.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    } else {
+      root.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+    }
   });
 
   // Language Toggle
@@ -127,6 +135,7 @@ export function mountHeader() {
   initAuth((user) => {
     if (!user) setState({ user: null, session: null, profile: null });
   });
+
+  // Visitor Tracking
+  trackVisit();
 }
-import { trackVisit } from '../analytics.js';
-trackVisit();
