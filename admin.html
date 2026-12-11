@@ -5,12 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Panel — EduVerify Pakistan</title>
   
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
   <script src="assets/js/tailwind-setup.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="assets/css/tokens.css" />
-  <link rel="stylesheet" href="assets/css/components.css" />
   
   <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } } }
     (function() {
       const saved = localStorage.getItem('theme');
       if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
@@ -19,76 +24,122 @@
     })();
   </script>
 </head>
-<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased h-screen overflow-hidden flex">
 
-  <div id="ev-header"></div>
-
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-
-    <div class="mb-8">
-      <h1 class="text-3xl font-bold tracking-tight">Admin Panel</h1>
-      <p class="mt-1 text-slate-600 dark:text-slate-400">Manage requests, payments, users, and content.</p>
+  <!-- SIDEBAR -->
+  <aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col h-full">
+    <div class="h-16 flex items-center px-6 border-b border-slate-200 dark:border-slate-800">
+      <a href="index.html" class="flex items-center gap-2 font-bold text-lg">
+        <span class="w-8 h-8 rounded-lg bg-rose-600 text-white grid place-items-center text-sm font-black">A</span>
+        <span>Admin Panel</span>
+      </a>
     </div>
 
-    <!-- Tabs Navigation -->
-    <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
-      <button class="admin-tab active" data-tab="requests">DFY Requests</button>
-      <button class="admin-tab" data-tab="payments">Payments</button>
-      <button class="admin-tab" data-tab="users">Users</button>
-      <button class="admin-tab" data-tab="feedbacks">Feedbacks</button>
+    <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto">
+      <button class="admin-nav-btn active" data-target="overview">
+        <i data-lucide="bar-chart-2" class="w-5 h-5"></i> Overview
+      </button>
+      <button class="admin-nav-btn" data-target="authorities">
+        <i data-lucide="building" class="w-5 h-5"></i> Authorities
+      </button>
+      <button class="admin-nav-btn" data-target="services">
+        <i data-lucide="layers" class="w-5 h-5"></i> Services
+      </button>
+      <button class="admin-nav-btn" data-target="pro-payments">
+        <i data-lucide="credit-card" class="w-5 h-5"></i> Pro Payments
+      </button>
+      <button class="admin-nav-btn" data-target="feedbacks">
+        <i data-lucide="message-square" class="w-5 h-5"></i> Feedbacks
+      </button>
+    </nav>
+
+    <div class="p-4 border-t border-slate-200 dark:border-slate-800">
+      <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium text-sm">
+        <i data-lucide="arrow-left" class="w-5 h-5"></i> Back to Dashboard
+      </a>
     </div>
+  </aside>
 
-    <!-- Tab Content -->
-    <section id="tab-requests" class="admin-tab-panel">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-semibold">All Service Requests</h2>
-        <button id="refresh-requests" class="ev-btn ev-btn-secondary text-sm">Refresh</button>
+  <!-- MAIN CONTENT -->
+  <div class="flex-1 flex flex-col h-full overflow-hidden">
+    
+    <header class="h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-8 shrink-0">
+      <h1 id="page-title" class="text-xl font-bold">Overview</h1>
+      <div class="flex items-center gap-3">
+        <span class="text-sm text-slate-500">Logged in as <strong>Salahuddin Ranu</strong></span>
+        <img src="https://ui-avatars.com/api/?name=Salahuddin+Ranu&background=2563EB&color=fff" class="w-8 h-8 rounded-full" />
       </div>
-      <div id="requests-list" class="space-y-3"><div class="ev-skeleton" style="height:5rem;"></div></div>
-    </section>
+    </header>
 
-    <section id="tab-payments" class="admin-tab-panel hidden">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-semibold">Pending Payment Proofs</h2>
-        <button id="refresh-payments" class="ev-btn ev-btn-secondary text-sm">Refresh</button>
+    <main class="flex-1 overflow-y-auto p-8">
+      
+      <!-- TAB: OVERVIEW -->
+      <div id="tab-overview" class="admin-tab-content">
+        <div class="grid sm:grid-cols-3 gap-6 mb-8">
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="text-sm font-semibold text-slate-500 mb-1">Total Users</div>
+            <div class="text-3xl font-black" id="stat-total-users">0</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="text-sm font-semibold text-slate-500 mb-1">Pending Payments</div>
+            <div class="text-3xl font-black text-amber-600" id="stat-pending-payments">0</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="text-sm font-semibold text-slate-500 mb-1">Total Pro Users</div>
+            <div class="text-3xl font-black text-emerald-600" id="stat-pro-users">0</div>
+          </div>
+        </div>
       </div>
-      <div id="payments-list" class="space-y-3"><div class="ev-skeleton" style="height:5rem;"></div></div>
-    </section>
 
-    <section id="tab-users" class="admin-tab-panel hidden">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-semibold">Registered Users</h2>
-        <button id="refresh-users" class="ev-btn ev-btn-secondary text-sm">Refresh</button>
+      <!-- TAB: AUTHORITIES -->
+      <div id="tab-authorities" class="admin-tab-content hidden">
+        <div class="flex justify-between items-center mb-6">
+          <h2 class="text-lg font-bold">Manage Authorities</h2>
+          <button id="btn-add-authority" class="ev-btn ev-btn-primary text-sm">+ Add Authority</button>
+        </div>
+        <div id="authorities-list" class="space-y-3"></div>
       </div>
-      <div id="users-list" class="space-y-2"><div class="ev-skeleton" style="height:3rem;"></div></div>
-    </section>
 
-    <section id="tab-feedbacks" class="admin-tab-panel hidden">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-semibold">User Feedbacks</h2>
-        <button id="refresh-feedbacks" class="ev-btn ev-btn-secondary text-sm">Refresh</button>
+      <!-- TAB: SERVICES -->
+      <div id="tab-services" class="admin-tab-content hidden">
+        <div class="flex justify-between items-center mb-6">
+          <h2 class="text-lg font-bold">Manage Services</h2>
+          <button id="btn-add-service" class="ev-btn ev-btn-primary text-sm">+ Add Service</button>
+        </div>
+        <div id="services-list" class="space-y-3"></div>
       </div>
-      <div id="feedbacks-list" class="space-y-3"></div>
-    </section>
 
-  </main>
+      <!-- TAB: PRO PAYMENTS -->
+      <div id="tab-pro-payments" class="admin-tab-content hidden">
+        <h2 class="text-lg font-bold mb-6">Pro Payment Requests</h2>
+        <div id="payments-list" class="space-y-3"></div>
+      </div>
+
+      <!-- TAB: FEEDBACKS -->
+      <div id="tab-feedbacks" class="admin-tab-content hidden">
+        <h2 class="text-lg font-bold mb-6">User Feedbacks</h2>
+        <div id="feedbacks-list" class="space-y-3"></div>
+      </div>
+
+    </main>
+  </div>
 
   <style>
-    .admin-tab { padding: 0.5rem 1rem; border-radius: 0.5rem; font-size: 0.875rem; font-weight: 500; color: #64748b; transition: all 180ms; }
-    .admin-tab:hover { background: #f1f5f9; }
-    .admin-tab.active { background: #1D4ED8; color: white; }
-    .dark .admin-tab:hover { background: #1e293b; }
+    .admin-nav-btn {
+      display: flex; align-items: center; gap: 0.75rem;
+      width: 100%; padding: 0.625rem 0.75rem;
+      border-radius: 0.5rem; font-size: 0.875rem; font-weight: 500;
+      color: #64748b; transition: all 0.2s;
+    }
+    .admin-nav-btn:hover { background: #f1f5f9; color: #0f172a; }
+    .admin-nav-btn.active { background: #eff6ff; color: #1d4ed8; font-weight: 600; }
+    .dark .admin-nav-btn:hover { background: #1e293b; color: #f8fafc; }
+    .dark .admin-nav-btn.active { background: #1e3a8a; color: #60a5fa; }
   </style>
 
-  <!-- YAHAN 'type="module"' ZAROORI HAI -->
-  <script type="module">
-  import { requireAdmin } from './assets/js/guards.js';
-  requireAdmin().then(user => {
-    if (user) {
-      // Agar admin hai to admin.js load karein
-      import('./assets/js/pages/admin.js');
-    }
-  });
-</script>
+  <script>
+    lucide.createIcons();
+  </script>
+  <script type="module" src="assets/js/pages/admin.js"></script>
 </body>
 </html>
