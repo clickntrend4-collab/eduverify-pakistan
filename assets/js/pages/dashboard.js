@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Premium Dashboard Logic (with Profile Card)
+// EduVerify Pakistan — Dashboard Logic (Avatar on Top-Left)
 // ============================================================
 
 import { requireAuth, logout } from '../auth.js';
@@ -53,7 +53,7 @@ async function loadUserInfo(user) {
     const name = profile.full_name || profile.username || user.email?.split('@')[0] || 'User';
     const avatarUrl = profile.avatar_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=2563EB&color=fff&size=128`;
     
-    // Update Welcome Name & Avatar
+    // Update Avatar & Name
     $('#welcome-name').textContent = ', ' + escapeHtml(name);
     $('#dashboard-avatar').src = avatarUrl;
 
