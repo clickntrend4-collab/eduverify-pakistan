@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Settings — EduVerify Pakistan</title>
+  <script src="assets/js/tailwind-setup.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <script>
+    (function() {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen">
+
+  <div id="ev-header"></div>
+
+  <main class="max-w-2xl mx-auto px-4 py-12">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8">
+      <h1 class="text-2xl font-bold mb-6">Profile Settings</h1>
+
+      <!-- Profile Picture -->
+      <div class="flex items-center gap-6 mb-8">
+        <div class="relative">
+          <img id="avatar-preview" src="https://ui-avatars.com/api/?name=User&background=2563EB&color=fff&size=128" class="w-24 h-24 rounded-full object-cover border-4 border-slate-200 dark:border-slate-700 shadow-sm" />
+          <label for="avatar-upload" class="absolute bottom-0 right-0 w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center cursor-pointer hover:bg-blue-700 transition">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </label>
+          <input type="file" id="avatar-upload" accept="image/*" class="hidden" />
+        </div>
+        <div>
+          <h2 class="text-lg font-semibold" id="profile-display-name">User Name</h2>
+          <p class="text-sm text-slate-500" id="profile-display-email">user@example.com</p>
+          <button id="btn-remove-avatar" class="text-xs font-medium text-red-600 mt-2 hover:underline">Remove Photo</button>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form id="profile-form" class="space-y-5">
+        <div>
+          <label class="block text-sm font-semibold mb-2">Full Name</label>
+          <input type="text" id="input-name" class="ev-input w-full" placeholder="Your full name" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2">Username</label>
+          <input type="text" id="input-username" class="ev-input w-full" placeholder="Your unique username" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2">Phone (Optional)</label>
+          <input type="tel" id="input-phone" class="ev-input w-full" placeholder="+92 300 1234567" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2">City (Optional)</label>
+          <input type="text" id="input-city" class="ev-input w-full" placeholder="e.g. Lahore" />
+        </div>
+        
+        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex justify-end gap-3">
+          <a href="dashboard.html" class="ev-btn ev-btn-secondary">Cancel</a>
+          <button type="submit" id="btn-save" class="ev-btn ev-btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script type="module" src="assets/js/pages/profile.js"></script>
+</body>
+</html>
