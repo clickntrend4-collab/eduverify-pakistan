@@ -4,11 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Find My Process — EduVerify Pakistan</title>
-  
   <script src="assets/js/tailwind-setup.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="assets/css/tokens.css" />
-  
   <script>
     (function() {
       const saved = localStorage.getItem('theme');
@@ -25,7 +23,7 @@
   <main class="flex-1 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
 
     <div class="text-center mb-10">
-      <h1 class="text-3xl font-extrabold tracking-tight mb-2 text-slate-900 dark:text-white">Find Your Process</h1>
+      <h1 class="text-3xl font-extrabold tracking-tight mb-2">Find Your Process</h1>
       <p class="text-slate-600 dark:text-slate-400">Answer 3 simple questions to get your exact roadmap.</p>
     </div>
 
@@ -42,63 +40,63 @@
     <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10">
 
       <div id="step-1">
-        <h2 class="text-2xl font-bold mb-6 text-slate-900 dark:text-white">What is your current education level?</h2>
+        <h2 class="text-2xl font-bold mb-6">What is your current education level?</h2>
         <div class="grid sm:grid-cols-2 gap-4">
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="education" data-value="matric">
-            <div class="title text-lg">Matric / SSC</div>
-            <div class="subtitle text-sm mt-1">9th or 10th Grade</div>
+            <div class="font-bold text-lg">Matric / SSC</div>
+            <div class="text-sm mt-1">9th or 10th Grade</div>
           </button>
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="education" data-value="inter">
-            <div class="title text-lg">Intermediate / HSSC</div>
-            <div class="subtitle text-sm mt-1">11th or 12th Grade</div>
+            <div class="font-bold text-lg">Intermediate / HSSC</div>
+            <div class="text-sm mt-1">11th or 12th Grade</div>
           </button>
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="education" data-value="bachelors">
-            <div class="title text-lg">Bachelor's Degree</div>
-            <div class="subtitle text-sm mt-1">Graduation / BA / BSc</div>
+            <div class="font-bold text-lg">Bachelor's Degree</div>
+            <div class="text-sm mt-1">Graduation / BA / BSc</div>
           </button>
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="education" data-value="masters">
-            <div class="title text-lg">Master's Degree</div>
-            <div class="subtitle text-sm mt-1">Post-Graduation / MA / MSc</div>
+            <div class="font-bold text-lg">Master's Degree</div>
+            <div class="text-sm mt-1">Post-Graduation / MA / MSc</div>
           </button>
         </div>
       </div>
 
       <div id="step-2" class="hidden">
-        <h2 class="text-2xl font-bold mb-6 text-slate-900 dark:text-white">Who issued your documents?</h2>
+        <h2 class="text-2xl font-bold mb-6">Who issued your documents?</h2>
         <div class="grid sm:grid-cols-2 gap-4">
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="board" data-value="fbise">
-            <div class="title text-lg">FBISE</div>
-            <div class="subtitle text-sm mt-1">Federal Board</div>
+            <div class="font-bold text-lg">FBISE</div>
+            <div class="text-sm mt-1">Federal Board</div>
           </button>
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="board" data-value="bise-mirpur-ajk">
-            <div class="title text-lg">BISE Mirpur AJK</div>
-            <div class="subtitle text-sm mt-1">AJK Board</div>
+            <div class="font-bold text-lg">BISE Mirpur AJK</div>
+            <div class="text-sm mt-1">AJK Board</div>
           </button>
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="board" data-value="provincial">
-            <div class="title text-lg">Provincial BISE</div>
-            <div class="subtitle text-sm mt-1">Lahore, Karachi, Peshawar, etc.</div>
+            <div class="font-bold text-lg">Provincial BISE</div>
+            <div class="text-sm mt-1">Lahore, Karachi, Peshawar, etc.</div>
           </button>
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="board" data-value="hec">
-            <div class="title text-lg">University / HEC</div>
-            <div class="subtitle text-sm mt-1">For Degrees only</div>
+            <div class="font-bold text-lg">University / HEC</div>
+            <div class="text-sm mt-1">For Degrees only</div>
           </button>
         </div>
       </div>
 
       <div id="step-3" class="hidden">
-        <h2 class="text-2xl font-bold mb-6 text-slate-900 dark:text-white">What do you need to do?</h2>
+        <h2 class="text-2xl font-bold mb-6">What do you need to do?</h2>
         <div class="grid sm:grid-cols-2 gap-4">
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="purpose" data-value="attestation">
-            <div class="title text-lg">Attestation</div>
-            <div class="subtitle text-sm mt-1">Get stamp from authority</div>
+            <div class="font-bold text-lg">Attestation</div>
+            <div class="text-sm mt-1">Get stamp from authority</div>
           </button>
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="purpose" data-value="verification">
-            <div class="title text-lg">Verification</div>
-            <div class="subtitle text-sm mt-1">Verify certificate/DMC online</div>
+            <div class="font-bold text-lg">Verification</div>
+            <div class="text-sm mt-1">Verify certificate/DMC online</div>
           </button>
           <button class="wizard-card p-5 rounded-2xl text-left" data-key="purpose" data-value="equivalence">
-            <div class="title text-lg">Equivalence</div>
-            <div class="subtitle text-sm mt-1">Foreign degree equivalence</div>
+            <div class="font-bold text-lg">Equivalence</div>
+            <div class="text-sm mt-1">Foreign degree equivalence</div>
           </button>
         </div>
       </div>
@@ -108,7 +106,7 @@
           <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
           </div>
-          <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Your Recommended Roadmap</h2>
+          <h2 class="text-2xl font-bold">Your Recommended Roadmap</h2>
           <p class="text-slate-500 mt-2">Follow these steps in order.</p>
         </div>
         <div id="roadmap-list" class="space-y-4 mb-8"></div>
@@ -124,6 +122,14 @@
 
     </div>
   </main>
+
+  <style>
+    .wizard-card { background-color: var(--ev-surface); border: 2px solid var(--ev-border); transition: all 0.2s ease; }
+    .wizard-card:hover { border-color: #2563EB; }
+    .wizard-card.selected { border-color: #1D4ED8; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2); }
+    .wizard-card .title { color: var(--ev-text); font-weight: 700; }
+    .wizard-card .subtitle { color: var(--ev-text-muted); }
+  </style>
 
   <script type="module" src="assets/js/pages/wizard.js"></script>
 </body>
