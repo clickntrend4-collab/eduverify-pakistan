@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Authority Page (Manual Select)
+// EduVerify Pakistan — Authority Page (Progress Saved)
 // ============================================================
 
 import { mountHeader } from '../components/header.js';
@@ -130,9 +130,12 @@ async function initGuidedProcess(serviceId) {
   currentSteps = data;
   currentStepIndex = 0;
 
-  // Load saved progress
-  const saved = localStorage.getItem(`progress_${currentServiceId}`);
-  if (saved) currentStepIndex = parseInt(saved);
+  // Load saved progress from database
+  const { data: { user } } = await supabase.auth.getUser();
+  if (user) {
+    const { data: progressData } = await supabase.from('user_progress').select('current_step').eq('user_id', user.id).eq('service_id', serviceId).maybeSingle();
+    if (progressData) currentStepIndex = progressData.current_step;
+  }
 
   $('#initial-state').classList.add('hidden');
   $('#active-guide').classList.remove('hidden');
@@ -161,14 +164,24 @@ async function initGuidedProcess(serviceId) {
   renderGuideStep();
 }
 
-function renderGuideStep() {
+async function renderGuideStep() {
   const content = $('#guide-content');
   const total = currentSteps.length;
   const step = currentSteps[currentStepIndex];
   const pct = Math.round(((currentStepIndex + 1) / total) * 100);
   const lang = getState().lang;
 
-  localStorage.setItem(`progress_${currentServiceId}`, currentStepIndex);
+  // Save progress to database
+  const { data: { user } } = await supabase.auth.getUser();
+  if (user) {
+    await supabase.from('user_progress').upsert({
+      user_id: user.id,
+      service_id: currentServiceId,
+      current_step: currentStepIndex,
+      is_completed: currentStepIndex === total - 1,
+      updated_at: new Date().toISOString()
+    }, { onConflict: 'user_id,service_id' });
+  }
 
   $('#guide-percent').textContent = `${pct}%`;
   $('#guide-progress-bar').style.width = `${pct}%`;
@@ -201,7 +214,6 @@ function renderGuideStep() {
   $('#btn-next')?.addEventListener('click', () => { currentStepIndex++; renderGuideStep(); });
   $('#btn-finish')?.addEventListener('click', () => {
     showToast('success', 'Completed', 'You have finished the guided process.');
-    localStorage.removeItem(`progress_${currentServiceId}`);
     window.location.reload();
   });
 }
