@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Authority Page (No Auto-Select)
+// EduVerify Pakistan — Authority Page (Auth Protected)
 // ============================================================
 
 import { mountHeader } from '../components/header.js';
@@ -30,6 +30,20 @@ const colorClasses = [
 ];
 
 async function boot() {
+  // ==========================================
+  // SECURITY GUARD: Check Auth First
+  // ==========================================
+  const { data: { session } } = await supabase.auth.getSession();
+  
+  if (!session) {
+    // Agar user logged in nahi hai, to login page par bhejein
+    showToast('info', 'Login Required', 'Please sign in to access guided processes.');
+    const redirect = encodeURIComponent(window.location.pathname + window.location.search);
+    window.location.href = `auth.html?redirect=${redirect}`;
+    return; // Stop further execution
+  }
+
+  // Agar logged in hai, to aage badhein
   if (!slug) { window.location.href = 'index.html#authorities'; return; }
   mountHeader();
   
