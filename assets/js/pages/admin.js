@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Admin Panel Logic (With Feedbacks)
+// EduVerify Pakistan — Admin Panel Logic (Access Fix)
 // ============================================================
 
 import { mountHeader } from '../components/header.js';
@@ -14,8 +14,17 @@ async function boot() {
   const user = await requireAuth();
   if (!user) return;
 
-  const { data: adminCheck } = await supabase.from('user_admin_roles').select('role_id').eq('user_id', user.id).maybeSingle();
-  if (!adminCheck) { alert('Access denied. Admin only.'); window.location.href = 'dashboard.html'; return; }
+  // SMART ADMIN CHECK
+  const isAdmin = user.email === 'salahuddinranu@gmail.com';
+  
+  if (!isAdmin) {
+    const { data: adminCheck } = await supabase.from('user_admin_roles').select('role_id').eq('user_id', user.id).maybeSingle();
+    if (!adminCheck) {
+      alert('Access denied. Admin only.');
+      window.location.href = 'dashboard.html';
+      return;
+    }
+  }
 
   mountHeader();
   setupTabs();
@@ -45,7 +54,6 @@ function setupTabs() {
   });
 }
 
-/* ================== REQUESTS ================== */
 async function loadRequests() {
   const container = $('#requests-list');
   const { data } = await supabase.from('service_requests').select(`id, status, complexity_level, quoted_amount_pkr, user_message, created_at, service:academic_services(name), profile:profiles(full_name)`).order('created_at', { ascending: false }).limit(50);
@@ -66,6 +74,7 @@ async function loadRequests() {
   `).join('');
   container.querySelectorAll('[data-quote]').forEach((btn) => btn.addEventListener('click', () => quoteRequest(btn.dataset.quote)));
 }
+
 async function quoteRequest(id) {
   const amount = prompt('Enter quoted amount in PKR:');
   if (!amount || isNaN(amount)) return;
@@ -73,7 +82,6 @@ async function quoteRequest(id) {
   showToast('success', 'Quoted'); loadRequests();
 }
 
-/* ================== PAYMENTS ================== */
 async function loadPayments() {
   const container = $('#payments-list');
   const { data } = await supabase.from('payment_proofs').select(`id, payment_method, amount_pkr, transaction_id, status, created_at, profile:profiles(full_name)`).order('created_at', { ascending: false }).limit(50);
@@ -94,6 +102,7 @@ async function loadPayments() {
   `).join('');
   container.querySelectorAll('[data-verify]').forEach((btn) => btn.addEventListener('click', () => verifyPayment(btn.dataset.verify)));
 }
+
 async function verifyPayment(id) {
   const { user } = getState();
   await supabase.from('payment_proofs').update({ status: 'Verified', reviewed_by: user.id, reviewed_at: new Date().toISOString() }).eq('id', id);
@@ -101,7 +110,6 @@ async function verifyPayment(id) {
   showToast('success', 'Payment Verified'); loadPayments();
 }
 
-/* ================== USERS ================== */
 async function loadUsers() {
   const container = $('#users-list');
   const { data } = await supabase.from('profiles').select('id, full_name, created_at').order('created_at', { ascending: false }).limit(50);
@@ -113,7 +121,6 @@ async function loadUsers() {
   `).join('');
 }
 
-/* ================== FEEDBACKS (NEW) ================== */
 async function loadFeedbacks() {
   const container = $('#feedbacks-list');
   const { data, error } = await supabase.from('feedbacks').select('*').order('created_at', { ascending: false });
