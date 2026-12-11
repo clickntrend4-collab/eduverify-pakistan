@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Authority Page (Exact Link Fix)
+// EduVerify Pakistan — Split Screen with Iframe & Fallback
 // ============================================================
 
 import { mountHeader } from '../components/header.js';
@@ -20,12 +20,12 @@ let currentPortalUrl = '';
 
 // Colorful classes
 const colorClasses = [
-  { bg: 'bg-rose-500', hover: 'hover:bg-rose-600', text: 'text-white' },
-  { bg: 'bg-emerald-500', hover: 'hover:bg-emerald-600', text: 'text-white' },
-  { bg: 'bg-blue-500', hover: 'hover:bg-blue-600', text: 'text-white' },
-  { bg: 'bg-amber-500', hover: 'hover:bg-amber-600', text: 'text-white' },
-  { bg: 'bg-purple-500', hover: 'hover:bg-purple-600', text: 'text-white' },
-  { bg: 'bg-teal-500', hover: 'hover:bg-teal-600', text: 'text-white' }
+  { bg: 'bg-rose-500', hover: 'hover:bg-rose-600' },
+  { bg: 'bg-emerald-500', hover: 'hover:bg-emerald-600' },
+  { bg: 'bg-blue-500', hover: 'hover:bg-blue-600' },
+  { bg: 'bg-amber-500', hover: 'hover:bg-amber-600' },
+  { bg: 'bg-purple-500', hover: 'hover:bg-purple-600' },
+  { bg: 'bg-teal-500', hover: 'hover:bg-teal-600' }
 ];
 
 async function boot() {
@@ -66,7 +66,7 @@ async function loadServices() {
   container.innerHTML = data.map((s, index) => {
     const color = colorClasses[index % colorClasses.length];
     return `
-    <button class="w-full text-left ${color.bg} ${color.hover} p-5 rounded-2xl shadow-lg transition-transform hover:-translate-y-1 flex flex-col justify-between h-40" data-service-id="${s.id}" data-service-slug="${s.slug}">
+    <button class="w-full text-left ${color.bg} ${color.hover} p-5 rounded-2xl shadow-lg transition-transform hover:-translate-y-1 flex flex-col justify-between h-40" data-service-id="${s.id}">
       <div>
         <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center mb-3">
           <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
@@ -80,11 +80,15 @@ async function loadServices() {
   `}).join('');
 
   container.querySelectorAll('[data-service-id]').forEach((btn) => {
-    btn.addEventListener('click', () => initGuidedProcess(btn.dataset.serviceId, btn.dataset.serviceSlug));
+    btn.addEventListener('click', () => initGuidedProcess(btn.dataset.serviceId));
   });
+
+  const { data: links } = await supabase.from('official_links').select('*').eq('authority_id', currentAuthority.id).limit(1);
+  if (links && links.length > 0) currentPortalUrl = links[0].url;
+  else currentPortalUrl = currentAuthority.website_url || 'https://google.com';
 }
 
-async function initGuidedProcess(serviceId, serviceSlug) {
+async function initGuidedProcess(serviceId) {
   const svc = currentServices.find((s) => s.id === serviceId);
   if (!svc) return;
 
@@ -95,42 +99,43 @@ async function initGuidedProcess(serviceId, serviceSlug) {
   currentStepIndex = 0;
   const lang = getState().lang;
 
-  // LOGIC: Find exact link from database, or fallback
-  let exactLink = currentAuthority.website_url || '#';
-  const { data: links } = await supabase.from('official_links').select('*').eq('authority_id', currentAuthority.id);
-  
-  if (links && links.length > 0) {
-    // Try to find a link that matches the service slug (e.g., 'fbise-change-group')
-    const matchedLink = links.find(l => l.url.includes(serviceSlug) || l.label.toLowerCase().includes(serviceSlug.replace(/-/g, ' ')));
-    if (matchedLink) exactLink = matchedLink.url;
-    else exactLink = links[0].url; // Fallback to first link if no match
-  }
-
   $('#initial-state').classList.add('hidden');
   $('#active-guide').classList.remove('hidden');
   $('#active-guide').classList.add('flex');
   $('#guide-title').textContent = svc.name;
   
-  $('#right-panel').innerHTML = `
-    <div class="w-full h-full flex flex-col bg-white dark:bg-slate-900">
-      <div class="p-4 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center bg-slate-50 dark:bg-slate-800">
-        <span class="font-bold text-sm">${t('official_portal', lang)}</span>
-        <a href="${exactLink}" target="_blank" class="ev-btn ev-btn-secondary text-xs py-1.5 px-3">Open in New Tab ↗</a>
-      </div>
-      <div class="flex-1 relative overflow-hidden bg-slate-100 dark:bg-slate-800 flex flex-col items-center justify-center p-8 text-center">
-        <div class="max-w-md">
-          <div class="w-16 h-16 mx-auto bg-blue-100 dark:bg-blue-900/50 rounded-2xl flex items-center justify-center text-blue-600 dark:text-blue-400 mb-4">
-             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          </div>
-          <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Ready to Proceed</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">For security, official portals cannot be embedded. Please open the portal in a new tab to continue.</p>
-          <a href="${exactLink}" target="_blank" class="ev-btn ev-btn-primary w-full py-3 text-base shadow-lg shadow-blue-500/20">
-            Open Official Portal
-          </a>
-        </div>
-      </div>
-    </div>
-  `;
+  // Update Right Panel (Iframe Setup)
+  $('#default-right-view').classList.add('hidden');
+  $('#iframe-container').classList.remove('hidden');
+  
+  $('#iframe-external-link').href = currentPortalUrl;
+  $('#blocked-external-link').href = currentPortalUrl;
+
+  // Load Iframe
+  const iframe = $('#official-iframe');
+  iframe.src = currentPortalUrl;
+
+  // Check if iframe is blocked (Fallback)
+  iframe.onload = () => {
+    // Agar iframe load ho jaye to overlay hatao
+    $('#iframe-blocked-overlay').classList.add('hidden');
+  };
+
+  iframe.onerror = () => {
+    // Agar error aaye to overlay dikhao
+    $('#iframe-blocked-overlay').classList.remove('hidden');
+  };
+
+  // Extra check: 3 second baad agar iframe blank hai to overlay dikhao
+  setTimeout(() => {
+    try {
+      if (!iframe.contentWindow || !iframe.contentWindow.document || iframe.contentWindow.document.body.innerHTML === '') {
+        $('#iframe-blocked-overlay').classList.remove('hidden');
+      }
+    } catch (e) {
+      // Cross-origin error. Iska matlab iframe load ho raha hai lekin hum access nahi kar sakte.
+    }
+  }, 3000);
 
   renderGuideStep();
 }
@@ -160,6 +165,7 @@ function renderGuideStep() {
       
       <div class="mt-8 flex items-center justify-between pt-6 border-t border-slate-100 dark:border-slate-800">
         ${currentStepIndex > 0 ? `<button id="btn-prev" class="ev-btn ev-btn-secondary">${t('back', lang)}</button>` : `<div></div>`}
+        
         ${currentStepIndex < total - 1 
           ? `<button id="btn-next" class="ev-btn ev-btn-primary">${t('mark_done', lang)} →</button>`
           : `<button id="btn-finish" class="ev-btn ev-btn-primary bg-emerald-600 hover:bg-emerald-700">${t('finish', lang)} ✓</button>`
