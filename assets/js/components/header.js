@@ -65,21 +65,21 @@ async function renderAuthArea(user, profile) {
     const avatar = dbProfile?.avatar_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=2563EB&color=fff`;
 
     area.innerHTML = `
-      <div class="relative group">
-        <button class="flex items-center gap-2 px-2 py-1 rounded-full border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
-          <img src="${avatar}" class="w-8 h-8 rounded-full object-cover" />
-          <span class="text-sm font-semibold text-slate-700 dark:text-slate-300 max-w-[100px] truncate hidden sm:inline">${name}</span>
-          ${isAdmin ? `<span class="text-[10px] font-bold bg-rose-100 text-rose-700 px-1.5 py-0.5 rounded">Creator</span>` : ''}
-          ${isPro ? `<span class="text-[10px] font-bold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded">Pro</span>` : ''}
-        </button>
-        <div class="absolute right-0 mt-2 w-48 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl py-1 hidden group-hover:block transition">
-          <a href="dashboard.html" class="block px-4 py-2 text-sm hover:bg-slate-50 dark:hover:bg-slate-800">Dashboard</a>
-          <a href="profile.html" class="block px-4 py-2 text-sm hover:bg-slate-50 dark:hover:bg-slate-800">Profile</a>
-          <a href="settings.html" class="block px-4 py-2 text-sm hover:bg-slate-50 dark:hover:bg-slate-800">Settings</a>
-          ${isAdmin ? `<a href="admin.html" class="block px-4 py-2 text-sm text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-900/20">Admin Panel</a>` : ''}
-          <button id="ev-logout" class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20">Logout</button>
-        </div>
-      </div>
+      <div class="relative">
+  <button id="avatar-btn" class="flex items-center gap-2 px-2 py-1 rounded-full border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+    <img src="${avatar}" class="w-8 h-8 rounded-full object-cover" />
+    <span class="text-sm font-semibold text-slate-700 dark:text-slate-300 max-w-[100px] truncate hidden sm:inline">${name}</span>
+    ${isAdmin ? `<span class="text-[10px] font-bold bg-rose-100 text-rose-700 px-1.5 py-0.5 rounded">Creator</span>` : ''}
+    ${isPro ? `<span class="text-[10px] font-bold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded">Pro</span>` : ''}
+  </button>
+  <div id="avatar-menu" class="hidden absolute right-0 mt-2 w-48 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl py-1 z-50">
+    <a href="dashboard.html" class="block px-4 py-2 text-sm hover:bg-slate-50 dark:hover:bg-slate-800">Dashboard</a>
+    <a href="profile.html" class="block px-4 py-2 text-sm hover:bg-slate-50 dark:hover:bg-slate-800">Profile</a>
+    <a href="settings.html" class="block px-4 py-2 text-sm hover:bg-slate-50 dark:hover:bg-slate-800">Settings</a>
+    ${isAdmin ? `<a href="admin.html" class="block px-4 py-2 text-sm text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-900/20">Admin Panel</a>` : ''}
+    <button id="ev-logout" class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20">Logout</button>
+  </div>
+</div>
     `;
     document.getElementById('ev-logout')?.addEventListener('click', () => {
       showLogoutConfirmation(() => logout());
