@@ -31,7 +31,7 @@ export async function initAdSlots() {
     const slot = el.getAttribute('data-ad-slot');
     const height = DEFAULT_HEIGHTS[slot] || 90;
 
-    // Agar Pro hai to ads hide kar dein
+    // Pro users ke liye ads hide
     if (isPro) {
       el.style.display = 'none';
       return;
