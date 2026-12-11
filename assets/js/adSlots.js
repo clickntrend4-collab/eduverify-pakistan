@@ -1,9 +1,10 @@
 // ============================================================
-// EduVerify Pakistan — Ad Slot Manager
-// Manages ad containers with CLS protection + future injection.
+// EduVerify Pakistan — Ad Slot Manager (Pro Support)
 // ============================================================
 
-// Default heights (px) per slot type, for CLS protection.
+import { supabase } from './supabaseClient.js';
+import { getState } from './state.js';
+
 const DEFAULT_HEIGHTS = {
   'top-leaderboard': 90,
   'in-content': 120,
@@ -12,40 +13,37 @@ const DEFAULT_HEIGHTS = {
   'dashboard-bottom': 90,
 };
 
-// Configurable: set this to false to hide all ads globally.
-let ADS_ENABLED = true;
+const SLOT_CONTENT = {};
 
-// Optional: map slot name -> HTML to inject (AdSense snippet, custom ad, etc.)
-const SLOT_CONTENT = {
-  // Example:
-  // 'top-leaderboard': '<ins class="adsbygoogle" ...></ins>',
-};
+export async function initAdSlots() {
+  const { user } = getState();
+  
+  // Check if user is Pro
+  let isPro = false;
+  if (user) {
+    const { data } = await supabase.from('profiles').select('plan').eq('id', user.id).single();
+    if (data?.plan === 'Pro' || user.email === 'salahuddinranu@gmail.com') {
+      isPro = true;
+    }
+  }
 
-/**
- * Apply heights + labels to all ad slots on the page.
- * Call once on each page boot.
- */
-export function initAdSlots() {
   document.querySelectorAll('[data-ad-slot]').forEach((el) => {
     const slot = el.getAttribute('data-ad-slot');
     const height = DEFAULT_HEIGHTS[slot] || 90;
 
-    if (!ADS_ENABLED) {
+    // Agar Pro hai to ads hide kar dein
+    if (isPro) {
       el.style.display = 'none';
       return;
     }
 
-    // Ensure fixed height to prevent layout shift
     el.style.minHeight = `${height}px`;
     el.style.height = `${height}px`;
 
-    // If content configured for this slot, inject it
     if (SLOT_CONTENT[slot]) {
       el.innerHTML = SLOT_CONTENT[slot];
       el.style.border = 'none';
-      el.style.background = 'transparent';
     } else {
-      // Placeholder state (no ads configured yet)
       el.classList.add('grid', 'place-items-center', 'text-xs', 'text-slate-400');
       el.classList.add('border', 'border-dashed', 'border-slate-300', 'dark:border-slate-700', 'rounded-lg');
       if (!el.textContent.trim()) {
@@ -55,20 +53,6 @@ export function initAdSlots() {
   });
 }
 
-/**
- * Enable or disable all ad slots.
- * @param {boolean} enabled
- */
-export function setAdsEnabled(enabled) {
-  ADS_ENABLED = !!enabled;
-  initAdSlots();
-}
-
-/**
- * Register content for a slot at runtime.
- * @param {string} slot
- * @param {string} html
- */
 export function setSlotContent(slot, html) {
   SLOT_CONTENT[slot] = html;
   initAdSlots();
