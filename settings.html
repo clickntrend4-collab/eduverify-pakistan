@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — EduVerify Pakistan</title>
+  <script src="assets/js/tailwind-setup.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } } };
+    (function() {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen">
+
+  <div id="ev-header"></div>
+
+  <main class="max-w-3xl mx-auto px-4 py-12">
+    <div class="mb-8">
+      <a href="dashboard.html" class="text-sm font-medium text-blue-700 dark:text-blue-400 hover:underline">← Back to Dashboard</a>
+      <h1 class="text-3xl font-bold mt-2">Account Settings</h1>
+    </div>
+
+    <!-- Change Password -->
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 mb-6">
+      <h2 class="text-xl font-bold mb-4">Change Password</h2>
+      <form id="password-form" class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold mb-2">Current Password</label>
+          <input type="password" id="current-pass" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none" required />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2">New Password</label>
+          <input type="password" id="new-pass" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none" required />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2">Confirm New Password</label>
+          <input type="password" id="confirm-pass" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none" required />
+        </div>
+        <button type="submit" id="btn-change-pass" class="px-6 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold shadow-lg shadow-blue-500/30 transition">Update Password</button>
+      </form>
+    </div>
+
+    <!-- Delete Account -->
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-rose-200 dark:border-rose-900 shadow-sm p-6">
+      <h2 class="text-xl font-bold mb-2 text-rose-600">Danger Zone</h2>
+      <p class="text-sm text-slate-500 mb-4">Once you delete your account, there is no going back. Please be certain.</p>
+      <button id="btn-delete" class="px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold shadow-lg shadow-rose-500/30 transition">Delete My Account</button>
+    </div>
+  </main>
+
+  <script type="module" src="assets/js/pages/settings.js"></script>
+</body>
+</html>
