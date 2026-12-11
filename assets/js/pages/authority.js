@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Split Screen with Iframe & Fallback
+// EduVerify Pakistan — Split Screen with Focus Mode
 // ============================================================
 
 import { mountHeader } from '../components/header.js';
@@ -17,8 +17,8 @@ let currentServices = [];
 let currentSteps = [];
 let currentStepIndex = 0;
 let currentPortalUrl = '';
+let isFocusMode = false;
 
-// Colorful classes
 const colorClasses = [
   { bg: 'bg-rose-500', hover: 'hover:bg-rose-600' },
   { bg: 'bg-emerald-500', hover: 'hover:bg-emerald-600' },
@@ -31,9 +31,46 @@ const colorClasses = [
 async function boot() {
   if (!slug) { window.location.href = 'index.html#authorities'; return; }
   mountHeader();
+  
+  // Check if already in focus mode via URL
+  if (params.get('focus') === 'true') {
+    toggleFocusMode(true);
+  }
+
+  // Full Screen Button Listener
+  $('#btn-fullscreen')?.addEventListener('click', () => toggleFocusMode(!isFocusMode));
+
+  // ESC Key Listener
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isFocusMode) {
+      toggleFocusMode(false);
+    }
+  });
+
   await loadAuthority();
   if (!currentAuthority) return;
   await loadServices();
+}
+
+function toggleFocusMode(enable) {
+  isFocusMode = enable;
+  const header = $('#ev-header');
+  
+  if (enable) {
+    header.style.display = 'none';
+    document.body.classList.remove('h-screen');
+    document.body.classList.add('h-screen'); // Keep it full height
+    // Update URL without reloading
+    const newUrl = new URL(window.location.href);
+    newUrl.searchParams.set('focus', 'true');
+    window.history.pushState({}, '', newUrl);
+    showToast('info', 'Focus Mode', 'Press ESC to exit.');
+  } else {
+    header.style.display = 'block';
+    const newUrl = new URL(window.location.href);
+    newUrl.searchParams.delete('focus');
+    window.history.pushState({}, '', newUrl);
+  }
 }
 
 async function loadAuthority() {
@@ -104,37 +141,24 @@ async function initGuidedProcess(serviceId) {
   $('#active-guide').classList.add('flex');
   $('#guide-title').textContent = svc.name;
   
-  // Update Right Panel (Iframe Setup)
   $('#default-right-view').classList.add('hidden');
   $('#iframe-container').classList.remove('hidden');
   
   $('#iframe-external-link').href = currentPortalUrl;
   $('#blocked-external-link').href = currentPortalUrl;
 
-  // Load Iframe
   const iframe = $('#official-iframe');
   iframe.src = currentPortalUrl;
 
-  // Check if iframe is blocked (Fallback)
-  iframe.onload = () => {
-    // Agar iframe load ho jaye to overlay hatao
-    $('#iframe-blocked-overlay').classList.add('hidden');
-  };
+  iframe.onload = () => { $('#iframe-blocked-overlay').classList.add('hidden'); };
+  iframe.onerror = () => { $('#iframe-blocked-overlay').classList.remove('hidden'); };
 
-  iframe.onerror = () => {
-    // Agar error aaye to overlay dikhao
-    $('#iframe-blocked-overlay').classList.remove('hidden');
-  };
-
-  // Extra check: 3 second baad agar iframe blank hai to overlay dikhao
   setTimeout(() => {
     try {
       if (!iframe.contentWindow || !iframe.contentWindow.document || iframe.contentWindow.document.body.innerHTML === '') {
         $('#iframe-blocked-overlay').classList.remove('hidden');
       }
-    } catch (e) {
-      // Cross-origin error. Iska matlab iframe load ho raha hai lekin hum access nahi kar sakte.
-    }
+    } catch (e) {}
   }, 3000);
 
   renderGuideStep();
