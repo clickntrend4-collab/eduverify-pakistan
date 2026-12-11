@@ -7,16 +7,26 @@
   <script src="assets/js/tailwind-setup.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="assets/css/tokens.css" />
+  <script>
+    (function() {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col min-h-screen">
   <div id="ev-header"></div>
   <main class="flex-1 max-w-3xl mx-auto px-6 py-16">
-    <h1 class="text-4xl font-bold mb-6">Disclaimer</h1>
-    <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-slate-400 space-y-4">
-      <p><strong>EduVerify Pakistan is an independent private platform.</strong></p>
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-bold tracking-tight mb-4">Disclaimer</h1>
+    </div>
+    <div class="bg-amber-50 dark:bg-amber-950/30 rounded-2xl border border-amber-200 dark:border-amber-900 shadow-sm p-8 sm:p-12 space-y-6 text-amber-900 dark:text-amber-200">
+      <p class="text-lg font-bold">EduVerify Pakistan is an independent private platform.</p>
       <p>We are NOT a government body, ministry, board, or official portal of HEC, IBCC, FBISE, or BISE Mirpur AJK.</p>
       <p>We cannot independently attest, verify, approve, or issue official documents. Final authority always rests with the respective official institution.</p>
-      <p>We never ask for your portal passwords, OTPs, or bank PINs. Never share them with anyone.</p>
+      <p class="font-bold">We never ask for your portal passwords, OTPs, or bank PINs. Never share them with anyone.</p>
     </div>
   </main>
   <div id="ev-footer"></div>
