@@ -4,12 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — EduVerify Pakistan</title>
+  <script src="assets/js/tailwind-setup.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="assets/css/tokens.css" />
 </head>
-<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col min-h-screen">
   <div id="ev-header"></div>
-  <main class="max-w-3xl mx-auto px-6 py-16">
+  <main class="flex-1 max-w-3xl mx-auto px-6 py-16">
     <h1 class="text-4xl font-bold mb-6">Privacy Policy</h1>
     <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-slate-400 space-y-4">
       <p>EduVerify Pakistan respects your privacy. This policy explains how we handle your data.</p>
@@ -21,9 +22,11 @@
       <p>Your chat messages may be processed securely to provide answers. Do not share sensitive personal information in the chat.</p>
     </div>
   </main>
+  <div id="ev-footer"></div>
   <script type="module">
     import { mountHeader } from './assets/js/components/header.js';
-    mountHeader();
+    import { mountFooter } from './assets/js/components/footer.js';
+    mountHeader(); mountFooter();
   </script>
 </body>
 </html>
