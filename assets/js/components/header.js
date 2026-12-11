@@ -1,4 +1,19 @@
 // ============================================================
+// EduVerify Pakistan — Header Component
+// ============================================================
+
+// FAVICON AUTO-LOADER (Har page par khud lag jayega)
+(function loadFavicon() {
+  const link = document.createElement('link');
+  link.rel = 'icon';
+  link.type = 'image/svg+xml';
+  link.href = '/assets/img/favicon.svg';
+  document.head.appendChild(link);
+})();
+
+import { getState, subscribe, setTheme, setState, setLanguage } from '../state.js';
+// ... (baaki import aur code waisa hi rahega)
+// ============================================================
 // EduVerify Pakistan — Premium Header (Fixed Links)
 // ============================================================
 
