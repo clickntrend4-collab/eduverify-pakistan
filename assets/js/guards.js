@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Route Guards (Security)
+// EduVerify Pakistan — Route Guards (Admin Only)
 // ============================================================
 
 import { supabase } from './supabaseClient.js';
