@@ -12,7 +12,6 @@
   <script src="assets/js/tailwind-setup.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="assets/css/tokens.css" />
-  <link rel="stylesheet" href="assets/css/components.css" />
   
   <script>
     tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } } }
@@ -26,47 +25,30 @@
   
   <style>
     .bg-grid-pattern {
-      background-image: linear-gradient(to right, rgba(0,0,0,0.05) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(0,0,0,0.05) 1px, transparent 1px);
+      background-image: linear-gradient(to right, rgba(255,255,255,0.1) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.1) 1px, transparent 1px);
       background-size: 20px 20px;
-    }
-    .dark .bg-grid-pattern {
-      background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
     }
   </style>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex font-sans antialiased">
 
-  <!-- LEFT SIDE: BRANDING (Visible on Desktop) -->
+  <!-- LEFT SIDE: BRANDING -->
   <div class="hidden lg:flex w-1/2 bg-blue-700 dark:bg-blue-900 relative flex-col justify-between p-12 overflow-hidden">
-    <!-- Background Pattern -->
     <div class="absolute inset-0 bg-grid-pattern opacity-10"></div>
     
-    <!-- Logo -->
     <a href="index.html" class="relative z-10 flex items-center gap-3 font-bold text-2xl text-white">
       <span class="w-10 h-10 rounded-xl bg-white text-blue-700 grid place-items-center text-lg font-black">EV</span>
       EduVerify Pakistan
     </a>
 
-    <!-- Quote/Text -->
     <div class="relative z-10">
       <h2 class="text-4xl font-bold text-white leading-tight mb-6">Academic Verification, <br/>Made Simple.</h2>
       <p class="text-blue-100 text-lg max-w-md">Your trusted guide to academic document verification, degree attestation and qualification equivalence in Pakistan.</p>
-      
-      <div class="mt-10 flex items-center gap-4">
-        <div class="flex -space-x-2">
-          <div class="w-10 h-10 rounded-full bg-blue-500 border-2 border-blue-700"></div>
-          <div class="w-10 h-10 rounded-full bg-emerald-500 border-2 border-blue-700"></div>
-          <div class="w-10 h-10 rounded-full bg-amber-500 border-2 border-blue-700"></div>
-        </div>
-        <p class="text-sm text-blue-100 font-medium">Join thousands of students <br/>across Pakistan.</p>
-      </div>
     </div>
 
-    <!-- Footer -->
     <div class="relative z-10 text-sm text-blue-200">
-      © 2026 EduVerify Pakistan. Independent platform.
+      © 2026 EduVerify Pakistan. Created by Salahuddin Ranu.
     </div>
   </div>
 
@@ -74,7 +56,6 @@
   <div class="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12">
     <div class="w-full max-w-md">
       
-      <!-- Mobile Logo -->
       <div class="lg:hidden text-center mb-8">
         <a href="index.html" class="inline-flex items-center gap-2 font-bold text-2xl">
           <span class="w-10 h-10 rounded-xl bg-blue-700 text-white grid place-items-center text-lg font-black">EV</span>
@@ -105,72 +86,46 @@
       <form id="auth-form" class="space-y-4" novalidate>
         
         <div id="field-name" style="display:none;">
-          <label class="block text-sm font-semibold mb-1.5" for="full-name">Full Name</label>
-          <input class="ev-input" id="full-name" type="text" placeholder="e.g. Ali Khan" />
+          <label class="block text-sm font-semibold mb-1.5">Full Name</label>
+          <input class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none" id="full-name" type="text" placeholder="e.g. Ali Khan" />
         </div>
 
         <div id="field-username" style="display:none;">
-          <label class="block text-sm font-semibold mb-1.5" for="username">Username</label>
-          <input class="ev-input" id="username" type="text" placeholder="e.g. alikhan123" />
-          <span class="ev-error-text" data-error-for="username"></span>
+          <label class="block text-sm font-semibold mb-1.5">Username</label>
+          <input class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none" id="username" type="text" placeholder="e.g. alikhan123" />
         </div>
 
-        <div id="field-email">
-          <label class="block text-sm font-semibold mb-1.5" for="email">Email Address</label>
-          <input class="ev-input" id="email" type="email" placeholder="you@example.com" required />
-          <span class="ev-error-text" data-error-for="email"></span>
+        <div>
+          <label class="block text-sm font-semibold mb-1.5">Email Address</label>
+          <input class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none" id="email" type="email" placeholder="you@example.com" required />
         </div>
 
-        <div id="field-password">
-          <label class="block text-sm font-semibold mb-1.5" for="password">Password</label>
+        <div>
+          <label class="block text-sm font-semibold mb-1.5">Password</label>
           <div class="relative">
-            <input class="ev-input pr-12" id="password" type="password" placeholder="••••••••" required />
-            <button type="button" id="toggle-password" class="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-blue-600 hover:text-blue-700">Show</button>
+            <input class="w-full px-4 py-3 pr-12 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none" id="password" type="password" placeholder="••••••••" required />
+            <button type="button" id="toggle-password" class="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-blue-600">Show</button>
           </div>
-          
-          <!-- Password Strength Meter (Sirf Signup par dikhega) -->
-          <div id="strength-meter" class="hidden mt-3">
-            <div class="flex gap-1 mb-2">
-              <div class="h-1.5 flex-1 rounded-full bg-slate-200 dark:bg-slate-800" id="bar-1"></div>
-              <div class="h-1.5 flex-1 rounded-full bg-slate-200 dark:bg-slate-800" id="bar-2"></div>
-              <div class="h-1.5 flex-1 rounded-full bg-slate-200 dark:bg-slate-800" id="bar-3"></div>
-              <div class="h-1.5 flex-1 rounded-full bg-slate-200 dark:bg-slate-800" id="bar-4"></div>
+          <div id="strength-meter" class="hidden mt-2">
+            <div class="flex gap-1 mb-1">
+              <div class="h-1.5 flex-1 rounded-full bg-slate-200 dark:bg-slate-700" id="bar-1"></div>
+              <div class="h-1.5 flex-1 rounded-full bg-slate-200 dark:bg-slate-700" id="bar-2"></div>
+              <div class="h-1.5 flex-1 rounded-full bg-slate-200 dark:bg-slate-700" id="bar-3"></div>
+              <div class="h-1.5 flex-1 rounded-full bg-slate-200 dark:bg-slate-700" id="bar-4"></div>
             </div>
-            <div class="flex justify-between items-center text-xs">
-              <span id="strength-text" class="font-medium text-slate-500">Password strength</span>
-            </div>
-            <ul class="mt-2 space-y-1 text-xs text-slate-500" id="requirements-list">
-              <li id="req-length" class="flex items-center gap-1">✗ At least 8 characters</li>
-              <li id="req-upper" class="flex items-center gap-1">✗ Uppercase letter (A-Z)</li>
-              <li id="req-lower" class="flex items-center gap-1">✗ Lowercase letter (a-z)</li>
-              <li id="req-number" class="flex items-center gap-1">✗ Number (0-9)</li>
-              <li id="req-symbol" class="flex items-center gap-1">✗ Special character (!@#$%^&*)</li>
-            </ul>
+            <p id="strength-text" class="text-xs font-medium text-slate-500">Password strength</p>
           </div>
-          <span class="ev-error-text" data-error-for="password"></span>
         </div>
 
         <div id="field-confirm-password" style="display:none;">
-          <label class="block text-sm font-semibold mb-1.5" for="confirm-password">Confirm Password</label>
-          <div class="relative">
-            <input class="ev-input pr-12" id="confirm-password" type="password" placeholder="••••••••" required />
-            <button type="button" id="toggle-confirm-password" class="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-blue-600 hover:text-blue-700">Show</button>
-          </div>
-          <span class="ev-error-text" data-error-for="confirm-password"></span>
-        </div>
-
-        <div class="flex items-center justify-between pt-2">
-          <label class="flex items-center gap-2 cursor-pointer" id="remember-wrapper">
-            <input type="checkbox" class="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
-            <span class="text-sm text-slate-600 dark:text-slate-400">Remember me</span>
-          </label>
-          <button type="button" id="btn-forgot" class="text-sm font-semibold text-blue-600 hover:text-blue-700">Forgot password?</button>
+          <label class="block text-sm font-semibold mb-1.5">Confirm Password</label>
+          <input class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none" id="confirm-password" type="password" placeholder="••••••••" />
         </div>
 
         <button type="submit" id="btn-submit" class="w-full py-3.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold shadow-lg shadow-blue-500/30 transition mt-2">Sign In</button>
       </form>
 
-      <p class="mt-8 text-center text-sm text-slate-600 dark:text-slate-400">
+      <p class="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
         <span id="toggle-text">Don't have an account?</span>
         <button type="button" id="btn-toggle-mode" class="font-bold text-blue-700 dark:text-blue-400 hover:underline">Sign Up</button>
       </p>
