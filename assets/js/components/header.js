@@ -122,6 +122,19 @@ export function mountHeader() {
   initAuth((user) => {
     if (!user) setState({ user: null, session: null, profile: null });
   });
+  // Avatar Dropdown Toggle
+document.getElementById('avatar-btn')?.addEventListener('click', (e) => {
+  e.stopPropagation();
+  document.getElementById('avatar-menu')?.classList.toggle('hidden');
+});
+
+document.addEventListener('click', (e) => {
+  const menu = document.getElementById('avatar-menu');
+  const btn = document.getElementById('avatar-btn');
+  if (menu && !menu.contains(e.target) && e.target !== btn) {
+    menu.classList.add('hidden');
+  }
+});
 }
 import { trackVisit } from '../analytics.js';
 trackVisit();
