@@ -1,59 +1,31 @@
 // ============================================================
-// EduVerify Pakistan — Route Guards
+// EduVerify Pakistan — Route Guards (Security)
 // ============================================================
 
 import { supabase } from './supabaseClient.js';
-import { getState, setState } from './state.js';
+import { getState } from './state.js';
 
-/**
- * Require a logged-in user. Redirects to auth if not.
- * @returns {Promise<object|null>} user or null (after redirect)
- */
 export async function requireAuth() {
   const { data: { session } } = await supabase.auth.getSession();
   if (!session) {
-    const redirect = encodeURIComponent(window.location.pathname + window.location.search);
-    window.location.href = `auth.html?redirect=${redirect}`;
+    window.location.href = 'auth.html?redirect=' + encodeURIComponent(window.location.pathname);
     return null;
   }
-  setState({ user: session.user, session });
   return session.user;
 }
 
-/**
- * Require an admin user. Redirects if not admin.
- * @returns {Promise<{user:object|null, isAdmin:boolean}>}
- */
 export async function requireAdmin() {
   const user = await requireAuth();
-  if (!user) return { user: null, isAdmin: false };
+  if (!user) return null;
 
-  const { data, error } = await supabase
-    .from('user_admin_roles')
-    .select('role_id')
-    .eq('user_id', user.id)
-    .limit(1)
-    .maybeSingle();
+  // Check 1: Hardcoded Email (Creator)
+  if (user.email === 'salahuddinranu@gmail.com') return user;
 
-  if (error || !data) {
-    window.location.href = 'dashboard.html';
-    return { user, isAdmin: false };
-  }
+  // Check 2: Database Role
+  const { data: profile } = await supabase.from('profiles').select('role').eq('id', user.id).single();
+  if (profile?.role === 'admin') return user;
 
-  return { user, isAdmin: true };
-}
-
-/**
- * Check if the current user is an admin (no redirect).
- */
-export async function checkIsAdmin() {
-  const { user } = getState();
-  if (!user) return false;
-  const { data } = await supabase
-    .from('user_admin_roles')
-    .select('role_id')
-    .eq('user_id', user.id)
-    .limit(1)
-    .maybeSingle();
-  return !!data;
+  // Agar dono fail ho jayein
+  window.location.href = 'dashboard.html';
+  return null;
 }
