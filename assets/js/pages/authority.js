@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Authority Page (Professional)
+// EduVerify Pakistan — Authority Page (No Auto-Select)
 // ============================================================
 
 import { mountHeader } from '../components/header.js';
@@ -107,9 +107,6 @@ async function loadServices() {
 
   const { data: links } = await supabase.from('official_links').select('*').eq('authority_id', currentAuthority.id).limit(1);
   currentPortalUrl = links?.[0]?.url || currentAuthority.website_url || 'https://google.com';
-
-  // Auto-select first service
-  if (data.length > 0) initGuidedProcess(data[0].id);
 }
 
 async function initGuidedProcess(serviceId) {
@@ -158,7 +155,6 @@ function renderGuideStep() {
   const pct = Math.round(((currentStepIndex + 1) / total) * 100);
   const lang = getState().lang;
 
-  // Save progress in localStorage
   localStorage.setItem(`progress_${currentServiceId}`, currentStepIndex);
 
   $('#guide-percent').textContent = `${pct}%`;
