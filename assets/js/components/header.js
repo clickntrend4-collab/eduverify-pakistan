@@ -1,26 +1,21 @@
 // ============================================================
-// EduVerify Pakistan — Header Component
-// ============================================================
-
-// FAVICON AUTO-LOADER (Har page par khud lag jayega)
-(function loadFavicon() {
-  const link = document.createElement('link');
-  link.rel = 'icon';
-  link.type = 'image/svg+xml';
-  link.href = '/assets/img/favicon.svg';
-  document.head.appendChild(link);
-})();
-
-import { getState, subscribe, setTheme, setState, setLanguage } from '../state.js';
-// ... (baaki import aur code waisa hi rahega)
-// ============================================================
-// EduVerify Pakistan — Premium Header (Fixed Links)
+// EduVerify Pakistan — Premium Header Component (Final)
 // ============================================================
 
 import { getState, subscribe, setTheme, setState, setLanguage } from '../state.js';
 import { logout, initAuth } from '../auth.js';
 import { t } from '../translations.js';
 import { supabase } from '../supabaseClient.js';
+
+// FAVICON AUTO-LOADER (Har page par khud lag jayega)
+(function loadFavicon() {
+  if (document.querySelector('link[rel="icon"]')) return; // Agar pehle se hai to skip
+  const link = document.createElement('link');
+  link.rel = 'icon';
+  link.type = 'image/svg+xml';
+  link.href = '/assets/img/favicon.svg';
+  document.head.appendChild(link);
+})();
 
 const HTML = `
 <header class="sticky top-0 z-50 backdrop-blur-lg bg-white/90 dark:bg-slate-950/90 border-b border-slate-200 dark:border-slate-800 transition-colors">
@@ -154,22 +149,9 @@ export function mountHeader() {
     if (!langMenu?.contains(e.target) && e.target !== langBtn) langMenu?.classList.add('hidden');
   });
 
-  // THEME FIX: Direct classList toggle
   document.querySelectorAll('[data-theme]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const theme = btn.dataset.theme;
-      localStorage.setItem('theme', theme);
-      
-      const root = document.documentElement;
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const useDark = theme === 'dark' || (theme === 'system' && prefersDark);
-      
-      if (useDark) {
-        root.classList.add('dark');
-      } else {
-        root.classList.remove('dark');
-      }
-      
+      setTheme(btn.dataset.theme);
       themeMenu.classList.add('hidden');
     });
   });
