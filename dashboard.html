@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dashboard — EduVerify Pakistan</title>
   
-  <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -27,7 +26,7 @@
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased h-screen overflow-hidden flex">
 
-  <!-- ================= SIDEBAR ================= -->
+  <!-- SIDEBAR -->
   <aside id="sidebar" class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col h-full transition-transform -translate-x-full lg:translate-x-0 fixed lg:relative z-50">
     <!-- Logo -->
     <div class="h-16 flex items-center px-6 border-b border-slate-200 dark:border-slate-800">
@@ -49,10 +48,15 @@
         <i data-lucide="compass" class="w-5 h-5"></i> Find My Process
       </a>
       
+      <!-- ADMIN LINK (Only visible to Admin) -->
+      <a href="admin.html" id="nav-admin" class="hidden flex items-center gap-3 px-3 py-2.5 rounded-lg text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-900/20 font-semibold text-sm transition mt-2">
+        <i data-lucide="shield" class="w-5 h-5"></i> Admin Panel
+      </a>
+
       <div class="pt-4 pb-2">
         <p class="px-3 text-xs font-bold text-slate-400 uppercase tracking-wider">My Account</p>
       </div>
-      <a href="#" id="sidebar-profile" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium text-sm transition">
+      <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium text-sm transition">
         <i data-lucide="user" class="w-5 h-5"></i> Profile Settings
       </a>
       <a href="dfy.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium text-sm transition">
@@ -60,7 +64,7 @@
       </a>
     </nav>
 
-    <!-- Footer -->
+    <!-- Footer Sidebar -->
     <div class="p-4 border-t border-slate-200 dark:border-slate-800">
       <a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium text-sm transition mb-1">
         <i data-lucide="home" class="w-5 h-5"></i> Back to Home
@@ -71,7 +75,7 @@
     </div>
   </aside>
 
-  <!-- ================= MAIN CONTENT ================= -->
+  <!-- MAIN CONTENT -->
   <div class="flex-1 flex flex-col h-full overflow-hidden">
     
     <!-- Mobile Header -->
@@ -89,8 +93,10 @@
         <!-- Welcome -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+            <h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-3">
               Welcome back<span id="welcome-name"></span> 👋
+              <span id="admin-badge" class="hidden text-xs font-bold bg-rose-100 text-rose-700 px-2 py-1 rounded-md">Creator</span>
+              <span id="pro-badge" class="hidden text-xs font-bold bg-emerald-100 text-emerald-700 px-2 py-1 rounded-md">Pro</span>
             </h1>
             <p class="mt-1 text-slate-500 dark:text-slate-400">Manage your verification journey from one place.</p>
           </div>
@@ -152,17 +158,11 @@
     </main>
   </div>
 
-  <!-- Mobile Sidebar Backdrop -->
   <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden lg:hidden"></div>
 
   <script>
     lucide.createIcons();
   </script>
   <script type="module" src="assets/js/pages/dashboard.js"></script>
-  <div id="ev-footer"></div>
-<script type="module">
-  import { mountFooter } from './assets/js/components/footer.js';
-  mountFooter();
-</script>
 </body>
 </html>
