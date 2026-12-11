@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Premium Dashboard Logic (Final with Avatar)
+// EduVerify Pakistan — Premium Dashboard Logic (with Profile Card)
 // ============================================================
 
 import { requireAuth, logout } from '../auth.js';
@@ -27,83 +27,54 @@ async function boot() {
 
   $('#sidebar-logout')?.addEventListener('click', logout);
 
-  // Load user info & roles
   await loadUserInfo(user);
-  
-  // Load Dashboard Data
   loadDashboardData();
 
-  // Listen for auth changes
   subscribe(() => loadUserInfo(user));
 }
 
 async function loadUserInfo(user) {
   try {
-    // Database se profile fetch karein
-    const { data: profile, error } = await supabase
-      .from('profiles')
-      .select('*')
-      .eq('id', user.id)
-      .maybeSingle();
-    
+    const { data: profile, error } = await supabase.from('profiles').select('*').eq('id', user.id).maybeSingle();
     if (error) throw error;
 
-    // Agar profile nahi mili to nayi banayein
     if (!profile) {
-      const { data: newProfile, error: insertError } = await supabase.from('profiles').insert({
+      const { data: newProfile } = await supabase.from('profiles').insert({
         id: user.id,
         full_name: user.user_metadata?.full_name || user.email?.split('@')[0] || 'User',
         role: 'user',
         plan: 'Free'
       }).select().single();
       
-      if (insertError) throw insertError;
       if (newProfile) return loadUserInfo(user);
       return;
     }
 
     const name = profile.full_name || profile.username || user.email?.split('@')[0] || 'User';
+    const avatarUrl = profile.avatar_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=2563EB&color=fff&size=128`;
     
-    // Check if welcome name element exists
-    const welcomeEl = $('#welcome-name');
-    if (welcomeEl) {
-      // Avatar URL generate karein (Agar profile picture nahi hai to ui-avatars use karein)
-      const avatarUrl = profile.avatar_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=2563EB&color=fff&size=128`;
-      
-      welcomeEl.innerHTML = `, ${escapeHtml(name)} 
-        <img src="${avatarUrl}" alt="${escapeHtml(name)}" class="w-10 h-10 rounded-full inline-block ml-2 object-cover border-2 border-slate-200 dark:border-slate-700 shadow-sm" />
-      `;
-    }
+    // Update Welcome Name & Avatar
+    $('#welcome-name').textContent = ', ' + escapeHtml(name);
+    $('#dashboard-avatar').src = avatarUrl;
 
-    // ADMIN CHECK (Double Verification: DB Role + Hardcoded Email)
+    // Admin Badge
     const isAdmin = profile.role === 'admin' || user.email === 'salahuddinranu@gmail.com';
-    
     if (isAdmin) {
       $('#nav-admin').classList.remove('hidden');
       $('#admin-badge').classList.remove('hidden');
     }
 
-    // PRO CHECK (Double Verification: DB Plan + Admin is always Pro)
-    const isPro = profile.plan === 'Pro' || isAdmin;
-    
-    if (isPro) {
+    // Pro Badge
+    if (profile.plan === 'Pro' || isAdmin) {
       $('#pro-badge').classList.remove('hidden');
     }
 
   } catch (err) {
     console.error("Error loading user info:", err.message);
-    // Fallback: Agar error aaye, aur email admin ka hai, to phir bhi access de do
     if (user.email === 'salahuddinranu@gmail.com') {
       $('#nav-admin').classList.remove('hidden');
       $('#admin-badge').classList.remove('hidden');
       $('#pro-badge').classList.remove('hidden');
-      
-      const welcomeEl = $('#welcome-name');
-      if (welcomeEl) {
-        welcomeEl.innerHTML = `, ${escapeHtml(user.email.split('@')[0])}
-          <img src="https://ui-avatars.com/api/?name=${encodeURIComponent(user.email.split('@')[0])}&background=2563EB&color=fff&size=128" class="w-10 h-10 rounded-full inline-block ml-2 object-cover border-2 border-slate-200 dark:border-slate-700 shadow-sm" />
-        `;
-      }
     }
   }
 }
@@ -112,7 +83,6 @@ async function loadDashboardData() {
   const { user } = getState();
   if (!user) return;
 
-  // 1. Saved Services
   const { data: savedData, error } = await supabase
     .from('user_saved_services')
     .select(`
@@ -163,7 +133,6 @@ async function loadDashboardData() {
     }).join('') + `</div>`;
   }
   
-  // Re-initialize icons after rendering
   lucide.createIcons();
 }
 
