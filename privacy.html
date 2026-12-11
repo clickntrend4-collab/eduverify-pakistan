@@ -7,19 +7,51 @@
   <script src="assets/js/tailwind-setup.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="assets/css/tokens.css" />
+  <script>
+    (function() {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col min-h-screen">
   <div id="ev-header"></div>
   <main class="flex-1 max-w-3xl mx-auto px-6 py-16">
-    <h1 class="text-4xl font-bold mb-6">Privacy Policy</h1>
-    <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-slate-400 space-y-4">
-      <p>EduVerify Pakistan respects your privacy. This policy explains how we handle your data.</p>
-      <h2 class="text-xl font-bold text-slate-900 dark:text-white mt-8">1. Information We Collect</h2>
-      <p>We collect basic profile information (name, email) when you register. We do NOT collect passwords, OTPs, or bank PINs.</p>
-      <h2 class="text-xl font-bold text-slate-900 dark:text-white mt-8">2. Official Documents</h2>
-      <p>We do not store your original degrees or certificates. All document submissions are done directly on official government portals.</p>
-      <h2 class="text-xl font-bold text-slate-900 dark:text-white mt-8">3. AI Assistant</h2>
-      <p>Your chat messages may be processed securely to provide answers. Do not share sensitive personal information in the chat.</p>
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-bold tracking-tight mb-4">Privacy Policy</h1>
+      <p class="text-slate-500">Last updated: December 2026</p>
+    </div>
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-8 sm:p-12 space-y-8 text-slate-600 dark:text-slate-400">
+      <section>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">1. Information We Collect</h2>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>Account Info:</strong> Name, email, username (when you sign up).</li>
+          <li><strong>Profile Info:</strong> Phone, city, avatar (if you provide).</li>
+          <li><strong>Usage Data:</strong> Pages visited, device type, browser.</li>
+        </ul>
+      </section>
+      <section>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">2. What We NEVER Collect</h2>
+        <ul class="list-disc pl-5 space-y-2 text-rose-600 dark:text-rose-400">
+          <li>Portal passwords or OTPs.</li>
+          <li>Bank PINs or full card details.</li>
+          <li>Original CNIC or document scans (unless voluntarily uploaded for DFY).</li>
+        </ul>
+      </section>
+      <section>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">3. How We Use Your Data</h2>
+        <p>To provide services, track progress, send notifications, and improve the platform.</p>
+      </section>
+      <section>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">4. Data Security</h2>
+        <p>Data is stored in Supabase with Row Level Security. Payment proofs are in private storage accessible only to admins.</p>
+      </section>
+      <section>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">5. Your Rights</h2>
+        <p>You can request data export or account deletion by emailing salahuddinranu@gmail.com.</p>
+      </section>
     </div>
   </main>
   <div id="ev-footer"></div>
