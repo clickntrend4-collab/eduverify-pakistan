@@ -104,12 +104,18 @@ export function mountHeader() {
   mount.innerHTML = HTML;
 
   // Theme Toggle
-  document.getElementById('ev-theme-btn')?.addEventListener('click', () => {
-    const root = document.documentElement;
-    const isDark = root.classList.contains('dark');
-    root.classList.toggle('dark', !isDark);
-    localStorage.setItem('theme', !isDark ? 'dark' : 'light');
-  });
+ document.getElementById('ev-theme-btn')?.addEventListener('click', () => {
+  const root = document.documentElement;
+  const isDark = root.classList.contains('dark');
+  
+  if (isDark) {
+    root.classList.remove('dark');
+    localStorage.setItem('theme', 'light');
+  } else {
+    root.classList.add('dark');
+    localStorage.setItem('theme', 'dark');
+  }
+});
 
   // Language Toggle
   document.getElementById('ev-lang-btn')?.addEventListener('click', () => {
