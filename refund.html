@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Refund Policy — EduVerify Pakistan</title>
+  <script src="assets/js/tailwind-setup.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <script>
+    (function() {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col min-h-screen">
+  <div id="ev-header"></div>
+  <main class="flex-1 max-w-4xl mx-auto px-6 py-16 w-full">
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-bold tracking-tight mb-4">Refund Policy</h1>
+      <p class="text-slate-500">Last updated: December 12, 2026</p>
+    </div>
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-8 sm:p-12 space-y-8 text-slate-600 dark:text-slate-400">
+      <section>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">1. Pro Upgrade Payments</h2>
+        <p>All Pro upgrade payments (Rs. 1,500 one-time) are manually verified and are non-refundable once approved, except in the following cases:</p>
+        <ul class="list-disc pl-5 mt-2 space-y-1">
+          <li>Duplicate payment made by the same user.</li>
+          <li>Technical error resulting in double charge.</li>
+          <li>Payment proof rejected by admin but amount deducted.</li>
+        </ul>
+      </section>
+      <section>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">2. DFY Assistance Payments</h2>
+        <p>DFY assistance fees cover guidance and coordination only. Once the process has begun, fees are non-refundable. If the request is cancelled before work begins, a 50% refund may be issued at admin's discretion.</p>
+      </section>
+      <section>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">3. How to Request a Refund</h2>
+        <p>Email <a href="mailto:salahuddinranu@gmail.com" class="text-blue-600 hover:underline">salahuddinranu@gmail.com</a> with your Transaction ID and reason. Refunds are processed within 7-14 working days.</p>
+      </section>
+      <section>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">4. Contact</h2>
+        <p>For any payment-related queries, contact us at salahuddinranu@gmail.com.</p>
+      </section>
+    </div>
+  </main>
+  <div id="ev-footer"></div>
+  <script type="module">
+    import { mountHeader } from './assets/js/components/header.js';
+    import { mountFooter } from './assets/js/components/footer.js';
+    mountHeader(); mountFooter();
+  </script>
+</body>
+</html>
