@@ -252,3 +252,26 @@ header .text-blue-400 {
 :root:not(.dark) div:not([class*="bg-"]):not([class*="text-"]) {
   color: #0F172A;
 }
+/* ============================================================
+   HEADER TEXT FIX (Dark Mode)
+   ============================================================ */
+.dark header a:not(.text-blue-400),
+.dark header span:not(.text-blue-400):not([class*="bg-"]),
+.dark header button:not([class*="bg-"]) {
+  color: #E2E8F0 !important;
+}
+
+.dark header .text-blue-400 {
+  color: #60A5FA !important;
+}
+
+/* Light mode header */
+:root:not(.dark) header a:not(.text-blue-700),
+:root:not(.dark) header span:not(.text-blue-700):not([class*="bg-"]),
+:root:not(.dark) header button:not([class*="bg-"]) {
+  color: #334155 !important;
+}
+
+:root:not(.dark) header .text-blue-700 {
+  color: #1D4ED8 !important;
+}
