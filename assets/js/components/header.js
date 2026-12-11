@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Header Component (Hover System Final)
+// EduVerify Pakistan — Header Component (Redesign)
 // ============================================================
 
 import { getState, subscribe, setTheme, setState, setLanguage } from '../state.js';
@@ -18,14 +18,16 @@ import { showLogoutConfirmation } from '../ui.js';
 })();
 
 const HTML = `
-<header class="sticky top-0 z-50 backdrop-blur-lg bg-white/90 dark:bg-slate-950/90 border-b border-slate-200 dark:border-slate-800">
+<header class="sticky top-0 z-50 backdrop-blur-lg bg-white/90 dark:bg-slate-950/90 border-b border-slate-200 dark:border-slate-800 transition-colors">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
     
+    <!-- Logo -->
     <a href="index.html" class="flex items-center gap-2.5 font-bold text-xl text-slate-900 dark:text-white group">
       <span class="w-9 h-9 rounded-xl bg-blue-700 text-white grid place-items-center text-sm font-black shadow-lg shadow-blue-500/30 group-hover:scale-105 transition">EV</span>
       <span class="hidden sm:inline tracking-tight">EduVerify <span class="text-blue-700 dark:text-blue-400">Pakistan</span></span>
     </a>
 
+    <!-- Nav Links -->
     <nav class="hidden md:flex items-center gap-8 text-sm font-semibold">
       <a href="index.html" class="text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 transition">Home</a>
       <a href="index.html#authorities" class="text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 transition">Authorities</a>
@@ -35,6 +37,7 @@ const HTML = `
       <a href="contact.html" class="text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 transition">Contact</a>
     </nav>
 
+    <!-- Right Side -->
     <div class="flex items-center gap-3">
       
       <!-- Theme Toggle -->
@@ -66,15 +69,12 @@ async function renderAuthArea(user, profile) {
 
     area.innerHTML = `
       <div class="relative group">
-        <!-- Button -->
         <button class="flex items-center gap-2 px-2 py-1 rounded-full border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
           <img src="${avatar}" class="w-8 h-8 rounded-full object-cover" />
           <span class="text-sm font-semibold text-slate-700 dark:text-slate-300 max-w-[100px] truncate hidden sm:inline">${name}</span>
           ${isAdmin ? `<span class="text-[10px] font-bold bg-rose-100 text-rose-700 px-1.5 py-0.5 rounded">Creator</span>` : ''}
           ${isPro ? `<span class="text-[10px] font-bold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded">Pro</span>` : ''}
         </button>
-
-        <!-- Dropdown Menu (Hover with Invisible Bridge) -->
         <div class="absolute right-0 top-full pt-3 w-48 hidden group-hover:block z-[100]">
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl py-1 overflow-hidden">
             <a href="dashboard.html" class="block px-4 py-2 text-sm hover:bg-slate-50 dark:hover:bg-slate-800">Dashboard</a>
@@ -86,7 +86,6 @@ async function renderAuthArea(user, profile) {
         </div>
       </div>
     `;
-    
     document.getElementById('ev-logout')?.addEventListener('click', () => {
       showLogoutConfirmation(() => logout());
     });
@@ -104,18 +103,12 @@ export function mountHeader() {
   mount.innerHTML = HTML;
 
   // Theme Toggle
- document.getElementById('ev-theme-btn')?.addEventListener('click', () => {
-  const root = document.documentElement;
-  const isDark = root.classList.contains('dark');
-  
-  if (isDark) {
-    root.classList.remove('dark');
-    localStorage.setItem('theme', 'light');
-  } else {
-    root.classList.add('dark');
-    localStorage.setItem('theme', 'dark');
-  }
-});
+  document.getElementById('ev-theme-btn')?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const isDark = root.classList.contains('dark');
+    root.classList.toggle('dark', !isDark);
+    localStorage.setItem('theme', !isDark ? 'dark' : 'light');
+  });
 
   // Language Toggle
   document.getElementById('ev-lang-btn')?.addEventListener('click', () => {
@@ -135,6 +128,3 @@ export function mountHeader() {
     if (!user) setState({ user: null, session: null, profile: null });
   });
 }
-
-import { trackVisit } from '../analytics.js';
-trackVisit();
