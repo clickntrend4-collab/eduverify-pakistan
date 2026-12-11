@@ -9,11 +9,7 @@ const $ = (sel) => document.querySelector(sel);
 
 const TOTAL_STEPS = 3;
 let currentStep = 1;
-const answers = {
-  education: null,
-  board: null,
-  purpose: null,
-};
+const answers = { education: null, board: null, purpose: null };
 
 function boot() {
   mountHeader();
@@ -21,13 +17,9 @@ function boot() {
   document.querySelectorAll('.wizard-card').forEach((btn) => {
     btn.addEventListener('click', () => {
       const key = btn.dataset.key;
-      const value = btn.dataset.value;
-      answers[key] = value;
-
-      // Visual selection
+      answers[key] = btn.dataset.value;
       btn.parentElement.querySelectorAll('.wizard-card').forEach((b) => b.classList.remove('selected'));
       btn.classList.add('selected');
-
       $('#btn-next').disabled = false;
     });
   });
@@ -67,19 +59,12 @@ function renderStep() {
 }
 
 function next() {
-  if (currentStep < TOTAL_STEPS) {
-    currentStep++;
-    renderStep();
-  } else {
-    showResult();
-  }
+  if (currentStep < TOTAL_STEPS) { currentStep++; renderStep(); }
+  else showResult();
 }
 
 function prev() {
-  if (currentStep > 1) {
-    currentStep--;
-    renderStep();
-  }
+  if (currentStep > 1) { currentStep--; renderStep(); }
 }
 
 function restart() {
@@ -119,28 +104,20 @@ function buildRoadmap(a) {
   const steps = [];
   const isBoard = a.education === 'matric' || a.education === 'inter';
 
-  // 1. Board Verification
   if (isBoard) {
-    if (a.board === 'fbise') {
-      steps.push({ title: 'FBISE — Board Verification', desc: 'Get your certificate verified from FBISE. This is required before IBCC.', link: 'authority.html?slug=fbise' });
-    } else if (a.board === 'bise-mirpur-ajk') {
-      steps.push({ title: 'BISE Mirpur AJK — Board Verification', desc: 'Get your certificate verified from BISE Mirpur. Required before IBCC.', link: 'authority.html?slug=bise-mirpur-ajk' });
-    } else {
-      steps.push({ title: 'Provincial Board — Verification', desc: 'Visit your respective board (Lahore, Karachi, etc.) to verify your documents first.', link: null });
-    }
+    if (a.board === 'fbise') steps.push({ title: 'FBISE — Board Verification', desc: 'Get your certificate verified from FBISE first.', link: 'authority.html?slug=fbise' });
+    else if (a.board === 'bise-mirpur-ajk') steps.push({ title: 'BISE Mirpur AJK — Board Verification', desc: 'Get your certificate verified from BISE Mirpur first.', link: 'authority.html?slug=bise-mirpur-ajk' });
+    else steps.push({ title: 'Provincial Board — Verification', desc: 'Visit your respective board to verify your documents first.', link: null });
   }
 
-  // 2. IBCC Attestation
   if (a.purpose === 'attestation' && isBoard) {
     steps.push({ title: 'IBCC — Certificate Attestation', desc: 'After board verification, apply on IBCC portal for attestation.', link: 'authority.html?slug=ibcc' });
   }
 
-  // 3. HEC Degree
   if (a.education === 'bachelors' || a.education === 'masters' || a.board === 'hec') {
     steps.push({ title: 'HEC — Degree Attestation', desc: 'Apply for HEC attestation via e-services portal.', link: 'authority.html?slug=hec' });
   }
 
-  // 4. Equivalence
   if (a.purpose === 'equivalence') {
     steps.push({ title: 'HEC — Foreign Equivalence', desc: 'Apply for equivalence of your foreign qualification.', link: 'authority.html?slug=hec' });
   }
