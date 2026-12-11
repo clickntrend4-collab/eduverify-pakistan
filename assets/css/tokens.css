@@ -1,26 +1,23 @@
 /* ============================================================
-   EduVerify Pakistan — Design System (Tokens)
+   EduVerify Pakistan — Design Tokens (Theme Fixed)
    ============================================================ */
 
 :root {
-  /* Colors */
-  --ev-blue-700: #1D4ED8;
-  --ev-blue-600: #2563EB;
-  --ev-blue-50:  #EFF6FF;
-  --ev-navy-900: #0F172A;
-  --ev-navy-800: #1E293B;
-  --ev-emerald-600: #059669;
-  --ev-amber-600:   #D97706;
-  --ev-crimson-600: #DC2626;
-
   /* Light Mode */
   --ev-bg:            #F8FAFC;
   --ev-surface:       #FFFFFF;
   --ev-surface-2:     #F1F5F9;
   --ev-border:        #E2E8F0;
-  --ev-border-strong: #CBD5E1;
   --ev-text:          #0F172A;
   --ev-text-muted:    #475569;
+
+  /* Brand Colors */
+  --ev-blue-700:      #1D4ED8;
+  --ev-blue-600:      #2563EB;
+  --ev-blue-50:       #EFF6FF;
+  --ev-emerald-600:   #059669;
+  --ev-amber-600:     #D97706;
+  --ev-crimson-600:   #DC2626;
 
   /* Shadows */
   --ev-shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.05);
@@ -42,7 +39,6 @@
   --ev-surface:       #0F172A;
   --ev-surface-2:     #1E293B;
   --ev-border:        #1E293B;
-  --ev-border-strong: #334155;
   --ev-text:          #F8FAFC;
   --ev-text-muted:    #CBD5E1;
 
@@ -52,47 +48,106 @@
   --ev-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5);
 }
 
-/* Global Base */
-body {
-  background-color: var(--ev-bg);
-  color: var(--ev-text);
+/* ============================================================
+   GLOBAL THEME FIX (Force Background & Text)
+   ============================================================ */
+html, body {
+  background-color: var(--ev-bg) !important;
+  color: var(--ev-text) !important;
   font-family: var(--ev-font-sans);
-  font-size: 1rem;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  transition: background-color 0.2s, color 0.2s;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  color: var(--ev-text);
+  color: var(--ev-text) !important;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
-p {
-  color: var(--ev-text-muted);
+p, span, div, label, li, a:not(.ev-btn) {
+  color: var(--ev-text);
 }
+
 /* ============================================================
-   GLOBAL HEADING FIX (Blur Removal)
+   CARD BACKGROUND FIX
    ============================================================ */
-h1, h2, h3, h4, h5, h6 {
+.bg-white {
+  background-color: var(--ev-surface) !important;
+}
+
+.bg-slate-50 {
+  background-color: var(--ev-surface-2) !important;
+}
+
+.bg-slate-100 {
+  background-color: var(--ev-surface-2) !important;
+}
+
+.border-slate-200, .border-slate-300 {
+  border-color: var(--ev-border) !important;
+}
+
+/* ============================================================
+   DARK MODE TEXT OVERRIDES
+   ============================================================ */
+.dark .bg-white {
+  background-color: var(--ev-surface) !important;
+}
+
+.dark .bg-slate-50 {
+  background-color: var(--ev-surface-2) !important;
+}
+
+.dark .text-slate-900 {
   color: var(--ev-text) !important;
 }
 
-.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
-  color: #F8FAFC !important; /* Dark mode mein white */
-}
-p {
+.dark .text-slate-600, .dark .text-slate-500, .dark .text-slate-400 {
   color: var(--ev-text-muted) !important;
 }
 
-.dark p {
-  color: #CBD5E1 !important; /* Dark mode mein light grey */
-}
-h1, h2, h3, h4, h5, h6 {
-  color: var(--ev-text) !important;
+/* ============================================================
+   BUTTONS & INPUTS
+   ============================================================ */
+.ev-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--ev-radius-sm);
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
-  color: #F8FAFC !important;
+.ev-btn-primary {
+  background-color: var(--ev-blue-700);
+  color: white !important;
+}
+
+.ev-btn-primary:hover {
+  background-color: #1E40AF;
+}
+
+.ev-btn-secondary {
+  background-color: transparent;
+  border: 1px solid var(--ev-border);
+  color: var(--ev-text);
+}
+
+.ev-btn-secondary:hover {
+  background-color: var(--ev-surface-2);
+}
+
+input, textarea, select {
+  background-color: var(--ev-surface) !important;
+  color: var(--ev-text) !important;
+  border-color: var(--ev-border) !important;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--ev-blue-600) !important;
+  box-shadow: 0 0 0 3px rgb(37 99 235 / 0.2) !important;
 }
