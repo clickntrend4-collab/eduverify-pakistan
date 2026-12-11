@@ -21,39 +21,109 @@
 
   <div id="ev-header"></div>
 
-  <main class="max-w-3xl mx-auto px-4 py-12">
+  <main class="max-w-4xl mx-auto px-4 py-12">
     <div class="mb-8">
       <a href="dashboard.html" class="text-sm font-medium text-blue-700 dark:text-blue-400 hover:underline">← Back to Dashboard</a>
-      <h1 class="text-3xl font-bold mt-2">Account Settings</h1>
+      <h1 class="text-3xl font-bold mt-2">Settings</h1>
     </div>
 
-    <!-- Change Password -->
-    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 mb-6">
-      <h2 class="text-xl font-bold mb-4">Change Password</h2>
-      <form id="password-form" class="space-y-4">
-        <div>
-          <label class="block text-sm font-semibold mb-2">Current Password</label>
-          <input type="password" id="current-pass" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none" required />
-        </div>
-        <div>
-          <label class="block text-sm font-semibold mb-2">New Password</label>
-          <input type="password" id="new-pass" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none" required />
-        </div>
-        <div>
-          <label class="block text-sm font-semibold mb-2">Confirm New Password</label>
-          <input type="password" id="confirm-pass" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none" required />
-        </div>
-        <button type="submit" id="btn-change-pass" class="px-6 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold shadow-lg shadow-blue-500/30 transition">Update Password</button>
-      </form>
+    <!-- Tabs -->
+    <div class="flex gap-2 border-b border-slate-200 dark:border-slate-800 mb-6">
+      <button class="settings-tab active" data-tab="account">Account</button>
+      <button class="settings-tab" data-tab="security">Security</button>
+      <button class="settings-tab" data-tab="preferences">Preferences</button>
     </div>
 
-    <!-- Delete Account -->
-    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-rose-200 dark:border-rose-900 shadow-sm p-6">
-      <h2 class="text-xl font-bold mb-2 text-rose-600">Danger Zone</h2>
-      <p class="text-sm text-slate-500 mb-4">Once you delete your account, there is no going back. Please be certain.</p>
-      <button id="btn-delete" class="px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold shadow-lg shadow-rose-500/30 transition">Delete My Account</button>
+    <!-- Account Tab -->
+    <div id="tab-account" class="settings-panel">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 space-y-4">
+        <h2 class="text-xl font-bold mb-4">Account Information</h2>
+        <div>
+          <label class="block text-sm font-semibold mb-2">Email</label>
+          <input type="email" id="account-email" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-500" disabled />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2">Plan</label>
+          <div class="flex items-center gap-3">
+            <span id="plan-badge" class="text-sm font-bold bg-slate-100 dark:bg-slate-800 px-3 py-1 rounded-md">Free</span>
+            <a href="pricing.html" id="go-pro-link" class="text-sm font-semibold text-blue-600 hover:underline">Upgrade to Pro →</a>
+          </div>
+        </div>
+        <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+          <button id="btn-delete-account" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold shadow-lg shadow-rose-500/30 transition">Delete Account</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Security Tab -->
+    <div id="tab-security" class="settings-panel hidden">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+        <h2 class="text-xl font-bold mb-4">Change Password</h2>
+        <form id="password-form" class="space-y-4">
+          <div>
+            <label class="block text-sm font-semibold mb-2">Current Password</label>
+            <input type="password" id="current-pass" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none" required />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-2">New Password</label>
+            <input type="password" id="new-pass" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none" required />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-2">Confirm New Password</label>
+            <input type="password" id="confirm-pass" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none" required />
+          </div>
+          <button type="submit" id="btn-change-pass" class="px-6 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold shadow-lg shadow-blue-500/30 transition">Update Password</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Preferences Tab -->
+    <div id="tab-preferences" class="settings-panel hidden">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 space-y-6">
+        <h2 class="text-xl font-bold mb-4">Preferences</h2>
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="font-semibold">Theme</div>
+            <div class="text-sm text-slate-500">Choose your preferred theme</div>
+          </div>
+          <select id="theme-select" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="system">System</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="font-semibold">Language</div>
+            <div class="text-sm text-slate-500">Select your preferred language</div>
+          </div>
+          <select id="lang-select" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+            <option value="en">English</option>
+            <option value="ur">Urdu</option>
+            <option value="roman_ur">Roman Urdu</option>
+          </select>
+        </div>
+      </div>
     </div>
   </main>
+
+  <style>
+    .settings-tab {
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem 0.5rem 0 0;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #64748b;
+      transition: all 0.2s;
+      border-bottom: 2px solid transparent;
+    }
+    .settings-tab.active {
+      color: #1d4ed8;
+      border-bottom-color: #1d4ed8;
+    }
+    .dark .settings-tab { color: #94a3b8; }
+    .dark .settings-tab.active { color: #60a5fa; border-bottom-color: #60a5fa; }
+  </style>
 
   <script type="module" src="assets/js/pages/settings.js"></script>
 </body>
