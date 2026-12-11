@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Dashboard Logic (Final with Modal)
+// EduVerify Pakistan — Dashboard Logic (With Progress)
 // ============================================================
 
 import { requireAuth, logout } from '../auth.js';
@@ -13,7 +13,6 @@ async function boot() {
   const user = await requireAuth();
   if (!user) return;
 
-  // Mobile Sidebar
   const sidebar = $('#sidebar');
   const backdrop = $('#sidebar-backdrop');
   $('#mobile-menu-btn')?.addEventListener('click', () => {
@@ -31,6 +30,7 @@ async function boot() {
 
   await loadUserInfo(user);
   loadDashboardData();
+  loadProgress();
 
   subscribe(() => loadUserInfo(user));
 }
@@ -40,17 +40,7 @@ async function loadUserInfo(user) {
     const { data: profile, error } = await supabase.from('profiles').select('*').eq('id', user.id).maybeSingle();
     if (error) throw error;
 
-    if (!profile) {
-      const { data: newProfile } = await supabase.from('profiles').insert({
-        id: user.id,
-        full_name: user.user_metadata?.full_name || user.email?.split('@')[0] || 'User',
-        role: 'user',
-        plan: 'Free'
-      }).select().single();
-      
-      if (newProfile) return loadUserInfo(user);
-      return;
-    }
+    if (!profile) return;
 
     const name = profile.full_name || profile.username || user.email?.split('@')[0] || 'User';
     const avatarUrl = profile.avatar_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=2563EB&color=fff&size=128`;
@@ -58,25 +48,17 @@ async function loadUserInfo(user) {
     $('#welcome-name').textContent = ', ' + escapeHtml(name);
     $('#dashboard-avatar').src = avatarUrl;
 
-    // Admin Badge
     const isAdmin = profile.role === 'admin' || user.email === 'salahuddinranu@gmail.com';
     if (isAdmin) {
       $('#nav-admin').classList.remove('hidden');
       $('#admin-badge').classList.remove('hidden');
     }
 
-    // Pro Badge
     if (profile.plan === 'Pro' || isAdmin) {
       $('#pro-badge').classList.remove('hidden');
     }
-
   } catch (err) {
     console.error("Error loading user info:", err.message);
-    if (user.email === 'salahuddinranu@gmail.com') {
-      $('#nav-admin').classList.remove('hidden');
-      $('#admin-badge').classList.remove('hidden');
-      $('#pro-badge').classList.remove('hidden');
-    }
   }
 }
 
@@ -135,6 +117,34 @@ async function loadDashboardData() {
   }
   
   lucide.createIcons();
+}
+
+async function loadProgress() {
+  const { user } = getState();
+  if (!user) return;
+
+  const { data } = await supabase.from('user_progress').select(`
+    current_step, is_completed, updated_at,
+    service:academic_services(name, slug, authority:authorities(short_name, slug))
+  `).eq('user_id', user.id).order('updated_at', { ascending: false }).limit(5);
+
+  const container = $('#progress-list');
+  if (!container) return;
+
+  if (!data || data.length === 0) {
+    container.innerHTML = `<p class="text-sm text-slate-500">No progress yet. Start a guide to see it here.</p>`;
+    return;
+  }
+
+  container.innerHTML = data.map(p => `
+    <div class="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-slate-800 mb-2">
+      <div>
+        <div class="font-bold text-sm">${escapeHtml(p.service?.name || 'Service')}</div>
+        <div class="text-xs text-slate-500">Step ${p.current_step + 1} ${p.is_completed ? '(Completed)' : ''}</div>
+      </div>
+      <a href="authority.html?slug=${p.service?.authority?.slug || ''}" class="text-sm font-semibold text-blue-600 hover:underline">Resume →</a>
+    </div>
+  `).join('');
 }
 
 boot();
