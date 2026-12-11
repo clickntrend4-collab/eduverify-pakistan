@@ -10,20 +10,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- Tailwind CSS Setup -->
   <script src="assets/js/tailwind-setup.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="assets/css/tokens.css" />
   
-  <!-- FIX: Tailwind Config ko alag script mein daala hai taake error na aaye -->
   <script>
-    if (typeof tailwind !== 'undefined') {
-      tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } } };
-    }
-  </script>
-  
-  <!-- Theme Script -->
-  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } } }
     (function() {
       const saved = localStorage.getItem('theme');
       if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
@@ -36,6 +28,7 @@
 
   <!-- SIDEBAR -->
   <aside id="sidebar" class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col h-full transition-transform -translate-x-full lg:translate-x-0 fixed lg:relative z-50">
+    <!-- Logo -->
     <div class="h-16 flex items-center px-6 border-b border-slate-200 dark:border-slate-800">
       <a href="index.html" class="flex items-center gap-2 font-bold text-lg text-slate-900 dark:text-white">
         <span class="w-8 h-8 rounded-lg bg-blue-700 text-white grid place-items-center text-sm font-black">EV</span>
@@ -43,6 +36,7 @@
       </a>
     </div>
 
+    <!-- Nav -->
     <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto">
       <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 font-semibold text-sm">
         <i data-lucide="layout-dashboard" class="w-5 h-5"></i> Overview
@@ -54,6 +48,7 @@
         <i data-lucide="compass" class="w-5 h-5"></i> Find My Process
       </a>
       
+      <!-- ADMIN LINK (Only visible to Admin) -->
       <a href="admin.html" id="nav-admin" class="hidden flex items-center gap-3 px-3 py-2.5 rounded-lg text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-900/20 font-semibold text-sm transition mt-2">
         <i data-lucide="shield" class="w-5 h-5"></i> Admin Panel
       </a>
@@ -62,13 +57,14 @@
         <p class="px-3 text-xs font-bold text-slate-400 uppercase tracking-wider">My Account</p>
       </div>
       <a href="profile.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium text-sm transition">
-  <i data-lucide="user" class="w-5 h-5"></i> Profile Settings
-</a>
+        <i data-lucide="user" class="w-5 h-5"></i> Profile Settings
+      </a>
       <a href="dfy.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium text-sm transition">
         <i data-lucide="file-text" class="w-5 h-5"></i> My Requests
       </a>
     </nav>
 
+    <!-- Footer Sidebar -->
     <div class="p-4 border-t border-slate-200 dark:border-slate-800">
       <a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium text-sm transition mb-1">
         <i data-lucide="home" class="w-5 h-5"></i> Back to Home
@@ -82,6 +78,7 @@
   <!-- MAIN CONTENT -->
   <div class="flex-1 flex flex-col h-full overflow-hidden">
     
+    <!-- Mobile Header -->
     <div class="lg:hidden h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-4 shrink-0">
       <a href="index.html" class="font-bold text-lg">EduVerify</a>
       <button id="mobile-menu-btn" class="p-2 text-slate-600 dark:text-slate-300">
@@ -89,12 +86,15 @@
       </button>
     </div>
 
+    <!-- Page Content -->
     <main class="flex-1 overflow-y-auto p-4 sm:p-8">
       <div class="max-w-5xl mx-auto space-y-8">
         
+        <!-- Welcome -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-3">
+            <!-- YE H1 HAI JAHAN AVATAR AAYEGA -->
+            <h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-3 flex-wrap">
               Welcome back<span id="welcome-name"></span> 👋
               <span id="admin-badge" class="hidden text-xs font-bold bg-rose-100 text-rose-700 px-2 py-1 rounded-md">Creator</span>
               <span id="pro-badge" class="hidden text-xs font-bold bg-emerald-100 text-emerald-700 px-2 py-1 rounded-md">Pro</span>
@@ -106,6 +106,7 @@
           </a>
         </div>
 
+        <!-- Stats -->
         <div class="grid sm:grid-cols-3 gap-4">
           <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
             <div class="flex items-center gap-3 mb-2">
@@ -138,6 +139,7 @@
           </div>
         </div>
 
+        <!-- Saved Services -->
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
           <div class="px-6 py-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <h2 class="text-lg font-bold text-slate-900 dark:text-white">Saved Services</h2>
@@ -160,7 +162,6 @@
   <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden lg:hidden"></div>
 
   <script>
-    // Lucide Icons Initialize
     lucide.createIcons();
   </script>
   <script type="module" src="assets/js/pages/dashboard.js"></script>
