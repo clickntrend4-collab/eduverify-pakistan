@@ -7,14 +7,37 @@
   <script src="assets/js/tailwind-setup.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="assets/css/tokens.css" />
+  <script>
+    (function() {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col min-h-screen">
   <div id="ev-header"></div>
-  <main class="flex-1 max-w-3xl mx-auto px-6 py-16">
-    <h1 class="text-4xl font-bold mb-6">About EduVerify Pakistan</h1>
-    <p class="text-lg text-slate-600 dark:text-slate-400 mb-4">EduVerify Pakistan is an independent, private guidance platform built to simplify academic document verification, attestation, and equivalence processes for students and professionals across Pakistan and AJK.</p>
-    <p class="text-lg text-slate-600 dark:text-slate-400 mb-4">This platform was created and developed by <strong>Salahuddin Ranu</strong> with the mission to eliminate confusion and provide a clear, step-by-step roadmap for dealing with authorities like HEC, IBCC, FBISE, and BISE Mirpur AJK.</p>
-    <p class="text-lg text-slate-600 dark:text-slate-400">We are NOT a government body. We provide verified links, document checklists, and guided processes to help you complete your tasks efficiently on the official portals.</p>
+  <main class="flex-1 max-w-4xl mx-auto px-6 py-16">
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-bold tracking-tight mb-4">About EduVerify Pakistan</h1>
+      <p class="text-lg text-slate-600 dark:text-slate-400">Your trusted partner in academic document verification.</p>
+    </div>
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-8 sm:p-12 space-y-6">
+      <p class="text-lg text-slate-600 dark:text-slate-400">
+        EduVerify Pakistan is an independent, private guidance platform built to simplify academic document verification, attestation, and equivalence processes for students and professionals across Pakistan and Azad Jammu & Kashmir (AJK).
+      </p>
+      <p class="text-lg text-slate-600 dark:text-slate-400">
+        This platform was created and developed by <strong>Salahuddin Ranu</strong> with a single mission: to eliminate the confusion and frustration that students face when dealing with authorities like HEC, IBCC, FBISE, and BISE Mirpur AJK.
+      </p>
+      <div class="p-6 bg-blue-50 dark:bg-blue-900/30 rounded-xl border border-blue-100 dark:border-blue-800">
+        <h3 class="text-xl font-bold text-blue-900 dark:text-blue-300 mb-2">Our Mission</h3>
+        <p class="text-blue-800 dark:text-blue-200">To provide clear, practical, step-by-step guidance so that no student ever has to guess what to do, where to go, or which document to prepare.</p>
+      </div>
+      <p class="text-lg text-slate-600 dark:text-slate-400">
+        We are <strong>NOT</strong> a government body, ministry, or official portal. We provide verified links, document checklists, and guided processes to help you complete your tasks efficiently on the official portals.
+      </p>
+    </div>
   </main>
   <div id="ev-footer"></div>
   <script type="module">
