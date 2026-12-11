@@ -128,3 +128,5 @@ export function mountHeader() {
     if (!user) setState({ user: null, session: null, profile: null });
   });
 }
+import { trackVisit } from '../analytics.js';
+trackVisit();
