@@ -3,6 +3,7 @@
 // ============================================================
 
 import { mountHeader } from '../components/header.js';
+import { requireAuth } from '../auth.js';
 import { supabase } from '../supabaseClient.js';
 import { getState } from '../state.js';
 import { showToast, escapeHtml, formatDate } from '../ui.js';
@@ -10,14 +11,12 @@ import { showToast, escapeHtml, formatDate } from '../ui.js';
 const $ = (sel) => document.querySelector(sel);
 
 async function boot() {
+  const user = await requireAuth();
+  if (!user) return;
+
   mountHeader();
-  
   await loadServices();
-  
-  const { user } = getState();
-  if (user) {
-    await loadMyRequests();
-  }
+  await loadMyRequests();
 
   $('#dfy-form').addEventListener('submit', handleSubmit);
 }
@@ -30,15 +29,9 @@ async function loadServices() {
     .eq('is_active', true)
     .order('name');
 
-  if (error) {
-    select.innerHTML = '<option value="">Database error. Please refresh.</option>';
-    return;
-  }
+  if (error) { select.innerHTML = '<option value="">Error loading services</option>'; return; }
 
-  if (!data || data.length === 0) {
-    select.innerHTML = '<option value="">No services found in database.</option>';
-    return;
-  }
+  if (!data || data.length === 0) { select.innerHTML = '<option value="">No services found</option>'; return; }
 
   select.innerHTML = '<option value="">Select a service…</option>' +
     data.map((s) => `<option value="${s.id}">${escapeHtml(s.authority?.short_name || '')} — ${escapeHtml(s.name)}</option>`).join('');
@@ -47,11 +40,7 @@ async function loadServices() {
 async function handleSubmit(e) {
   e.preventDefault();
   const { user } = getState();
-  
-  if (!user) {
-    showToast('error', 'Login Required', 'Please sign in to submit a DFY request.');
-    return;
-  }
+  if (!user) { showToast('error', 'Login required'); return; }
 
   const serviceId = $('#service-select').value;
   const complexity = document.querySelector('input[name="complexity"]:checked')?.value || 'standard';
@@ -78,9 +67,8 @@ async function handleSubmit(e) {
   btn.disabled = false;
   btn.textContent = 'Submit Request';
 
-  if (error) {
-    showToast('error', 'Failed to submit', error.message);
-  } else {
+  if (error) { showToast('error', 'Failed', error.message); }
+  else {
     showToast('success', 'Request submitted successfully');
     $('#dfy-form').reset();
     await loadMyRequests();
@@ -90,10 +78,7 @@ async function handleSubmit(e) {
 async function loadMyRequests() {
   const { user } = getState();
   const container = $('#my-requests');
-  if (!user) {
-    container.innerHTML = `<p class="text-sm text-slate-500">Please login to see your requests.</p>`;
-    return;
-  }
+  if (!user) { container.innerHTML = `<p class="text-sm text-slate-500">Please login.</p>`; return; }
 
   const { data, error } = await supabase
     .from('service_requests')
