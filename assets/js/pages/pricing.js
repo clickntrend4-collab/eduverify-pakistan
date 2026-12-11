@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Pricing & Upgrade Logic
+// EduVerify Pakistan — Pricing & Pro Upgrade Logic
 // ============================================================
 
 import { mountHeader } from '../components/header.js';
@@ -16,7 +16,6 @@ async function boot() {
   
   mountHeader();
   
-  // Check if already Pro
   const { data: profile } = await supabase.from('profiles').select('plan').eq('id', user.id).single();
   if (profile?.plan === 'Pro') {
     $('#btn-go-pro').textContent = 'You are already Pro ✓';
@@ -53,24 +52,19 @@ async function handlePaymentSubmit(e) {
   btn.textContent = 'Uploading...';
 
   try {
-    // 1. Upload Receipt to Supabase Storage
     const fileExt = file.name.split('.').pop();
     const fileName = `pro-${user.id}-${Date.now()}.${fileExt}`;
     const { error: uploadError } = await supabase.storage.from('payment_proofs').upload(fileName, file);
-
     if (uploadError) throw uploadError;
 
-    // 2. Get Public URL
     const { data: urlData } = supabase.storage.from('payment_proofs').getPublicUrl(fileName);
-    const receiptUrl = urlData.publicUrl;
 
-    // 3. Save to Database
     const { error: dbError } = await supabase.from('pro_payments').insert({
       user_id: user.id,
       amount_pkr: 1500,
       method: method,
       transaction_id: tid,
-      receipt_url: receiptUrl,
+      receipt_url: urlData.publicUrl,
       status: 'Pending'
     });
 
