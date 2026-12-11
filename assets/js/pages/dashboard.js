@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Premium Dashboard Logic (Admin Fix)
+// EduVerify Pakistan — Premium Dashboard Logic (Final Fix)
 // ============================================================
 
 import { requireAuth, logout } from '../auth.js';
@@ -38,21 +38,43 @@ async function boot() {
 }
 
 async function loadUserInfo(user) {
-  // Fetch profile from database to get role and plan
-  const { data: profile } = await supabase.from('profiles').select('*').eq('id', user.id).single();
+  // Database se profile fetch karein
+  const { data: profile, error } = await supabase
+    .from('profiles')
+    .select('*')
+    .eq('id', user.id)
+    .maybeSingle();
   
-  if (!profile) return;
+  if (error) {
+    console.error("Error fetching profile:", error);
+    return;
+  }
+
+  // Agar profile nahi mili to nayi banayein
+  if (!profile) {
+    const { data: newProfile } = await supabase.from('profiles').insert({
+      id: user.id,
+      full_name: user.user_metadata?.full_name || user.email?.split('@')[0] || 'User',
+      role: 'user',
+      plan: 'Free'
+    }).select().single();
+    
+    if (newProfile) return loadUserInfo(user);
+    return;
+  }
 
   const name = profile.full_name || profile.username || user.email?.split('@')[0] || 'User';
+  
+  // Welcome Name Update karein (HTML jaisa hai waisa hi rakhein)
   $('#welcome-name').textContent = ', ' + escapeHtml(name);
 
-  // Check if Admin
-  if (profile.role === 'admin') {
+  // Admin Badge & Link
+  if (profile.role === 'admin' || user.email === 'salahuddinranu@gmail.com') {
     $('#nav-admin').classList.remove('hidden');
     $('#admin-badge').classList.remove('hidden');
   }
 
-  // Check if Pro
+  // Pro Badge
   if (profile.plan === 'Pro') {
     $('#pro-badge').classList.remove('hidden');
   }
