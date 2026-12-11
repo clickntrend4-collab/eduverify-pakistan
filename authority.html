@@ -16,12 +16,12 @@
     })();
   </script>
 </head>
-<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 h-screen overflow-hidden flex flex-col">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
 
   <div id="ev-header" class="shrink-0"></div>
 
-  <!-- Split Screen Container -->
-  <div class="flex-1 flex flex-col lg:flex-row overflow-hidden" id="split-container">
+  <!-- Split Screen Container (Flex-1 pushes footer down) -->
+  <div class="flex-1 flex flex-col lg:flex-row w-full" id="split-container">
     
     <!-- Right Side: Info / Portal -->
     <div class="hidden lg:flex flex-col w-full lg:w-1/2 bg-slate-100 dark:bg-slate-900 p-8 items-center justify-center border-l border-slate-200 dark:border-slate-800" id="right-panel">
@@ -35,7 +35,7 @@
     </div>
 
     <!-- Left Side: Guided Steps -->
-    <div class="w-full lg:w-1/2 h-full overflow-y-auto bg-white dark:bg-slate-950 flex flex-col" id="left-panel">
+    <div class="w-full lg:w-1/2 bg-white dark:bg-slate-950 flex flex-col" id="left-panel">
       
       <!-- Initial State -->
       <div id="initial-state" class="p-8">
@@ -61,17 +61,19 @@
             <div id="guide-progress-bar" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
-        <div class="p-6 overflow-y-auto flex-1" id="guide-content"></div>
+        <div class="p-6 flex-1" id="guide-content"></div>
       </div>
 
     </div>
   </div>
 
+  <!-- FOOTER CONTAINER -->
+  <div id="ev-footer" class="shrink-0"></div>
+
   <script type="module" src="assets/js/pages/authority.js"></script>
-  <div id="ev-footer"></div>
-<script type="module">
-  import { mountFooter } from './assets/js/components/footer.js';
-  mountFooter();
-</script>
+  <script type="module">
+    import { mountFooter } from './assets/js/components/footer.js';
+    mountFooter();
+  </script>
 </body>
 </html>
