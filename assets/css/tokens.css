@@ -151,3 +151,35 @@ input:focus, textarea:focus, select:focus {
   border-color: var(--ev-blue-600) !important;
   box-shadow: 0 0 0 3px rgb(37 99 235 / 0.2) !important;
 }
+/* ============================================================
+   HEADER TEXT FIX (Dark Mode)
+   ============================================================ */
+header a, 
+header span, 
+header button,
+header .text-slate-600,
+header .text-slate-300 {
+  color: #E2E8F0 !important; /* Light grey for dark mode */
+}
+
+/* Logo text ko white rakhein */
+header a span {
+  color: #FFFFFF !important;
+}
+
+/* Blue accent (Pakistan) ko blue hi rakhein */
+header .text-blue-700,
+header .text-blue-400 {
+  color: #60A5FA !important; /* Light blue in dark mode */
+}
+
+/* Light mode mein normal colors */
+:root:not(.dark) header a,
+:root:not(.dark) header span,
+:root:not(.dark) header button {
+  color: #334155 !important; /* Dark text in light mode */
+}
+
+:root:not(.dark) header .text-blue-700 {
+  color: #1D4ED8 !important; /* Blue in light mode */
+}
