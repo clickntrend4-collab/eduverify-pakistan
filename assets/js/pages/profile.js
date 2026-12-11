@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Profile Page Logic
+// EduVerify Pakistan — Profile Logic (Real Data)
 // ============================================================
 
 import { mountHeader } from '../components/header.js';
@@ -8,7 +8,6 @@ import { requireAuth } from '../auth.js';
 import { showToast } from '../ui.js';
 
 const $ = (sel) => document.querySelector(sel);
-
 let currentUser = null;
 
 async function boot() {
@@ -25,16 +24,13 @@ async function boot() {
 
 async function loadProfile() {
   const { data, error } = await supabase.from('profiles').select('*').eq('id', currentUser.id).single();
-  if (error) { showToast('error', 'Failed to load profile', error.message); return; }
+  if (error) { showToast('error', 'Failed to load', error.message); return; }
 
-  $('#profile-display-name').textContent = data.full_name || 'User Name';
+  $('#profile-display-name').textContent = data.full_name || 'User';
   $('#profile-display-email').textContent = currentUser.email;
   
-  if (data.avatar_url) {
-    $('#avatar-preview').src = data.avatar_url;
-  } else {
-    $('#avatar-preview').src = `https://ui-avatars.com/api/?name=${encodeURIComponent(data.full_name || 'User')}&background=2563EB&color=fff&size=128`;
-  }
+  if (data.avatar_url) $('#avatar-preview').src = data.avatar_url;
+  else $('#avatar-preview').src = `https://ui-avatars.com/api/?name=${encodeURIComponent(data.full_name || 'User')}&background=2563EB&color=fff&size=128`;
 
   $('#input-name').value = data.full_name || '';
   $('#input-username').value = data.username || '';
@@ -45,8 +41,7 @@ async function loadProfile() {
 async function handleAvatarUpload(e) {
   const file = e.target.files[0];
   if (!file) return;
-
-  if (file.size > 2 * 1024 * 1024) { showToast('error', 'File too large', 'Max 2MB allowed.'); return; }
+  if (file.size > 2 * 1024 * 1024) { showToast('error', 'Max 2MB allowed'); return; }
 
   const fileExt = file.name.split('.').pop();
   const fileName = `${currentUser.id}-${Date.now()}.${fileExt}`;
@@ -60,14 +55,12 @@ async function handleAvatarUpload(e) {
   if (updateError) { showToast('error', 'Update failed', updateError.message); return; }
 
   $('#avatar-preview').src = urlData.publicUrl;
-  showToast('success', 'Profile picture updated!');
+  showToast('success', 'Picture updated!');
   setTimeout(() => window.location.reload(), 1000);
 }
 
 async function handleRemoveAvatar() {
-  const { error } = await supabase.from('profiles').update({ avatar_url: null }).eq('id', currentUser.id);
-  if (error) { showToast('error', 'Failed to remove', error.message); return; }
-
+  await supabase.from('profiles').update({ avatar_url: null }).eq('id', currentUser.id);
   $('#avatar-preview').src = `https://ui-avatars.com/api/?name=User&background=2563EB&color=fff&size=128`;
   showToast('success', 'Photo removed');
   setTimeout(() => window.location.reload(), 1000);
@@ -75,7 +68,6 @@ async function handleRemoveAvatar() {
 
 async function handleSave(e) {
   e.preventDefault();
-
   const btn = $('#btn-save');
   btn.disabled = true;
   btn.textContent = 'Saving...';
@@ -90,7 +82,7 @@ async function handleSave(e) {
   btn.disabled = false;
   btn.textContent = 'Save Changes';
 
-  if (error) { showToast('error', 'Save failed', error.message); }
+  if (error) showToast('error', 'Save failed', error.message);
   else {
     showToast('success', 'Profile updated!', 'Redirecting...');
     setTimeout(() => window.location.href = 'dashboard.html', 1000);
