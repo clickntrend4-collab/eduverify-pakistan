@@ -53,7 +53,6 @@ async function loadUserInfo(user) {
     const name = profile.full_name || profile.username || user.email?.split('@')[0] || 'User';
     const avatarUrl = profile.avatar_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=2563EB&color=fff&size=128`;
     
-    // Update Avatar & Name
     $('#welcome-name').textContent = ', ' + escapeHtml(name);
     $('#dashboard-avatar').src = avatarUrl;
 
