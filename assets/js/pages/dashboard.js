@@ -1,11 +1,11 @@
 // ============================================================
-// EduVerify Pakistan — Dashboard Logic (Avatar on Top-Left)
+// EduVerify Pakistan — Dashboard Logic (Final with Modal)
 // ============================================================
 
 import { requireAuth, logout } from '../auth.js';
 import { supabase } from '../supabaseClient.js';
 import { getState, subscribe } from '../state.js';
-import { showToast, formatDate, escapeHtml } from '../ui.js';
+import { showToast, formatDate, escapeHtml, showLogoutConfirmation } from '../ui.js';
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -25,7 +25,9 @@ async function boot() {
     backdrop.classList.add('hidden');
   });
 
-  $('#sidebar-logout')?.addEventListener('click', logout);
+  $('#sidebar-logout')?.addEventListener('click', () => {
+    showLogoutConfirmation(() => logout());
+  });
 
   await loadUserInfo(user);
   loadDashboardData();
