@@ -18,7 +18,6 @@ const SLOT_CONTENT = {};
 export async function initAdSlots() {
   const { user } = getState();
   
-  // Check if user is Pro
   let isPro = false;
   if (user) {
     const { data } = await supabase.from('profiles').select('plan').eq('id', user.id).single();
@@ -31,7 +30,6 @@ export async function initAdSlots() {
     const slot = el.getAttribute('data-ad-slot');
     const height = DEFAULT_HEIGHTS[slot] || 90;
 
-    // Pro users ke liye ads hide
     if (isPro) {
       el.style.display = 'none';
       return;
@@ -51,9 +49,4 @@ export async function initAdSlots() {
       }
     }
   });
-}
-
-export function setSlotContent(slot, html) {
-  SLOT_CONTENT[slot] = html;
-  initAdSlots();
 }
