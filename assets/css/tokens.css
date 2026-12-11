@@ -1,51 +1,74 @@
 /* ============================================================
-   EduVerify Pakistan — Design Tokens (Clean)
+   EduVerify Pakistan — Design System (Tokens)
    ============================================================ */
 
 :root {
+  /* Colors */
+  --ev-blue-700: #1D4ED8;
+  --ev-blue-600: #2563EB;
+  --ev-blue-50:  #EFF6FF;
+  --ev-navy-900: #0F172A;
+  --ev-navy-800: #1E293B;
+  --ev-emerald-600: #059669;
+  --ev-amber-600:   #D97706;
+  --ev-crimson-600: #DC2626;
+
+  /* Light Mode */
   --ev-bg:            #F8FAFC;
   --ev-surface:       #FFFFFF;
+  --ev-surface-2:     #F1F5F9;
+  --ev-border:        #E2E8F0;
+  --ev-border-strong: #CBD5E1;
   --ev-text:          #0F172A;
   --ev-text-muted:    #475569;
-  --ev-border:        #E2E8F0;
+
+  /* Shadows */
+  --ev-shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.05);
+  --ev-shadow:    0 4px 6px -1px rgb(15 23 42 / 0.08);
+  --ev-shadow-lg: 0 10px 15px -3px rgb(15 23 42 / 0.08);
+
+  /* Radius */
+  --ev-radius-sm: 8px;
+  --ev-radius:    12px;
+  --ev-radius-lg: 16px;
+
+  /* Font */
+  --ev-font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Inter", sans-serif;
 }
 
 .dark {
+  /* Dark Mode */
   --ev-bg:            #020617;
   --ev-surface:       #0F172A;
+  --ev-surface-2:     #1E293B;
+  --ev-border:        #1E293B;
+  --ev-border-strong: #334155;
   --ev-text:          #F8FAFC;
   --ev-text-muted:    #CBD5E1;
-  --ev-border:        #1E293B;
+
+  /* Shadows */
+  --ev-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --ev-shadow:    0 4px 6px -1px rgb(0 0 0 / 0.5);
+  --ev-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5);
 }
 
+/* Global Base */
 body {
   background-color: var(--ev-bg);
   color: var(--ev-text);
-  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  font-family: var(--ev-font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s, color 0.2s;
 }
 
-/* Wizard Card Fix (Specific) */
-.wizard-card {
-  background-color: var(--ev-surface);
-  border: 2px solid var(--ev-border);
-  transition: all 0.2s ease;
-}
-
-.wizard-card:hover {
-  border-color: #2563EB; /* Blue */
-}
-
-.wizard-card.selected {
-  border-color: #1D4ED8;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
-}
-
-/* Force text colors for wizard cards */
-.wizard-card .title {
+h1, h2, h3, h4, h5, h6 {
   color: var(--ev-text);
   font-weight: 700;
+  letter-spacing: -0.02em;
 }
-.wizard-card .subtitle {
+
+p {
   color: var(--ev-text-muted);
 }
