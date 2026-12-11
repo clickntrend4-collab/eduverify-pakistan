@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Footer Component (Spacious)
+// EduVerify Pakistan — Footer Component (Full Links)
 // ============================================================
 
 const HTML = `
@@ -38,8 +38,9 @@ const HTML = `
         <h4 class="font-bold text-slate-900 dark:text-white mb-4">Legal & Help</h4>
         <ul class="space-y-3 text-sm text-slate-500 dark:text-slate-400">
           <li><a href="privacy.html" class="hover:text-blue-600 transition">Privacy Policy</a></li>
+          <li><a href="terms.html" class="hover:text-blue-600 transition">Terms & Conditions</a></li>
+          <li><a href="disclaimer.html" class="hover:text-blue-600 transition">Disclaimer</a></li>
           <li><a href="faq.html" class="hover:text-blue-600 transition">FAQs</a></li>
-          <li><a href="contact.html" class="hover:text-blue-600 transition">Support</a></li>
         </ul>
       </div>
 
