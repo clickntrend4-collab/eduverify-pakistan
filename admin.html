@@ -45,6 +45,12 @@
       <button class="admin-nav-btn" data-target="services">
         <i data-lucide="layers" class="w-5 h-5"></i> Services
       </button>
+      <button class="admin-nav-btn" data-target="analytics">
+  <i data-lucide="trending-up" class="w-5 h-5"></i> Analytics
+</button>
+<button class="admin-nav-btn" data-target="users">
+  <i data-lucide="users" class="w-5 h-5"></i> Users
+</button>
       <button class="admin-nav-btn" data-target="pro-payments">
         <i data-lucide="credit-card" class="w-5 h-5"></i> Pro Payments
       </button>
@@ -72,7 +78,29 @@
     </header>
 
     <main class="flex-1 overflow-y-auto p-8">
-      
+      <!-- TAB: ANALYTICS -->
+<div id="tab-analytics" class="admin-tab-content hidden">
+  <div class="grid sm:grid-cols-3 gap-6 mb-8">
+    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border shadow-sm">
+      <div class="text-sm font-semibold text-slate-500 mb-1">Total Visitors</div>
+      <div class="text-3xl font-black" id="stat-visitors">0</div>
+    </div>
+    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border shadow-sm">
+      <div class="text-sm font-semibold text-slate-500 mb-1">Today's Visits</div>
+      <div class="text-3xl font-black text-blue-600" id="stat-today-visits">0</div>
+    </div>
+    <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border shadow-sm">
+      <div class="text-sm font-semibold text-slate-500 mb-1">Registered Users</div>
+      <div class="text-3xl font-black text-emerald-600" id="stat-registered">0</div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB: USERS -->
+<div id="tab-users" class="admin-tab-content hidden">
+  <h2 class="text-lg font-bold mb-6">Registered Users</h2>
+  <div id="users-list" class="space-y-3"></div>
+</div>
       <!-- TAB: OVERVIEW -->
       <div id="tab-overview" class="admin-tab-content">
         <div class="grid sm:grid-cols-3 gap-6 mb-8">
