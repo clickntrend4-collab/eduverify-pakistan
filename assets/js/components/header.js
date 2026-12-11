@@ -1,10 +1,11 @@
 // ============================================================
-// EduVerify Pakistan — Header Component (Final)
+// EduVerify Pakistan — Header Component (Final with Modal)
 // ============================================================
 
 import { getState, subscribe, setTheme, setState, setLanguage } from '../state.js';
 import { logout, initAuth } from '../auth.js';
 import { supabase } from '../supabaseClient.js';
+import { showLogoutConfirmation } from '../ui.js';
 
 // Favicon Loader
 (function loadFavicon() {
@@ -20,13 +21,11 @@ const HTML = `
 <header class="sticky top-0 z-50 backdrop-blur-lg bg-white/90 dark:bg-slate-950/90 border-b border-slate-200 dark:border-slate-800">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
     
-    <!-- Logo -->
     <a href="index.html" class="flex items-center gap-2.5 font-bold text-xl text-slate-900 dark:text-white group">
       <span class="w-9 h-9 rounded-xl bg-blue-700 text-white grid place-items-center text-sm font-black shadow-lg shadow-blue-500/30 group-hover:scale-105 transition">EV</span>
       <span class="hidden sm:inline tracking-tight">EduVerify <span class="text-blue-700 dark:text-blue-400">Pakistan</span></span>
     </a>
 
-    <!-- Nav Links -->
     <nav class="hidden md:flex items-center gap-8 text-sm font-semibold">
       <a href="index.html" class="text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 transition">Home</a>
       <a href="index.html#authorities" class="text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 transition">Authorities</a>
@@ -36,7 +35,6 @@ const HTML = `
       <a href="contact.html" class="text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 transition">Contact</a>
     </nav>
 
-    <!-- Right Side -->
     <div class="flex items-center gap-3">
       
       <!-- Theme Toggle -->
@@ -77,12 +75,15 @@ async function renderAuthArea(user, profile) {
         <div class="absolute right-0 mt-2 w-48 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl py-1 hidden group-hover:block transition">
           <a href="dashboard.html" class="block px-4 py-2 text-sm hover:bg-slate-50 dark:hover:bg-slate-800">Dashboard</a>
           <a href="profile.html" class="block px-4 py-2 text-sm hover:bg-slate-50 dark:hover:bg-slate-800">Profile</a>
+          <a href="settings.html" class="block px-4 py-2 text-sm hover:bg-slate-50 dark:hover:bg-slate-800">Settings</a>
           ${isAdmin ? `<a href="admin.html" class="block px-4 py-2 text-sm text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-900/20">Admin Panel</a>` : ''}
           <button id="ev-logout" class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20">Logout</button>
         </div>
       </div>
     `;
-    document.getElementById('ev-logout')?.addEventListener('click', logout);
+    document.getElementById('ev-logout')?.addEventListener('click', () => {
+      showLogoutConfirmation(() => logout());
+    });
   } else {
     area.innerHTML = `
       <a href="auth.html" class="hidden sm:inline-block text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 transition px-3 py-2">Sign In</a>
@@ -104,9 +105,14 @@ export function mountHeader() {
     localStorage.setItem('theme', !isDark ? 'dark' : 'light');
   });
 
-  // Language Toggle (Simplified)
+  // Language Toggle
   document.getElementById('ev-lang-btn')?.addEventListener('click', () => {
-    alert('Language selector coming soon!');
+    const langs = ['en', 'ur', 'roman_ur'];
+    const current = localStorage.getItem('ev_lang') || 'en';
+    const next = langs[(langs.indexOf(current) + 1) % langs.length];
+    localStorage.setItem('ev_lang', next);
+    document.getElementById('ev-lang-btn').textContent = next.toUpperCase();
+    showToast('info', 'Language', `Switched to ${next.toUpperCase()}. Reload to see changes.`);
   });
 
   const s = getState();
