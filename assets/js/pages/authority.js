@@ -1,5 +1,5 @@
 // ============================================================
-// EduVerify Pakistan — Split Screen with Focus Mode
+// EduVerify Pakistan — Authority Page (Professional)
 // ============================================================
 
 import { mountHeader } from '../components/header.js';
@@ -17,6 +17,7 @@ let currentServices = [];
 let currentSteps = [];
 let currentStepIndex = 0;
 let currentPortalUrl = '';
+let currentServiceId = null;
 let isFocusMode = false;
 
 const colorClasses = [
@@ -32,20 +33,9 @@ async function boot() {
   if (!slug) { window.location.href = 'index.html#authorities'; return; }
   mountHeader();
   
-  // Check if already in focus mode via URL
-  if (params.get('focus') === 'true') {
-    toggleFocusMode(true);
-  }
-
-  // Full Screen Button Listener
+  if (params.get('focus') === 'true') toggleFocusMode(true);
   $('#btn-fullscreen')?.addEventListener('click', () => toggleFocusMode(!isFocusMode));
-
-  // ESC Key Listener
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && isFocusMode) {
-      toggleFocusMode(false);
-    }
-  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isFocusMode) toggleFocusMode(false); });
 
   await loadAuthority();
   if (!currentAuthority) return;
@@ -55,16 +45,11 @@ async function boot() {
 function toggleFocusMode(enable) {
   isFocusMode = enable;
   const header = $('#ev-header');
-  
   if (enable) {
     header.style.display = 'none';
-    document.body.classList.remove('h-screen');
-    document.body.classList.add('h-screen'); // Keep it full height
-    // Update URL without reloading
     const newUrl = new URL(window.location.href);
     newUrl.searchParams.set('focus', 'true');
     window.history.pushState({}, '', newUrl);
-    showToast('info', 'Focus Mode', 'Press ESC to exit.');
   } else {
     header.style.display = 'block';
     const newUrl = new URL(window.location.href);
@@ -121,20 +106,23 @@ async function loadServices() {
   });
 
   const { data: links } = await supabase.from('official_links').select('*').eq('authority_id', currentAuthority.id).limit(1);
-  if (links && links.length > 0) currentPortalUrl = links[0].url;
-  else currentPortalUrl = currentAuthority.website_url || 'https://google.com';
+  currentPortalUrl = links?.[0]?.url || currentAuthority.website_url || 'https://google.com';
+
+  // Auto-select first service
+  if (data.length > 0) initGuidedProcess(data[0].id);
 }
 
 async function initGuidedProcess(serviceId) {
   const svc = currentServices.find((s) => s.id === serviceId);
   if (!svc) return;
 
+  currentServiceId = serviceId;
+
   const { data } = await supabase.from('procedure_steps').select('*').eq('service_id', serviceId).order('step_number');
   if (!data || data.length === 0) { showToast('error', 'No Steps', 'Guide is being updated.'); return; }
 
   currentSteps = data;
   currentStepIndex = 0;
-  const lang = getState().lang;
 
   $('#initial-state').classList.add('hidden');
   $('#active-guide').classList.remove('hidden');
@@ -149,9 +137,8 @@ async function initGuidedProcess(serviceId) {
 
   const iframe = $('#official-iframe');
   iframe.src = currentPortalUrl;
-
-  iframe.onload = () => { $('#iframe-blocked-overlay').classList.add('hidden'); };
-  iframe.onerror = () => { $('#iframe-blocked-overlay').classList.remove('hidden'); };
+  iframe.onload = () => $('#iframe-blocked-overlay').classList.add('hidden');
+  iframe.onerror = () => $('#iframe-blocked-overlay').classList.remove('hidden');
 
   setTimeout(() => {
     try {
@@ -171,13 +158,16 @@ function renderGuideStep() {
   const pct = Math.round(((currentStepIndex + 1) / total) * 100);
   const lang = getState().lang;
 
+  // Save progress in localStorage
+  localStorage.setItem(`progress_${currentServiceId}`, currentStepIndex);
+
   $('#guide-percent').textContent = `${pct}%`;
   $('#guide-progress-bar').style.width = `${pct}%`;
 
   content.innerHTML = `
     <div class="animate-fade-in pb-10">
       <div class="inline-block px-3 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded-md text-xs font-bold mb-4 uppercase tracking-wider">${t('step', lang)} ${step.step_number} ${t('of', lang)} ${total}</div>
-      <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">${escapeHtml(step.title)}</h2>
+      <h2 class="text-2xl font-bold mb-4">${escapeHtml(step.title)}</h2>
       <div class="text-base text-slate-600 dark:text-slate-300 leading-relaxed space-y-4">
         <p>${escapeHtml(step.instructions).replace(/\n/g, '<br>')}</p>
       </div>
@@ -202,8 +192,14 @@ function renderGuideStep() {
   $('#btn-next')?.addEventListener('click', () => { currentStepIndex++; renderGuideStep(); });
   $('#btn-finish')?.addEventListener('click', () => {
     showToast('success', 'Completed', 'You have finished the guided process.');
+    localStorage.removeItem(`progress_${currentServiceId}`);
     window.location.reload();
   });
 }
+
+// Print Guide
+$('#btn-print')?.addEventListener('click', () => {
+  window.print();
+});
 
 boot();
