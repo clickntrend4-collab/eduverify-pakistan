@@ -7,19 +7,39 @@
   <script src="assets/js/tailwind-setup.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="assets/css/tokens.css" />
+  <script>
+    (function() {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col min-h-screen">
   <div id="ev-header"></div>
   <main class="flex-1 max-w-3xl mx-auto px-6 py-16">
-    <h1 class="text-4xl font-bold mb-6">Terms & Conditions</h1>
-    <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-slate-400 space-y-4">
-      <p>By using EduVerify Pakistan, you agree to these terms.</p>
-      <h2 class="text-xl font-bold text-slate-900 dark:text-white mt-8">1. Independent Platform</h2>
-      <p>EduVerify Pakistan is an independent guidance platform. We are not affiliated with any government body, including HEC, IBCC, FBISE, or BISE.</p>
-      <h2 class="text-xl font-bold text-slate-900 dark:text-white mt-8">2. No Guarantees</h2>
-      <p>We provide guidance and information only. Final approval, attestation, and verification rest solely with the official authorities.</p>
-      <h2 class="text-xl font-bold text-slate-900 dark:text-white mt-8">3. User Responsibility</h2>
-      <p>You are responsible for the accuracy of the information you provide. Never share your portal passwords, OTPs, or bank PINs with anyone.</p>
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-bold tracking-tight mb-4">Terms & Conditions</h1>
+      <p class="text-slate-500">Last updated: December 2026</p>
+    </div>
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-8 sm:p-12 space-y-8 text-slate-600 dark:text-slate-400">
+      <section>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">1. Independent Platform</h2>
+        <p>EduVerify Pakistan is an independent guidance platform. We are NOT affiliated with HEC, IBCC, FBISE, or BISE.</p>
+      </section>
+      <section>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">2. No Guarantees</h2>
+        <p>We provide guidance only. Final approval, attestation, and verification rest solely with the official authorities.</p>
+      </section>
+      <section>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">3. User Responsibility</h2>
+        <p>You are responsible for the accuracy of information you provide. Never share your portal passwords, OTPs, or bank PINs.</p>
+      </section>
+      <section>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">4. Pro Payments</h2>
+        <p>Pro upgrades are manual. Payment proofs are verified by admin. Fees are non-refundable once approved.</p>
+      </section>
     </div>
   </main>
   <div id="ev-footer"></div>
