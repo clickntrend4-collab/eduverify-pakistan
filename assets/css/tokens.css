@@ -183,3 +183,15 @@ header .text-blue-400 {
 :root:not(.dark) header .text-blue-700 {
   color: #1D4ED8 !important; /* Blue in light mode */
 }
+/* ============================================================
+   LIGHT MODE TEXT FIX (Remove Blur/Phika)
+   ============================================================ */
+:root:not(.dark) h1, 
+:root:not(.dark) h2, 
+:root:not(.dark) h3, 
+:root:not(.dark) h4,
+:root:not(.dark) p,
+:root:not(.dark) span:not(.text-blue-700):not(.text-blue-400),
+:root:not(.dark) a:not(.text-blue-700):not(.text-blue-400):not(.ev-btn):not(.text-white):not(.text-emerald-600):not(.text-amber-600):not(.text-rose-600) {
+  color: #0F172A !important; /* Bilkul dark text light mode ke liye */
+}
